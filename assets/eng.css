@@ -1,0 +1,86 @@
+/* English Teaching page: comparison, proof, monthly report, India angle, FAQ */
+.band-cream{background:var(--cream)}
+#por-que-1a1,#prueba,#informe,#india,#faq{scroll-margin-top:16px}
+
+/* 1:1 vs institute */
+.vs{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;color:var(--ink)}
+.vs-h,.vs-r{display:grid;grid-template-columns:minmax(150px,.8fr) 1fr 1.3fr}
+.vs-h>div{padding:16px 24px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.vs-h .a{color:var(--muted);background:#f1f3f7}
+.vs-h .b{background:var(--teal);color:#fff}
+.vs-r{border-top:1px solid var(--line)}
+.vs-r>div{padding:20px 24px;font-size:17px;line-height:1.4}
+.vs-r .l{font-weight:700}
+.vs-r .a{color:var(--muted)}
+.vs-r .b{background:#E8F4F1;font-weight:500;position:relative;padding-left:52px}
+.vs-r .b::before{content:"\2713";position:absolute;left:24px;top:20px;color:var(--teal);font-weight:700}
+@media(max-width:760px){
+ .vs-h{display:none}
+ .vs-r{display:block;padding:18px 0 0}
+ .vs-r>div{padding:0 20px 14px}
+ .vs-r .l{font-size:19px}
+ .vs-r .a::before,.vs-r .b::before{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+ .vs-r .a::before{content:attr(data-t);color:#8a93ad}
+ .vs-r .b{padding:14px 20px;margin-top:2px;position:static}
+ .vs-r .b::before{content:"\2713  " attr(data-t);position:static;color:var(--teal)}
+}
+
+/* proof it works */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.flow>div{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.flow .n{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:40px;line-height:1;color:var(--teal)}
+.flow h3{font-size:24px}
+.flow p{font-size:16px;color:var(--body)}
+@media(max-width:960px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.flow{grid-template-columns:1fr}}
+
+/* monthly report */
+.rep{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+.rep-l{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.rep-r{flex:1 1 440px;min-width:0}
+.parts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.parts li{display:flex;gap:16px;align-items:flex-start}
+.parts .pn{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--amber);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.parts b{font-size:20px}
+.parts p{font-size:16px;color:var(--body)}
+.paper{margin:0;background:#fff;color:var(--ink);border-radius:20px;border-top:8px solid var(--teal);box-shadow:0 20px 50px rgba(16,19,31,.14);padding:26px;display:flex;flex-direction:column;gap:14px}
+.p-h{display:flex;flex-direction:column;gap:2px;font-family:'DM Serif Display',Georgia,serif;font-size:22px}
+.p-h em{font-size:.7em;color:var(--teal)}
+.p-h span{font-family:'DM Sans',system-ui,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--mist);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.tile span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.tile b{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:30px;line-height:1.1}
+.tile small{font-size:12px;color:var(--body)}
+.paper h4{margin:6px 0 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:14px}
+.bar .t{display:block;height:10px;border-radius:6px;background:#E5EAF0;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:6px;background:var(--teal)}
+.bar .bv{text-align:right;font-weight:700}
+.map{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.map li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14px;background:var(--mist);border-radius:12px;padding:10px 12px}
+.map s{color:#a0463a;text-decoration-thickness:1px}
+.map b{color:var(--teal)}
+.paper figcaption{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:560px){.paper{padding:20px}.bar{grid-template-columns:104px 1fr 38px;font-size:13px}.tile b{font-size:24px}.tiles{gap:6px}.tile{padding:10px 8px}}
+
+/* India angle */
+.india-stats{display:flex;flex-wrap:wrap;gap:20px}
+.big{flex:1 1 320px;min-width:0;background:var(--navy);color:var(--cream);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:8px}
+.big b{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(46px,8vw,68px);line-height:1;color:var(--amber)}
+.big p{font-size:19px}
+.big small{margin-top:6px;font-size:13px;color:#aeb7d4;line-height:1.4}
+.coach{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(24px,4vw,36px);display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;justify-content:space-between}
+.coach h3{font-size:clamp(26px,4vw,34px);color:var(--amber);margin-bottom:8px}
+.coach p{max-width:640px;font-size:18px;color:#DDE3F5}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 24px}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:19px;padding:20px 36px 20px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:28px;line-height:1;color:var(--teal)}
+.faq details[open] summary::after{content:"\2013"}
+.faq summary:focus-visible{outline:3px solid var(--amber);outline-offset:4px;border-radius:6px}
+.faq details p{padding:0 0 22px;font-size:17px;color:var(--body);max-width:780px}
