@@ -185,3 +185,5 @@ body.photo{background:#fff;color:#111}
 .fin .btn-teal{background:#fff;color:#111}
 .photo .foot{color:#666}.photo .foot a{color:#111}
 @media(max-width:560px){.hero2::after{background:linear-gradient(0deg,#fff 12%,rgba(255,255,255,.9) 55%,rgba(255,255,255,.7))}}
+@media(max-width:560px){.photo .nav{padding:10px 0;gap:6px 12px}.photo .logo{font-size:21px;letter-spacing:4px}.photo .nav-r{gap:8px 12px;font-size:14px}.photo .btn-sm{padding:8px 14px;font-size:14px}}
+html{overflow-x:hidden}
