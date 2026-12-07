@@ -7,9 +7,17 @@ var rot=$('.rot span'),ri=0;
 if(rot.length){rot[0].className='on';setInterval(function(){var o=rot[ri];o.className='out';ri=(ri+1)%rot.length;var nx=rot[ri];nx.className='';void nx.offsetWidth;nx.className='on';setTimeout(function(){o.className=''},700)},2300)}
 /* split reveal: tap/click to open */
 var sp=$('.split article');sp.forEach(function(a){a.addEventListener('click',function(){sp.forEach(function(x){x.classList.toggle('open',x===a)})})});
-/* spotlight gallery */
-var gal=$('.mason.spot')[0];
-if(gal&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){var raf=0;gal.addEventListener('mouseenter',function(){gal.classList.add('on')});gal.addEventListener('mouseleave',function(){gal.classList.remove('on')});gal.addEventListener('mousemove',function(e){if(raf)return;raf=requestAnimationFrame(function(){raf=0;$('figure',gal).forEach(function(f){var r=f.getBoundingClientRect();f.style.setProperty('--x',(e.clientX-r.left)+'px');f.style.setProperty('--y',(e.clientY-r.top)+'px')})})})}
+/* photo shuffle */
+var sh=$('.shuf')[0];
+if(sh){var cards=$('figure',sh),busy=false,hov=false;
+function order(){cards.forEach(function(c,i){c.style.setProperty('--i',i)})}
+function next(){if(busy)return;busy=true;var f=cards[0];f.classList.add('fly');setTimeout(function(){cards.push(cards.shift());f.style.transition='none';f.classList.remove('fly');order();void f.offsetWidth;f.style.transition='';busy=false},650)}
+sh.addEventListener('click',next);sh.addEventListener('mouseenter',function(){hov=true});sh.addEventListener('mouseleave',function(){hov=false});
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(function(){if(!hov&&!d.hidden)next()},3200)}}
+/* colour flood */
+var fl=$('[data-flood]'),base='#0b0d14',cur='';
+function flood(){var mid=window.innerHeight*.5,c=base;fl.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid)c=s.getAttribute('data-flood')});if(c!==cur){cur=c;d.body.style.backgroundColor=c}}
+if(fl.length){window.addEventListener('scroll',flood,{passive:true});window.addEventListener('resize',flood);flood()}
 /* reveal */
 var rv=$('.rv');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(r){io.observe(r)})}else{rv.forEach(function(r){r.classList.add('in')})}
