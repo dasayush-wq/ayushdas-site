@@ -9,13 +9,14 @@ window.addEventListener('resize',function(){if(!dm.hidden)pos()});
 window.addEventListener('scroll',function(){if(!dm.hidden&&Math.abs(window.scrollY-y0)>40)close()},{passive:true});
 })();
 
-(function(){var d=document,b=d.querySelector('.info-b'),p=d.querySelector('.info-p');if(!b||!p)return;
-var pinned=false,tm=0,y0=0,fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-d.body.appendChild(p);
+(function(){var d=document,all=[];
+function init(b){var p=d.getElementById(b.getAttribute('aria-controls'));if(!p)return;
+var pinned=false,tm=0,y0=0,fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;d.body.appendChild(p);
 function pos(){var r=b.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight,vw=window.innerWidth,vh=window.innerHeight;
  var left=Math.max(12,Math.min(vw-w-12,r.left-8));var top=r.bottom+10;if(top+h>vh-12)top=Math.max(12,r.top-h-10);
  p.style.left=left+'px';p.style.top=top+'px'}
-function show(){clearTimeout(tm);if(!p.hidden)return;p.hidden=false;b.setAttribute('aria-expanded','true');y0=window.scrollY;pos()}
+var o={hide:hide,isOpen:function(){return !p.hidden}};all.push(o);
+function show(){clearTimeout(tm);if(!p.hidden)return;all.forEach(function(x){if(x!==o)x.hide()});p.hidden=false;b.setAttribute('aria-expanded','true');y0=window.scrollY;pos()}
 function hide(){clearTimeout(tm);pinned=false;p.hidden=true;b.setAttribute('aria-expanded','false')}
 function later(){clearTimeout(tm);if(!pinned)tm=setTimeout(hide,220)}
 b.addEventListener('click',function(e){e.stopPropagation();if(!p.hidden&&pinned){hide()}else{pinned=true;show()}});
@@ -23,5 +24,6 @@ if(fine){b.addEventListener('mouseenter',show);b.addEventListener('mouseleave',l
 d.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target))hide()});
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){hide();b.focus()}});
 window.addEventListener('resize',function(){if(!p.hidden)pos()});
-window.addEventListener('scroll',function(){if(!p.hidden&&Math.abs(window.scrollY-y0)>40)hide()},{passive:true});
+window.addEventListener('scroll',function(){if(!p.hidden&&Math.abs(window.scrollY-y0)>40)hide()},{passive:true})}
+Array.prototype.slice.call(d.querySelectorAll('.info-b')).forEach(init);
 })();
