@@ -141,3 +141,47 @@ body.photo a{color:inherit}
 .shuf figure.fly{transform:translate(120%,-40px) rotate(24deg);opacity:0}
 .shuf:hover figure:first-child{transform:translate(calc(var(--i)*22px),-10px) rotate(0deg)}
 @media(max-width:900px){.wedgrid{grid-template-columns:1fr;gap:26px}.shuf{margin-right:34px}}
+
+/* ===== Gallery White theme (overrides) ===== */
+body.photo{background:#fff;color:#111}
+.photo h1,.photo h2,.photo h3{color:#111;font-family:'DM Sans',system-ui,sans-serif;font-weight:500;letter-spacing:-.035em}
+.photo .eyebrow{color:#555;letter-spacing:3px}
+.photo .nav-wrap,.photo .nav-wrap.solid{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.08)}
+.photo .logo{color:#111}
+.photo .nav-r a[aria-current="page"]{border-bottom-color:#111}
+.photo .lang{border-color:#111;border-radius:0}
+.photo .lang a[aria-current="true"]{background:#111;color:#fff}
+.photo .btn{border-radius:0}
+.photo .btn-teal{background:#111;color:#fff}
+.photo .btn-line{color:#111;border-color:#111}
+.photo .btn-line:hover{background:#111;color:#fff}
+.hero2::after{background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.84) 40%,rgba(255,255,255,.08) 100%),linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 30%)}
+.hero2 h1 em{color:#8a8a8a;font-style:normal}
+.hero2 .eyebrow{color:#111}
+.shoot{color:#111;font-family:'DM Sans',system-ui,sans-serif;font-weight:500;letter-spacing:-.03em}
+.rot{color:#111;font-style:italic;font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:0}
+.hero2 .lead{color:#333}
+.scroll{color:#555}.scroll::after{background:linear-gradient(#111,transparent)}
+.reel i{background:#eee}
+.marq{background:#111;border:0}.marq span{color:#fff;font-family:'DM Sans',system-ui,sans-serif;font-weight:500;letter-spacing:-.03em}.marq span::after{color:#fff}
+.stats,.stats div{border-color:rgba(0,0,0,.12)}
+.stats b{color:#111}.stats span{color:#555}
+.sect .sub{color:#444}
+.chip{color:#111;border-color:rgba(0,0,0,.35);border-radius:0}
+.chip:hover{border-color:#111}
+.chip[aria-pressed="true"]{background:#111;border-color:#111;color:#fff}
+.mason figure{background:#eee;border-radius:2px}
+.mason figure::after{background:#111;color:#fff;border-radius:0}
+.split article{border-radius:2px}
+.split h3{color:#fff;letter-spacing:-.02em}
+.strip figure{border-radius:2px}
+.pill{border-color:rgba(0,0,0,.35);border-radius:0;color:#111}
+.pill:hover{background:#111;border-color:#111;color:#fff}
+.photo .cards2 a{background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:0}
+.photo .cards2 a:hover{background:#fff;border-color:#111;transform:translateY(-3px)}
+.cards2 b{color:#111}.cards2 span{color:#555}.cards2 em{color:#777}
+.shuf figure{box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.fin h2,.fin p{color:#fff}.fin h2 em{color:#fff;font-style:italic;font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:0}
+.fin .btn-teal{background:#fff;color:#111}
+.photo .foot{color:#666}.photo .foot a{color:#111}
+@media(max-width:560px){.hero2::after{background:linear-gradient(0deg,#fff 12%,rgba(255,255,255,.9) 55%,rgba(255,255,255,.7))}}

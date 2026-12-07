@@ -15,7 +15,7 @@ function next(){if(busy)return;busy=true;var f=cards[0];f.classList.add('fly');s
 sh.addEventListener('click',next);sh.addEventListener('mouseenter',function(){hov=true});sh.addEventListener('mouseleave',function(){hov=false});
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(function(){if(!hov&&!d.hidden)next()},3200)}}
 /* colour flood */
-var fl=$('[data-flood]'),base='#0b0d14',cur='';
+var fl=$('[data-flood]'),base='#ffffff',cur='';
 function flood(){var mid=window.innerHeight*.5,c=base;fl.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid)c=s.getAttribute('data-flood')});if(c!==cur){cur=c;d.body.style.backgroundColor=c}}
 if(fl.length){window.addEventListener('scroll',flood,{passive:true});window.addEventListener('resize',flood);flood()}
 /* reveal */
