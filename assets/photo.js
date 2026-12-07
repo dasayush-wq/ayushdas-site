@@ -2,11 +2,14 @@
 var d=document,$=function(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))};
 /* nav solid on scroll */
 var nav=$('.nav-wrap')[0];function sc(){nav&&nav.classList.toggle('solid',window.scrollY>40)}sc();window.addEventListener('scroll',sc,{passive:true});
-/* hero slider */
-var sl=$('.hero2 .slide'),dots=$('.dots i'),n=0,T;
-function show(i){sl.forEach(function(s,k){s.classList.toggle('on',k===i)});dots.forEach(function(s,k){s.classList.remove('on');if(k===i){void s.offsetWidth;s.classList.add('on')}});n=i}
-function loop(){clearInterval(T);T=setInterval(function(){show((n+1)%sl.length)},5500)}
-if(sl.length>1){show(0);loop();dots.forEach(function(x,i){x.addEventListener('click',function(){show(i);loop()})})}
+/* kinetic words */
+var rot=$('.rot span'),ri=0;
+if(rot.length){rot[0].className='on';setInterval(function(){var o=rot[ri];o.className='out';ri=(ri+1)%rot.length;var nx=rot[ri];nx.className='';void nx.offsetWidth;nx.className='on';setTimeout(function(){o.className=''},700)},2300)}
+/* split reveal: tap/click to open */
+var sp=$('.split article');sp.forEach(function(a){a.addEventListener('click',function(){sp.forEach(function(x){x.classList.toggle('open',x===a)})})});
+/* spotlight gallery */
+var gal=$('.mason.spot')[0];
+if(gal&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){var raf=0;gal.addEventListener('mouseenter',function(){gal.classList.add('on')});gal.addEventListener('mouseleave',function(){gal.classList.remove('on')});gal.addEventListener('mousemove',function(e){if(raf)return;raf=requestAnimationFrame(function(){raf=0;$('figure',gal).forEach(function(f){var r=f.getBoundingClientRect();f.style.setProperty('--x',(e.clientX-r.left)+'px');f.style.setProperty('--y',(e.clientY-r.top)+'px')})})})}
 /* reveal */
 var rv=$('.rv');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(r){io.observe(r)})}else{rv.forEach(function(r){r.classList.add('in')})}
