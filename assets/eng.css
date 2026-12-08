@@ -109,3 +109,17 @@
 .info-p2 .btn{margin-top:4px;width:100%}
 
 @media(min-width:761px){.vs-r .b{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.vs-r .b .info-b{margin:1px 0 0;flex:none}}
+
+/* Small-group club strip */
+.club-sec{padding:40px 0}
+.club{border:2px dashed var(--amber);background:#fff;border-radius:28px;padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;gap:24px 36px;align-items:center;justify-content:space-between}
+.club-t{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.club-t h2{font-size:clamp(32px,5vw,44px)}
+.club-p{font-size:18px;color:var(--body);max-width:640px}
+.club-chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:2px 0}
+.club-chips li{background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--ink)}
+.club-f{font-size:16px;color:var(--muted)}
+.club-f b{color:var(--ink)}
+.club-o{flex:0 1 300px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;background:var(--cream);border-radius:20px;padding:22px}
+.club-o p{font-size:17px;color:var(--ink);font-weight:600}
+@media(max-width:560px){.club-o{flex-basis:100%;width:100%}}
