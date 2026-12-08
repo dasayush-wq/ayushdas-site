@@ -200,3 +200,12 @@ html{overflow-x:hidden}
 .dd-m a{display:flex;justify-content:space-between;gap:12px;padding:8px 18px;font-size:16px;font-weight:500;color:#111}
 .dd-m a::after{content:"↗";opacity:.5}
 .dd-m a:hover,.dd-m a:focus-visible{background:#111;color:#fff;outline:none}
+
+/* section links, active highlight, reading progress */
+.dd-m a.sp::after{content:none}
+.dd-m a.sp.on{background:#f1f1ee;box-shadow:inset 4px 0 0 #111}
+.dd-m a.sp.on:hover,.dd-m a.sp.on:focus-visible{background:#111;color:#fff}
+.rbar{height:3px;background:transparent}
+.rbar i{display:block;height:100%;width:0;background:#F2A94B}
+html{scroll-padding-top:80px}
+@media(max-width:760px){html{scroll-padding-top:100px}}
