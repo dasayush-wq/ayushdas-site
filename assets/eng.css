@@ -123,3 +123,15 @@
 .club-o{flex:0 1 300px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;background:var(--cream);border-radius:20px;padding:22px}
 .club-o p{font-size:17px;color:var(--ink);font-weight:600}
 @media(max-width:560px){.club-o{flex-basis:100%;width:100%}}
+
+/* Audience switcher */
+.ptabs{display:flex;flex-wrap:wrap;gap:10px}
+.ptab{font:inherit;font-size:16px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.ptab:hover{border-color:var(--teal)}
+.ptab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.ptab:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.ppanel{background:var(--mist);border-radius:24px;padding:clamp(22px,4vw,36px);display:flex;flex-direction:column;gap:14px}
+.ppanel h3{font-size:clamp(26px,4vw,34px)}
+.ppanel p{font-size:18px;color:var(--body);max-width:680px}
+.ppanel .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.js .ppanel[hidden]{display:none}

@@ -27,3 +27,10 @@ window.addEventListener('resize',function(){if(!p.hidden)pos()});
 window.addEventListener('scroll',function(){if(!p.hidden&&Math.abs(window.scrollY-y0)>40)hide()},{passive:true})}
 Array.prototype.slice.call(d.querySelectorAll('.info-b')).forEach(init);
 })();
+
+(function(){var w=document.getElementById('camino');if(!w)return;
+var tabs=w.querySelectorAll('.ptab'),ps=w.querySelectorAll('.ppanel');
+function set(k){tabs.forEach(function(t){var on=+t.dataset.k===k;t.classList.toggle('on',on);t.setAttribute('aria-selected',on?'true':'false')});
+ps.forEach(function(p){p.hidden=+p.dataset.k!==k})}
+tabs.forEach(function(t){t.addEventListener('click',function(){set(+t.dataset.k)})});
+document.documentElement.classList.add('js');set(0)})();
