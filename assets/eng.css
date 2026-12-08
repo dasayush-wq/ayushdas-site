@@ -171,3 +171,6 @@
 .howto ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:18px}
 .howto .small{font-size:15px;color:#aeb7d4;margin:0}
 @media(max-width:760px){.howto{grid-template-columns:1fr}.howto h2{grid-row:auto}}
+.logo-ef{display:inline-flex;align-items:center;line-height:0}
+.logo-ef img{display:block;height:48px;width:auto;border-radius:8px}
+@media(max-width:560px){.logo-ef img{height:38px}}
