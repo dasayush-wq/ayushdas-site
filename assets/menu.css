@@ -25,3 +25,9 @@
  html{scroll-padding-top:84px}
 }
 html{scroll-padding-top:76px}
+
+/* reading progress + active menu item */
+.rbar{height:3px;background:transparent}
+.rbar i{display:block;height:100%;width:0;background:var(--amber)}
+.dd-m a.on{background:var(--mist);box-shadow:inset 4px 0 0 var(--teal)}
+.dd-m a.on:hover,.dd-m a.on:focus-visible{background:var(--teal);color:#fff}

@@ -135,3 +135,20 @@
 .ppanel p{font-size:18px;color:var(--body);max-width:680px}
 .ppanel .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 .js .ppanel[hidden]{display:none}
+
+/* Plan calculator */
+.calc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:18px}
+.crow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.cl{flex:0 0 96px;font-weight:600;color:var(--ink)}
+.cg{display:flex;flex-wrap:wrap;gap:8px}
+.ctab{font:inherit;font-size:15px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.ctab:hover{border-color:var(--teal)}
+.ctab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.ctab:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.cres{background:var(--mist);border-radius:18px;padding:20px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.ctot{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(34px,6vw,48px);line-height:1.1;color:var(--ink)}
+.csub{font-size:15px;color:var(--muted);margin-top:4px}
+@media(max-width:560px){.cl{flex-basis:100%}}
+
+/* stat counters: no layout shift */
+.stat b{font-variant-numeric:tabular-nums}
