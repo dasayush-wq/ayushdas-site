@@ -72,3 +72,9 @@ if(bar)bar.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0)+'%';
 var act=-1,line=140;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=line)act=i});
 links.forEach(function(a,i){var on=i===act;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();
+
+/* hero: rotating word + CEFR chip */
+(function(){var r=document.querySelector('.rot');if(!r||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+var w=r.getAttribute('data-w').split('|'),i=0,cf=document.querySelector('.cf'),C=['B1','B1+','B2'],c=0;
+setInterval(function(){if(document.hidden)return;r.classList.add('out');setTimeout(function(){i=(i+1)%w.length;r.textContent=w[i];r.classList.remove('out')},300);
+if(cf){c=(c+1)%C.length;cf.textContent=C[c]}},2600)})();
