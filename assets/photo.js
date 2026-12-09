@@ -74,3 +74,6 @@ if(bar)bar.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0)+'%';
 var act=-1,line=160;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=line)act=i});
 links.forEach(function(a,i){var on=i===act;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();
+
+/* hero reel: shuffle on every load */
+(function(){var rw=document.querySelectorAll('.reel .row');if(rw.length<2)return;var u=[];rw.forEach(function(r){var n=r.children.length/2;for(var k=0;k<n;k++){u.push(r.children[k].querySelector('img').getAttribute('src'))}});for(var i=u.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=u[i];u[i]=u[j];u[j]=t}var h=Math.ceil(u.length/2),parts=[u.slice(0,h),u.slice(h)];rw.forEach(function(r,x){var tl=parts[x].map(function(s){return '<i><img src="'+s+'" alt="" loading="eager" referrerpolicy="no-referrer"></i>'}).join('');r.innerHTML=tl+tl})})();
