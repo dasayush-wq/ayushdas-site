@@ -210,22 +210,25 @@ html{overflow-x:hidden}
 html{scroll-padding-top:80px}
 @media(max-width:760px){html{scroll-padding-top:100px}}
 
-/* weddings filmstrip carousel */
-.fs{margin-top:8px}
-.fs-stage{position:relative;height:min(64vh,560px);border-radius:14px;overflow:hidden;background:#0d0e13;outline-offset:3px}
-.fsf{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s;cursor:zoom-in}
+/* weddings cinematic carousel */
+.wed{overflow-x:clip}
+.fs{margin-top:8px;width:100vw;margin-left:calc(50% - 50vw)}
+.fs-stage{position:relative;height:min(78vh,720px);overflow:hidden;background:#0d0e13;outline-offset:-4px}
+.fsf{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s;cursor:zoom-in}
 .fsf.on{opacity:1;z-index:1}
-.fsf img{width:100%;height:100%;object-fit:contain;display:block}
-.fs-p,.fs-n{position:absolute;top:50%;z-index:3;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer;opacity:0;transition:.3s}
-.fs-p{left:14px}.fs-n{right:14px}
+.fsf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform 0s linear 1.3s}
+.fsf.on img{transform:scale(1.09);transition:transform 8s linear 0s}
+.fs-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(0deg,rgba(6,7,11,.72),rgba(6,7,11,0) 48%)}
+.fs-cap{position:absolute;left:max(24px,calc((100vw - 1160px)/2));bottom:46px;z-index:3;color:#fff;pointer-events:none;transition:opacity .5s,transform .6s}
+.fs-cap.sw{opacity:0;transform:translateY(10px)}
+.fs-cap span{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+.fs-cap b{display:block;font-size:clamp(26px,4vw,48px);font-weight:500;letter-spacing:.01em;line-height:1.1;font-family:var(--font-d,inherit)}
+.fs-cnt{position:absolute;right:max(24px,calc((100vw - 1160px)/2));bottom:50px;z-index:3;color:#fff;font-size:14px;letter-spacing:.16em;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.fs-bar{position:absolute;left:max(24px,calc((100vw - 1160px)/2));right:max(24px,calc((100vw - 1160px)/2));bottom:26px;height:2px;z-index:3;background:rgba(255,255,255,.28)}
+.fs-bar i{display:block;height:100%;width:0;background:#fff}
+.fs-p,.fs-n{position:absolute;top:50%;z-index:3;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;cursor:pointer;opacity:0;transition:.3s}
+.fs-p{left:22px}.fs-n{right:22px}
 .fs-stage:hover .fs-p,.fs-stage:hover .fs-n,.fs-stage:focus-within .fs-p,.fs-stage:focus-within .fs-n{opacity:1}
 .fs-p:hover,.fs-n:hover{background:var(--amber);color:var(--navy)}
-.fs-cnt{position:absolute;right:18px;bottom:20px;z-index:3;color:#fff;font-size:13px;letter-spacing:.12em;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-.fs-bar{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:rgba(255,255,255,.18)}
-.fs-bar i{display:block;height:100%;width:0;background:var(--amber)}
-.fs-th{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin;scrollbar-color:var(--amber) transparent}
-.fst{flex:0 0 auto;width:88px;height:58px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#0d0e13;cursor:pointer;opacity:.55;transition:opacity .3s,border-color .3s}
-.fst:hover{opacity:.9}.fst.on{opacity:1;border-color:var(--amber)}
-.fst img{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:560px){.fs-stage{height:min(52vh,380px)}.fs-p,.fs-n{opacity:1;width:38px;height:38px;margin-top:-19px;font-size:20px}.fst{width:72px;height:48px}}
-@media(prefers-reduced-motion:reduce){.fsf{transition:none}}
+@media(max-width:560px){.fs-stage{height:min(66vh,520px)}.fs-p,.fs-n{opacity:1;width:40px;height:40px;margin-top:-20px;font-size:20px}.fs-cap{bottom:44px}}
+@media(prefers-reduced-motion:reduce){.fsf{transition:none}.fsf.on img{transform:none;transition:none}}
