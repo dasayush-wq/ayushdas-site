@@ -232,3 +232,5 @@ html{scroll-padding-top:80px}
 .fs-p:hover,.fs-n:hover{background:var(--amber);color:var(--navy)}
 @media(max-width:560px){.fs-stage{height:min(66vh,520px)}.fs-p,.fs-n{opacity:1;width:40px;height:40px;margin-top:-20px;font-size:20px}.fs-cap{bottom:44px}}
 @media(prefers-reduced-motion:reduce){.fsf{transition:none}.fsf.on img{transform:none;transition:none}}
+
+.wedgrid{grid-template-columns:1fr;max-width:760px}
