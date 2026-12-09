@@ -234,3 +234,4 @@ html{scroll-padding-top:80px}
 @media(prefers-reduced-motion:reduce){.fsf{transition:none}.fsf.on img{transform:none;transition:none}}
 
 .wedgrid{grid-template-columns:1fr;max-width:760px}
+.fs-cap b{display:none}
