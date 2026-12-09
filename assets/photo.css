@@ -235,3 +235,7 @@ html{scroll-padding-top:80px}
 
 .wedgrid{grid-template-columns:1fr;max-width:760px}
 .fs-cap b{display:none}
+
+.mason{columns:4 190px;column-gap:10px}.mason figure{margin-bottom:10px}
+@media(max-width:900px){.mason{columns:3 150px}}
+@media(max-width:560px){.mason{columns:3 100px;column-gap:6px}.mason figure{margin-bottom:6px}}
