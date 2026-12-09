@@ -214,9 +214,9 @@ html{scroll-padding-top:80px}
 .wed{overflow-x:clip}
 .fs{margin-top:8px;width:100vw;margin-left:calc(50% - 50vw)}
 .fs-stage{position:relative;height:min(78vh,720px);overflow:hidden;background:#0d0e13;outline-offset:-4px}
-.fsf{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s;cursor:zoom-in}
+.fsf{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .6s;cursor:zoom-in}
 .fsf.on{opacity:1;z-index:1}
-.fsf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform 0s linear 1.3s}
+.fsf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform 0s linear .7s}
 .fsf.on img{transform:scale(1.09);transition:transform 8s linear 0s}
 .fs-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(0deg,rgba(6,7,11,.72),rgba(6,7,11,0) 48%)}
 .fs-cap{position:absolute;left:max(24px,calc((100vw - 1160px)/2));bottom:46px;z-index:3;color:#fff;pointer-events:none;transition:opacity .5s,transform .6s}
