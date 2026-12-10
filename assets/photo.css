@@ -254,3 +254,5 @@ html{scroll-padding-top:80px}
 @media(max-width:800px){.ab-g{grid-template-columns:1fr;gap:28px}.ab-ph{max-width:320px}.about{padding-top:60px;padding-bottom:60px}}
 
 .hero2 .tag{margin:0 0 30px;max-width:600px;font-size:clamp(19px,2.3vw,26px)}
+
+.hero2 .tag{margin:10px 0 6px;max-width:640px;font-size:clamp(20px,2.6vw,30px)}
