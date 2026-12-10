@@ -32,6 +32,8 @@ var rv=$('.rv');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(r){io.observe(r)})}else{rv.forEach(function(r){r.classList.add('in')})}
 /* counter */
 $('[data-count]').forEach(function(el){var end=+el.getAttribute('data-count'),done=false;el.textContent='0'+(el.getAttribute('data-suf')||'');var o=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!done){done=true;var t0=null;(function f(t){t0=t0||t;var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+(el.getAttribute('data-suf')||'');if(p<1)requestAnimationFrame(f)})(performance.now())}},{threshold:.6});o.observe(el)});
+/* gallery: shuffle on every load */
+(function(){var m=document.querySelector('.mason');if(!m)return;var a=[].slice.call(m.children);for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}a.forEach(function(f){m.appendChild(f)})})();
 /* filters */
 var chips=$('.chip'),figs=$('.mason figure');
 chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});var f=c.getAttribute('data-f');figs.forEach(function(g){g.hidden=!(f==='all'||g.getAttribute('data-c')===f)})})});
