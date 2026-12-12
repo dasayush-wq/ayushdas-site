@@ -174,3 +174,9 @@
 .logo-ef{display:inline-flex;align-items:center;line-height:0}
 .logo-ef img{display:block;height:48px;width:auto;border-radius:8px}
 @media(max-width:560px){.logo-ef img{height:38px}}
+
+.hero .tag{font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:clamp(20px,2.4vw,28px);line-height:1.25;margin:6px 0 14px;color:var(--teal)}
+.eab{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.eab-ph{margin:0}.eab-ph img{width:100%;height:auto;display:block;border-radius:20px}
+.eab-t p{margin:0 0 14px}
+@media(max-width:760px){.eab{grid-template-columns:1fr}.eab-ph{max-width:320px}}
