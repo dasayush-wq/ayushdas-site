@@ -1,0 +1,72 @@
+/* ===== GLASS PREVIEW (scoped to body.glass) ===== */
+html{background:#EAF0F6}
+body.glass{--g-bg:rgba(255,255,255,.52);--g-bd:rgba(255,255,255,.78);--g-blur:20px;--spring:cubic-bezier(.3,1.5,.5,1);--ease:cubic-bezier(.2,.8,.2,1);background:transparent}
+.aur{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(160deg,#EEF4FA,#F6F0E8)}
+.aur i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.8;animation:gdrift 26s ease-in-out infinite alternate;will-change:transform}
+.aur i:nth-child(1){width:560px;height:560px;background:#7FDACB;left:-160px;top:12%}
+.aur i:nth-child(2){width:480px;height:480px;background:#FFD891;right:-120px;top:2%;animation-duration:31s;animation-delay:-9s}
+.aur i:nth-child(3){width:600px;height:600px;background:#A9CDFF;left:36%;top:52%;animation-duration:35s;animation-delay:-15s}
+.aur i:nth-child(4){width:420px;height:420px;background:#DCC6FF;right:6%;top:74%;animation-duration:29s}
+.aur i:nth-child(5){width:380px;height:380px;background:#FFC1AE;left:8%;top:78%;opacity:.6;animation-duration:33s}
+@keyframes gdrift{to{transform:translate3d(110px,-80px,0) scale(1.2)}}
+/* sections become transparent so the colour field shows through */
+.glass .band,.glass .chapter,.glass .band-mist,.glass .band-cream{background:transparent}
+.glass .chapter{border-top:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(20,121,111,.12)}
+.glass .ch-porque,.glass .ch-empresas,.glass .band-navy{background:rgba(16,19,31,.80);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);border-top:1px solid rgba(255,255,255,.25)}
+/* the glass recipe */
+.glass .card,.glass .vs,.glass .paper,.glass .faq details,.glass .calc,.glass .club,.glass .ppanel,.glass .rcard,.glass .rhl,.glass .rsub div,.glass .hero-v .panel,.glass .hchip,.glass .info-p,.glass .nav-sticky,.glass .stat,.glass .quiz{
+ position:relative;background:var(--g-bg);backdrop-filter:blur(var(--g-blur)) saturate(180%);-webkit-backdrop-filter:blur(var(--g-blur)) saturate(180%);border:1px solid var(--g-bd);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),0 22px 44px -24px rgba(31,52,92,.38);
+ transition:transform .42s var(--ease),box-shadow .42s var(--ease),background .26s,border-color .26s}
+.glass .paper{border-top:1px solid var(--g-bd)}
+.glass .club{border:1.5px dashed rgba(242,169,75,.9)}
+.glass .ppanel{background:rgba(255,255,255,.4)}
+.glass .nav-sticky{border-radius:0;border-width:0 0 1px 0;background:rgba(250,249,245,.58);transition:background .3s,box-shadow .3s}
+.glass .nav-sticky.sm{background:rgba(250,249,245,.8);box-shadow:0 10px 30px -18px rgba(31,52,92,.5)}
+.glass .info-p{--g-blur:40px;background:rgba(255,255,255,.78)}
+/* positions that must not be overridden */
+.glass .hchip{position:absolute}.glass .nav-sticky{position:sticky}.glass .info-p{position:fixed}
+/* nested: no glass on glass */
+.glass .tile,.glass .vs-r>div,.glass .vs-h>div,.glass .bar .t{background:rgba(255,255,255,.5);backdrop-filter:none}
+.glass .vs{--g-bg:rgba(255,255,255,.5)}
+/* navy sections: dark glass cards */
+.glass .on-navy .card,.glass .on-navy .card-dark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 22px 44px -24px rgba(0,0,0,.6);color:#fff}
+.glass .on-navy .card.light{background:rgba(255,255,255,.82);color:var(--ink)}
+/* specular highlight + pointer sheen */
+.glass .quiz::before,.glass .card::before,.glass .paper::before,.glass .calc::before,.glass .ppanel::before,.glass .club::before,.glass .rcard::before,.glass .hero-v .panel::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,0) 40%)}
+.glass .quiz::after,.glass .card::after,.glass .paper::after,.glass .rcard::after,.glass .calc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .28s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.65),transparent 65%)}
+.glass .quiz:hover::after,.glass .card:hover::after,.glass .paper:hover::after,.glass .rcard:hover::after,.glass .calc:hover::after{opacity:1}
+.glass .card:hover,.glass .rcard:hover{transform:translateY(-6px);border-color:#fff;box-shadow:inset 0 1.5px 0 #fff,0 34px 56px -24px rgba(31,52,92,.5)}
+/* controls */
+.glass .btn{transition:transform .26s var(--spring),box-shadow .26s,background .26s}
+.glass .btn:hover{transform:translateY(-2px) scale(1.03)}
+.glass .btn:active{transform:scale(.96);transition-duration:80ms}
+.glass .btn-teal{background:linear-gradient(180deg,#1E9486,#14796F);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 12px 26px -12px rgba(20,121,111,.8)}
+.glass .btn-line{background:rgba(255,255,255,.4);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);border:1.5px solid rgba(255,255,255,.9);color:var(--ink);box-shadow:inset 0 1.5px 0 #fff,0 10px 24px -14px rgba(31,52,92,.5)}
+.glass .band-navy .btn-line,.glass .on-navy .btn-line{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5)}
+.glass .jc button,.glass .rchips button,.glass .ctab,.glass .ptab,.glass .rcty button{background:rgba(255,255,255,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff;transition:transform .26s var(--spring),background .26s}
+.glass .jc button:hover,.glass .rchips button:hover,.glass .ctab:hover,.glass .ptab:hover{transform:translateY(-2px);background:rgba(255,255,255,.8)}
+.glass .jc button:active,.glass .rchips button:active,.glass .ctab:active{transform:scale(.95)}
+.glass .jc button[aria-pressed="true"],.glass .rchips button[aria-pressed="true"],.glass .ctab.on,.glass .ptab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.glass a:focus-visible,.glass button:focus-visible,.glass summary:focus-visible,.glass input:focus-visible{outline:none;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--amber)}
+/* scroll reveal */
+.glass .grv{opacity:0;transform:translateY(28px) scale(.985);filter:blur(5px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+.glass .grv.in{opacity:1;transform:none;filter:none}
+.glass .grv.in:hover{transition-delay:0s}
+/* hero tilt + idle breath */
+.glass .hero-v .panel{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s var(--ease)}
+.glass .hc1{animation:gbreath 4.2s ease-in-out infinite}.glass .hc2{animation:gbreath 4.2s ease-in-out -2s infinite}
+@keyframes gbreath{50%{transform:translateY(-6px)}}
+/* scroll progress */
+.gprog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#14796F,#F2A94B);z-index:99}
+/* booking pill + cookie banner */
+.glass .bpill,.glass #bpill{backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(255,255,255,.6)}
+@media(prefers-reduced-transparency:reduce){.glass .card,.glass .vs,.glass .paper,.glass .faq details,.glass .calc,.glass .club,.glass .ppanel,.glass .rcard,.glass .rhl,.glass .rsub div,.glass .hero-v .panel,.glass .hchip,.glass .info-p,.glass .nav-sticky,.glass .stat,.glass .quiz,.glass .btn-line,.glass .ch-porque,.glass .ch-empresas,.glass .band-navy{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important}.glass .ch-porque,.glass .ch-empresas,.glass .band-navy{background:#10131F!important}.glass .on-navy .card{background:#1C2A4D!important}}
+@media(prefers-reduced-motion:reduce){.aur i,.glass .hc1,.glass .hc2{animation:none}.glass .grv{opacity:1;transform:none;filter:none;transition:none}.glass .card:hover,.glass .rcard:hover{transform:none}}
+@media(max-width:640px){body.glass{--g-blur:12px}.aur i{filter:blur(50px)}.aur i:nth-child(n+4){display:none}}
+/* dark glass for dark cards */
+.glass .card-dark,.glass .card.card-dark{background:rgba(20,33,61,.80);border-color:rgba(255,255,255,.35);color:#fff;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 26px 50px -22px rgba(10,20,50,.7)}
+.glass .card-dark h3,.glass .card-dark .price{color:#fff}
+.glass .card-dark::before{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%)}
+.glass .on-navy .card::before{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%)}
+.glass .on-navy .card::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.16),transparent 65%)}
