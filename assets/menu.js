@@ -100,3 +100,40 @@ c.addEventListener('click',t);c.addEventListener('keydown',function(e){if(e.key=
 var cs=document.getElementById('cs');
 if(cs){cs.addEventListener('input',function(){document.getElementById('csb').style.clipPath='inset(0 0 0 '+this.value+'%)'})}
 })();
+
+/* ===== UX upgrades ===== */
+(function(){
+var es=/^es/i.test(document.documentElement.lang||'');
+function pickPlan(i){var t=document.querySelectorAll('.calc [data-g=p] .ctab');if(t[i])t[i].click()}
+document.addEventListener('click',function(e){var p=e.target.closest('.pick');if(p&&p.dataset.plan!==undefined)pickPlan(+p.dataset.plan)});
+/* quiz */
+var qz=document.getElementById('quiz');
+if(qz){var N=es?['La Suite Ejecutiva','El Núcleo Profesional','La Narrativa Global','Módulo de Presentaciones','Coaching de Entrevistas']:['The Executive Suite','The Professional Core','The Global Narrative','Presentations module','Interview Coaching'];
+var D=es?['45.000 CLP por hora · Niveles B2 · C1','35.000 CLP por hora · Niveles B1 · B2','25.000 CLP por hora · Niveles A2 · B1','Pide una cotización · Nivel B2 · C1','35.000 CLP por clase, 2 clases · Nivel B1 · C1']:['45.000 CLP per hour · Levels B2 · C1','35.000 CLP per hour · Levels B1 · B2','25.000 CLP per hour · Levels A2 · B1','Ask for a quote · Level B2 · C1','35.000 CLP per class, 2 lessons · Level B1 · C1'];
+var T=qz.dataset;
+function sel(k){var o=qz.querySelector('[data-q="'+k+'"] [aria-pressed="true"]');return o?o.dataset.v:''}
+function draw(){var a=sel('1'),b=sel('2'),i;
+if(a==='i')i=4;else if(a==='p')i=3;else if(a==='t')i=2;else i=b==='f'?0:b==='m'?1:2;
+var r=document.getElementById('qr');r.querySelector('.qn').textContent=N[i];r.querySelector('.qd').textContent=D[i];
+var bt=r.querySelector('.pick');bt.dataset.plan=i;bt.textContent=i===3?T.ask:T.calc}
+qz.querySelectorAll('.qo').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');draw()})});draw()}
+/* FAQ search */
+var fq=document.getElementById('fq');
+if(fq){var ds=[].slice.call(document.querySelectorAll('#faq details')),cat='all',no=document.getElementById('fnone');
+function f(){var q=fq.value.toLowerCase().trim(),n=0;ds.forEach(function(d){var ok=(cat==='all'||d.dataset.cat===cat)&&(!q||d.textContent.toLowerCase().indexOf(q)>-1);d.style.display=ok?'':'none';if(ok)n++});no.style.display=n?'none':''}
+fq.addEventListener('input',f);
+document.querySelector('.fcats').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');cat=b.dataset.c;f()})}
+/* booking pill */
+var hero=document.querySelector('.hero');
+if(hero){var bk=document.createElement('a');bk.className='bk';bk.href='https://wa.me/56947438112?text='+encodeURIComponent(es?'Hola! Quiero saber más sobre el coaching de inglés':"Hi! I'd like to know more about English coaching");bk.target='_blank';bk.rel='noopener';bk.textContent=es?'Reserva tu diagnóstico GRATIS de 20 min':'Book your FREE 20-min diagnostic';document.body.appendChild(bk);
+var cta=document.getElementById('diagnostico');
+function bkv(){var y=window.scrollY,hh=hero.getBoundingClientRect().bottom+y;var inCta=cta&&cta.getBoundingClientRect().top<innerHeight&&cta.getBoundingClientRect().bottom>0;bk.classList.toggle('on',y>hh&&!inCta)}
+addEventListener('scroll',bkv,{passive:true});addEventListener('resize',bkv);bkv()}
+/* chapter rail */
+var ch=[].slice.call(document.querySelectorAll('.chapter'));
+if(ch.length){var rl=document.createElement('nav');rl.className='rail';rl.setAttribute('aria-label',es?'Capítulos':'Chapters');
+ch.forEach(function(c){var n=c.querySelector('.chap'),h=c.querySelector('h2');var a=document.createElement('a');a.href='#'+c.id;a.setAttribute('aria-label',(n?n.textContent+' ':'')+(h?h.textContent:''));a.innerHTML='<span>'+(n?n.textContent+' · ':'')+(h?h.textContent:'')+'</span><i></i>';a.style.setProperty('--rc',getComputedStyle(c).getPropertyValue('--cn').trim()||'#14796F');rl.appendChild(a)});
+document.body.appendChild(rl);var as=[].slice.call(rl.children);
+function rv(){var act=-1;ch.forEach(function(c,i){if(c.getBoundingClientRect().top<=innerHeight*.4)act=i});as.forEach(function(a,i){a.classList.toggle('on',i===act)});rl.style.visibility=act<0?'hidden':'visible'}
+addEventListener('scroll',rv,{passive:true});addEventListener('resize',rv);rv()}
+})();
