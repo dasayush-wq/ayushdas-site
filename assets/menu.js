@@ -140,20 +140,21 @@ addEventListener('scroll',rv,{passive:true});addEventListener('resize',rv);rv()}
 
 /* ===== student voices ===== */
 (function(){var v=document.getElementById('voces');if(!v)return;
-var cards=[].slice.call(v.querySelectorAll('.rcard')),list=v.querySelector('.rlist'),T=v.dataset,best=cards.filter(function(c){return c.dataset.best==='1'}),i=0,cat='all',sort='best',shown=5;
+var cards=[].slice.call(v.querySelectorAll('.rcard')),list=v.querySelector('.rlist'),T=v.dataset,best=cards.filter(function(c){return c.dataset.best==='1'}),i=0,cat='all',ctry='all',sort='best',shown=5;
 var hq=v.querySelector('.rhl blockquote'),hc=v.querySelector('.rhl cite'),dots=v.querySelector('.rdots');
-function H(){var c=best[i];hq.textContent=c.querySelector('p').textContent;hc.textContent=c.dataset.n+' · '+c.dataset.d;[].forEach.call(dots.children,function(d,k){if(k===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')})}
+function H(){var c=best[i];hq.textContent=c.querySelector('p').textContent;hc.textContent=c.dataset.n+(c.dataset.cn?' · '+c.dataset.cn:'')+' · '+c.dataset.d;[].forEach.call(dots.children,function(d,k){if(k===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')})}
 best.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(k+1)+'/'+best.length);b.onclick=function(){i=k;H()};dots.appendChild(b)});
 v.querySelector('.rprev').onclick=function(){i=(i+best.length-1)%best.length;H()};v.querySelector('.rnext').onclick=function(){i=(i+1)%best.length;H()};
 var tm=null;function auto(){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;clearInterval(tm);tm=setInterval(function(){if(document.hidden)return;i=(i+1)%best.length;H()},7000)}
 v.querySelector('.rhl').addEventListener('mouseenter',function(){clearInterval(tm)});v.querySelector('.rhl').addEventListener('mouseleave',auto);v.querySelectorAll('.rctl button').forEach(function(b){b.addEventListener('click',function(){clearInterval(tm)})});
-cards.forEach(function(c){var p=c.querySelector('p');if(p.textContent.length>230){c.classList.add('clamp');var b=document.createElement('button');b.type='button';b.className='rtog';b.textContent=T.rm;b.setAttribute('aria-expanded','false');b.onclick=function(){var o=c.classList.toggle('clamp');b.textContent=o?T.rm:T.rl;b.setAttribute('aria-expanded',o?'false':'true')};c.appendChild(b)}});
+cards.forEach(function(c){var p=c.querySelector('p');if(p.textContent.length>230){c.classList.add('clamp');var b=document.createElement('button');b.type='button';b.className='rtog';b.textContent=T.rm;b.setAttribute('aria-expanded','false');b.onclick=function(){var o=c.classList.toggle('clamp');b.textContent=o?T.rm:T.rl;b.setAttribute('aria-expanded',o?'false':'true')};(c.querySelector('.rb')||c).appendChild(b)}});
 var none=document.createElement('p');none.className='rnone';none.textContent=T.none;none.hidden=true;list.after(none);
-function L(){var a=cards.filter(function(c){return cat==='all'||(' '+c.dataset.t+' ').indexOf(' '+cat+' ')>-1});
+function L(){var a=cards.filter(function(c){return (cat==='all'||(' '+c.dataset.t+' ').indexOf(' '+cat+' ')>-1)&&(ctry==='all'||c.dataset.k===ctry)});
 a.sort(function(x,y){return sort==='best'?(y.dataset.best-x.dataset.best)||(y.dataset.ts-x.dataset.ts):(y.dataset.ts-x.dataset.ts)});
 cards.forEach(function(c){c.hidden=true});a.forEach(function(c,k){list.appendChild(c);c.hidden=k>=shown;var bt=c.querySelector('.bt');if(bt)bt.hidden=false});
 none.hidden=a.length>0;more.hidden=a.length<=shown}
 var more=v.querySelector('.rmore');more.onclick=function(){shown+=5;L()};
 v.querySelector('.rchips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.c){cat=b.dataset.c;shown=5;v.querySelectorAll('.rchips [data-c]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}
 else if(b.classList.contains('rsort')){sort=sort==='best'?'new':'best';b.textContent=sort==='best'?T.sb:T.sn}L()});
+v.querySelector('.rcty').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;ctry=b.dataset.k;shown=5;v.querySelectorAll('.rcty button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});L()});
 H();L();auto()})();
