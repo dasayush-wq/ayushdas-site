@@ -175,8 +175,9 @@ rail.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDe
 function tick(t){var dt=Math.min((t-last)/1000||0,.05);last=t;
 if(!drag){if(Math.abs(tgt-off)>.5)off+=(tgt-off)*Math.min(1,dt*9);else{if(play&&!hov)off+=38*SP[si][0]*dt;tgt=off}}
 while(off>=half){off-=half;tgt-=half}while(off<0){off+=half;tgt+=half}
-track.style.transform='translate3d('+(-off)+'px,0,0)';requestAnimationFrame(tick)}
-requestAnimationFrame(tick);
+track.style.transform='translate3d('+(-off)+'px,0,0)';if(vis)requestAnimationFrame(tick);else running=false}
+var vis=true,running=true;requestAnimationFrame(tick);
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!running){running=true;last=0;requestAnimationFrame(tick)}},{rootMargin:'80px'}).observe(ROOT);
 var cnt=document.getElementById('vxcnt2');
 ROOT.querySelectorAll('.chip[data-c]').forEach(function(b){b.onclick=function(){ROOT.querySelectorAll('.chip[data-c]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});cat=b.dataset.c;
 L=cat==='all'?R.slice():R.filter(function(r){return (' '+r.g+' ').indexOf(' '+cat+' ')>-1});
@@ -218,7 +219,7 @@ function setN(n){var m=Math.round(40/n),m8=Math.round(40/8);[].forEach.call(seg.
 var a=Math.max(.3,m/40*1.9);[].forEach.call(wave.children,function(w){w.style.setProperty('--a',(a*(.45+Math.random()*.9)).toFixed(2))});
 cnt(gm,m);document.getElementById('gt').textContent=(n===1?D.one:D.many).replace('{m}',m);
 var x=(m/m8).toFixed(1).replace('.0','');document.getElementById('gcmp').innerHTML='<span>'+D.c8+': <b>'+m8+' min</b></span><span>'+D.cn.replace('{n}',n===1?'1 (1:1)':n)+': <b>'+m+' min</b></span><span>'+D.cx.replace('{x}',x)+'</span>'}
-setN(6);gm.textContent='0';once(gx,function(){setN(6)},.4)}
+setN(6);gm.textContent='0';once(gx,function(){setN(6)},.4);if(HIO)new IntersectionObserver(function(e){gx.classList.toggle('live',e[0].isIntersecting)},{threshold:.1}).observe(gx);else gx.classList.add('live')}
 /* proof */
 var pf=document.getElementById('pflow');
 if(pf)once(pf,function(){pf.classList.add('go');var f=document.getElementById('ladf'),m=document.getElementById('ladm'),fr=document.querySelector('.lad-r .from'),to=document.querySelector('.lad-r .to');
