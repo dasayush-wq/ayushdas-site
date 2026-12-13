@@ -27,7 +27,7 @@ body.glass{--g-bg:rgba(255,255,255,.52);--g-bd:rgba(255,255,255,.78);--g-blur:20
 /* positions that must not be overridden */
 .glass .hchip{position:absolute}.glass .nav-sticky{position:sticky}.glass .info-p{position:fixed}
 /* nested: no glass on glass */
-.glass .tile,.glass .vs-r>div,.glass .vs-h>div,.glass .bar .t{background:rgba(255,255,255,.5);backdrop-filter:none}
+.glass .tile,.glass .bar .t{background:rgba(255,255,255,.5);backdrop-filter:none}
 .glass .vs{--g-bg:rgba(255,255,255,.5)}
 /* navy sections: dark glass cards */
 .glass .on-navy .card,.glass .on-navy .card-dark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 22px 44px -24px rgba(0,0,0,.6);color:#fff}
@@ -70,3 +70,17 @@ body.glass{--g-bg:rgba(255,255,255,.52);--g-bd:rgba(255,255,255,.78);--g-blur:20
 .glass .card-dark::before{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%)}
 .glass .on-navy .card::before{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%)}
 .glass .on-navy .card::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.16),transparent 65%)}
+/* blur lives on a pseudo layer where the box holds fixed pop-ups (info popovers, menu) */
+.glass .vs,.glass .nav-sticky{backdrop-filter:none;-webkit-backdrop-filter:none}
+.glass .vs{background:none}
+.glass .vs::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;background:rgba(255,255,255,.5);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+.glass .vs>*{position:relative;z-index:1}
+.glass .nav-sticky{background:none;border:0;box-shadow:none}
+.glass .nav-sticky::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(250,249,245,.58);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.8);box-shadow:inset 0 -1px 0 rgba(255,255,255,.4);transition:background .3s,box-shadow .3s;background-image:none}
+.glass .nav-sticky.sm::before{background:rgba(250,249,245,.82);box-shadow:0 10px 30px -18px rgba(31,52,92,.5)}
+/* table columns keep their identity */
+.glass .vs-h .a{background:rgba(255,255,255,.45)}
+.glass .vs-h .b{background:linear-gradient(180deg,#1E9486,#14796F);color:#fff}
+.glass .vs-r .b{background:rgba(20,121,111,.10)}
+.glass .vs-r>div,.glass .vs-h>div{backdrop-filter:none}
+.glass .info-p{background:rgba(255,255,255,.92)}
