@@ -92,7 +92,7 @@ var pq=document.getElementById('porque');
 if(pq&&window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)').matches){
 pq.classList.add('flip-on');
 pq.querySelectorAll('.card[data-ex]').forEach(function(c){var h=c.innerHTML;c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-pressed','false');
-function t(){var f=c.classList.toggle('flipped');c.setAttribute('aria-pressed',f?'true':'false');c.innerHTML=f?'<p>'+c.dataset.ex+'</p>':h}
+var tm;function t(){clearTimeout(tm);var f=c.classList.toggle('flipped');c.setAttribute('aria-pressed',f?'true':'false');c.innerHTML=f?'<p>'+c.dataset.ex+'</p>':h;if(f)tm=setTimeout(function(){if(c.classList.contains('flipped'))t()},7000)}
 c.addEventListener('click',t);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})})}
 
 })();
@@ -198,7 +198,7 @@ var ES=(document.documentElement.lang||'').indexOf('es')===0,RM=window.matchMedi
 function once(el,fn,th){if(!el)return;if(!HIO){fn();return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();fn()}},{threshold:th||.3});o.observe(el)}
 /* hero: random review each load */
 (function(){var gl=document.getElementById('gl');if(!gl||!window.__VR)return;
-var P=window.__VR.filter(function(r){return r.k!=='in'&&r.t&&r.t.length>40});if(!P.length)return;var r=P[Math.floor(Math.random()*P.length)],t=r.t.replace(/\s+/g,' ').trim();
+var P=window.__VR.filter(function(r){return r.k!=='in'&&r.n.toLowerCase().indexOf('anonym')<0&&r.t&&r.t.length>40});if(!P.length)return;var r=P[Math.floor(Math.random()*P.length)],t=r.t.replace(/\s+/g,' ').trim();
 if(t.length>170){t=t.slice(0,170);t=t.slice(0,t.lastIndexOf(' '))+'\u2026'}
 document.getElementById('gq').textContent='\u201c'+t+'\u201d';document.getElementById('gnm').textContent=r.n;document.getElementById('gav').textContent=r.n.charAt(0).toUpperCase();
 var f=document.getElementById('gfl');if(r.k){f.src='/assets/flags/'+r.k+'.svg';document.getElementById('gct').textContent=ES?r.ce:r.c}else f.remove();
@@ -236,8 +236,14 @@ var bi=[].slice.call(paper.querySelectorAll('.bars i'));bi.forEach(function(i){i
 var tl=[].slice.call(paper.querySelectorAll('.tile b')).filter(function(b){return /^\d+\.\d$/.test(b.textContent.trim())});tl.forEach(function(b){b.dataset.f=b.textContent.trim();b.dataset.n=b.dataset.f;b.dataset.d=1});
 once(paper,function(){bi.forEach(function(i){i.style.width=i.dataset.w});tl.forEach(cu)},.3)}
 /* scroll reveals + hover lift for the other sections */
-var SEL='#por-que-1a1 .vs,#porque .card,#personas .card,#personas .quiz,#calculadora .calc,#empresas .card,#club .club,#terminos .card,#camino .ptabs,#camino .ppanels,#faq .fsearch,#faq details';
+var SEL='#por-que-1a1 .vs-r,#porque .card,#personas .card,#personas .quiz,#calculadora .calc,#empresas .card,#club .club,#terminos .card,#camino .ptabs,#camino .ppanels,#faq .fsearch,#faq details';
 var els=[].slice.call(document.querySelectorAll(SEL));
 els.forEach(function(e,i){e.classList.add('rv');if(e.matches('.card,.quiz,.calc,#faq details'))e.classList.add('hv');e.style.setProperty('--rk',(i%4))});
 if(!HIO||RM){els.forEach(function(e){e.classList.add('in')})}else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)})}
+
+/* terms: hanging emojis + click burst */
+var TC=[].slice.call(document.querySelectorAll('#terminos .card')),EM=['\ud83d\udcc5','\ud83d\udcb8','\u23f0','\ud83e\uddf1'];
+TC.forEach(function(c,i){var e=document.createElement('span');e.className='emo';e.setAttribute('aria-hidden','true');e.textContent=EM[i%EM.length];c.appendChild(e);
+c.addEventListener('click',function(ev){if(RM)return;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
+for(var k=0;k<6;k++){var s=document.createElement('span');s.className='burst';s.textContent=EM[i%EM.length];s.style.setProperty('--dx',((Math.random()-.5)*120).toFixed(0)+'px');s.style.setProperty('--dy',(-(50+Math.random()*70)).toFixed(0)+'px');s.style.setProperty('--r',((Math.random()-.5)*80).toFixed(0)+'deg');c.appendChild(s);setTimeout(function(x){x.remove()}.bind(null,s),900)}})});
 })();

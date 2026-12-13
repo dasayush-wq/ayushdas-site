@@ -476,3 +476,39 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 
 .gxp.live .wave i{animation-play-state:running}
 .hero-v .gl,.hero-v .glass,.ps,.astat,.rv{will-change:auto}
+
+/* ===== round 3: hero position, smaller stats on top, section 2 + 11 interactions ===== */
+.hero-v .gl{top:auto;bottom:22px;right:-16px;transform:translateY(14px) scale(.97)}
+@media(max-width:560px){.hero-v .gl{top:auto;bottom:12px;right:8px}}
+.eab .astats{grid-column:1/-1;margin:8px 0 6px;padding:12px;gap:10px;border-radius:20px}
+.eab .astat{padding:11px 13px 10px;border-radius:14px}
+.eab .astat .si{font-size:18px;margin-bottom:2px}
+.eab .astat b{font-size:19px}.eab .astat span{font-size:12.5px;line-height:1.35}
+/* section 2 rows */
+#por-que-1a1 .vs-r.rv{transform:translateX(-24px)}#por-que-1a1 .vs-r.rv.in{transform:none}
+#por-que-1a1 .vs-r .a,#por-que-1a1 .vs-r .b{transition:opacity .3s,background .3s,box-shadow .3s}
+#por-que-1a1 .vs-r:hover .a{opacity:.5}
+#por-que-1a1 .vs-r:hover .b{background:#D3EDE6;box-shadow:inset 4px 0 0 var(--teal)}
+#por-que-1a1 .vs-r:hover .l{color:var(--teal)}
+#por-que-1a1 .vs-r .b::before{display:inline-block;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+#por-que-1a1 .vs-r.in .b::before{animation:ckpop .6s cubic-bezier(.3,1.8,.5,1) calc(var(--rk,0)*.08s + .3s) backwards}
+#por-que-1a1 .vs-r:hover .b::before{transform:scale(1.5) rotate(-10deg)}
+@keyframes ckpop{from{transform:scale(0) rotate(-40deg);opacity:0}}
+#por-que-1a1 .info-b{transition:transform .25s,background .25s,color .25s}#por-que-1a1 .info-b:hover{transform:scale(1.2) rotate(8deg)}#por-que-1a1 .info-b:active{transform:scale(.9)}
+/* section 3 flip card back in sync */
+#porque.flip-on .card:active{transform:scale(.98)}
+/* section 11 terms */
+#terminos .card{position:relative;overflow:visible;transition:opacity .6s,transform .3s cubic-bezier(.2,.9,.2,1),box-shadow .3s,border-color .3s,background .3s;cursor:pointer;user-select:none}
+#terminos .card.rv.in:hover{transform:translateY(-8px) rotate(-.6deg);border-color:var(--teal);box-shadow:0 22px 36px -22px rgba(20,33,61,.5)}
+#terminos .card.rv.in:active{transform:translateY(-2px) scale(.98)}
+#terminos .card h3{transition:color .25s}#terminos .card:hover h3{color:var(--teal)}
+#terminos .emo{position:absolute;top:-18px;right:16px;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 8px 18px -8px rgba(20,33,61,.45);display:grid;place-items:center;font-size:24px;line-height:1;transform-origin:50% -10px;pointer-events:none}
+#terminos .card.in .emo{animation:swing 1.2s cubic-bezier(.3,.6,.4,1) calc(var(--rk,0)*.12s + .4s) both}
+#terminos .card:hover .emo{animation:swing2 .9s ease-in-out infinite}
+@keyframes swing{0%{transform:rotate(0) scale(0)}40%{transform:rotate(22deg) scale(1)}65%{transform:rotate(-14deg)}85%{transform:rotate(6deg)}100%{transform:rotate(0)}}
+@keyframes swing2{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+#terminos .card.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.04)}}
+#terminos .burst{position:absolute;right:30px;top:0;font-size:20px;pointer-events:none;animation:burst .9s ease-out forwards;z-index:5}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){#terminos .emo,#terminos .card:hover .emo{animation:none!important}}
+.eab{row-gap:22px}
