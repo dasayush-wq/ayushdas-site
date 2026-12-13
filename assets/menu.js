@@ -252,7 +252,7 @@ for(var k=0;k<6;k++){var s=document.createElement('span');s.className='burst';s.
 (function(){if(!window.__VR||!('IntersectionObserver' in window))return;
 var es=document.documentElement.lang==='es',ch=[].slice.call(document.querySelectorAll('.chapter'));if(!ch.length)return;
 var hero=((document.getElementById('gnm')||{}).textContent||'').trim();
-var P=window.__VR.filter(function(r){return r.n.toLowerCase().indexOf('anonym')<0&&r.t&&r.t.length>40&&r.n!==hero});if(P.length<2)return;
+var P=window.__VR.filter(function(r){return r.t&&r.t.length>40&&(r.n!==hero||r.n.toLowerCase().indexOf('anonym')===0)});if(P.length<2)return;
 for(var i=P.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=P[i];P[i]=P[j];P[j]=x}
 var box=document.createElement('div');box.className='ftr';box.setAttribute('aria-live','off');document.body.appendChild(box);
 var n=0,cur=null,off=false,last=null;
@@ -261,7 +261,7 @@ function hide(){if(cur){kill(cur);cur=null}}
 function show(){if(off)return;var r=P[n++%P.length],d=document.createElement('aside');d.className='ftc in';
 var t=r.t.replace(/\s+/g,' ').trim(),f=r.k?'<img src="'+(location.pathname.indexOf('/en/')>-1?'../../':'../')+'assets/flags/'+r.k+'.svg" alt="" width="19" height="13">':'';
 d.innerHTML='<button type="button" class="ftx" aria-label="'+(es?'Cerrar':'Close')+'">×</button><div class="ftt">'+(es?'Lo que dicen mis alumnos':'What students say')+'</div><div class="fts" aria-hidden="true">★★★★★</div><q></q><div class="ftw"><span class="fta"></span><b></b>'+f+'<small></small></div>';
-d.querySelector('q').textContent='“'+t+'”';d.querySelector('.fta').textContent=r.n.charAt(0).toUpperCase();d.querySelector('b').textContent=r.n;d.querySelector('small').textContent=(es?r.ce:r.c)||'';
+d.querySelector('q').textContent='“'+t+'”';d.querySelector('.fta').textContent=r.n.charAt(0).toUpperCase();d.querySelector('b').textContent=(es&&r.n.toLowerCase().indexOf('anonym')===0)?'An\u00f3nimo':r.n;d.querySelector('small').textContent=(es?r.ce:r.c)||'';
 d.querySelector('.ftx').onclick=function(){off=true;hide()};
 box.appendChild(d);requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove('in')})});hide();cur=d}
 var io=new IntersectionObserver(function(e){e.forEach(function(en){if(!en.isIntersecting||en.target===last)return;last=en.target;
