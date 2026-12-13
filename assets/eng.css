@@ -302,9 +302,9 @@
 #voces .sub:hover{transform:translateY(-3px);border-color:rgba(240,185,74,.6);background:rgba(240,185,74,.07)}
 #voces .sub b{font:400 30px 'Fraunces',serif;color:var(--cream);display:block}
 #voces .sub small{font-size:13px;color:var(--mut)}
-#voces .bar{height:4px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}
-#voces .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--gold));transition:width 1.4s cubic-bezier(.2,.8,.2,1) .4s}
-#voces.on .bar i{width:var(--w)}
+#voces .vbar{height:4px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}
+#voces .vbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--gold));transition:width 1.4s cubic-bezier(.2,.8,.2,1) .4s}
+#voces.on .vbar i{width:var(--w)}
 #voces .ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 #voces .chip{font:inherit;font-size:14px;color:var(--cream);background:transparent;border:1px solid rgba(255,255,255,.22);padding:7px 15px;border-radius:999px;cursor:pointer;transition:all .2s}
 #voces .chip:hover{border-color:var(--gold);transform:translateY(-1px)}
