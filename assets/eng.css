@@ -523,3 +523,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .ch-faq{--g:"12";--gc:rgba(20,121,111,.09);background:radial-gradient(900px 420px at 100% 0%,rgba(20,121,111,.22),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(242,169,75,.14),transparent 60%),linear-gradient(180deg,#EBF6F4,#D6EAE6)}
 .ch-camino{--g:"13";--gc:rgba(168,111,10,.1);background:radial-gradient(900px 420px at 0% 0%,rgba(242,169,75,.26),transparent 60%),radial-gradient(700px 400px at 100% 100%,rgba(20,121,111,.16),transparent 60%),linear-gradient(180deg,#FBF7EC,#F6ECD3)}
 @media(max-width:700px){.ch-club::after,.ch-terminos::after,.ch-faq::after,.ch-camino::after{font-size:200px;top:-20px}}
+
+/* floating testimonial */
+.ftr{position:fixed;top:86px;right:18px;width:min(300px,calc(100vw - 36px));z-index:40;pointer-events:none}
+.ftc{pointer-events:auto;position:absolute;top:0;right:0;width:100%;border-radius:22px;padding:15px 18px 14px;color:#fff;background:linear-gradient(135deg,rgba(18,26,56,.93),rgba(18,26,56,.82));border:1px solid rgba(255,255,255,.26);box-shadow:0 22px 44px -14px rgba(8,12,30,.55),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .55s cubic-bezier(.2,.9,.2,1),opacity .45s}
+.ftc.in,.ftc.out{transform:translateX(36px);opacity:0}
+.ftt{font-size:10.5px;letter-spacing:.14em;font-weight:700;color:#8fe0d3;text-transform:uppercase;margin-bottom:5px;padding-right:22px}
+.fts{color:#FFD98A;letter-spacing:3px;font-size:14px}
+.ftc q{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;quotes:none;font:italic 400 14.5px/1.45 'Fraunces',Georgia,serif;margin:6px 0 10px}
+.ftw{display:flex;align-items:center;gap:8px;font-size:13.5px}.ftw b{font-weight:700}.ftw small{opacity:.85;font-size:12px}.ftw img{border-radius:2px}
+.fta{width:26px;height:26px;border-radius:50%;background:#fff;color:#14213D;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.ftx{position:absolute;top:7px;right:10px;background:none;border:0;color:#fff;opacity:.65;font-size:20px;line-height:1;cursor:pointer;padding:4px}.ftx:hover{opacity:1}.ftx:focus-visible{outline:2px solid #fff;border-radius:6px}
+@media(max-width:700px){.ftr{top:72px;right:10px;width:calc(100vw - 20px)}.ftc q{-webkit-line-clamp:2}}
+@media(prefers-reduced-motion:reduce){.ftc{transition:none}}
+@media(min-width:1280px){.ftr{right:48px;top:90px}}
