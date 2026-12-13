@@ -10,9 +10,8 @@ body.glass{--g-bg:rgba(255,255,255,.52);--g-bd:rgba(255,255,255,.78);--g-blur:20
 .aur i:nth-child(5){width:380px;height:380px;background:#FFC1AE;left:8%;top:78%;opacity:.6;animation-duration:33s}
 @keyframes gdrift{to{transform:translate3d(110px,-80px,0) scale(1.2)}}
 /* sections become transparent so the colour field shows through */
-.glass .band,.glass .chapter,.glass .band-mist,.glass .band-cream{background:transparent}
-.glass .chapter{border-top:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(20,121,111,.12)}
-.glass .ch-porque,.glass .ch-empresas,.glass .band-navy{background:rgba(16,19,31,.80);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);border-top:1px solid rgba(255,255,255,.25)}
+.glass .band-mist,.glass .band-cream{background:transparent}
+.glass .ch-porque,.glass .ch-empresas,.glass .band-navy{background:rgba(16,19,31,.80);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);}
 /* the glass recipe */
 .glass .card,.glass .vs,.glass .paper,.glass .faq details,.glass .calc,.glass .club,.glass .ppanel,.glass .rcard,.glass .rhl,.glass .rsub div,.glass .hero-v .panel,.glass .hchip,.glass .info-p,.glass .nav-sticky,.glass .stat,.glass .quiz{
  position:relative;background:var(--g-bg);backdrop-filter:blur(var(--g-blur)) saturate(180%);-webkit-backdrop-filter:blur(var(--g-blur)) saturate(180%);border:1px solid var(--g-bd);
@@ -84,3 +83,18 @@ body.glass{--g-bg:rgba(255,255,255,.52);--g-bd:rgba(255,255,255,.78);--g-blur:20
 .glass .vs-r .b{background:rgba(20,121,111,.10)}
 .glass .vs-r>div,.glass .vs-h>div{backdrop-filter:none}
 .glass .info-p{background:rgba(255,255,255,.92)}
+
+/* each chapter keeps its own colour: tinted wash over the aurora, coloured rule, soft top glow */
+.glass .chapter{border-top:6px solid var(--cr,#14796F);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65);
+ background:linear-gradient(180deg,color-mix(in srgb,var(--cr,#14796F) 20%,transparent),transparent 320px),color-mix(in srgb,var(--cb,#FAF9F5) 84%,transparent)}
+.glass .ch-porque,.glass .ch-empresas{background:linear-gradient(180deg,color-mix(in srgb,var(--cr) 30%,transparent),transparent 360px),rgba(16,19,31,.82)}
+.glass .chapter .chap{text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.glass .ch-voces{--cb:#EEF4DC}
+/* contrast fixes on navy */
+.glass .band-navy .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 18px 36px -20px rgba(0,0,0,.6);color:var(--cream)}
+.glass .on-navy .card.light{background:rgba(250,250,247,.95);border-color:#fff;color:var(--ink)}
+.glass .on-navy .card.light::before{background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,0) 40%)}
+/* shine and sheen layers sit behind the content, never over the text */
+.glass .quiz,.glass .card,.glass .paper,.glass .calc,.glass .ppanel,.glass .club,.glass .rcard,.glass .hero-v .panel{isolation:isolate}
+.glass .quiz::before,.glass .quiz::after,.glass .card::before,.glass .card::after,.glass .paper::before,.glass .paper::after,.glass .calc::before,.glass .calc::after,.glass .ppanel::before,.glass .club::before,.glass .rcard::before,.glass .rcard::after,.glass .hero-v .panel::before{z-index:-1}
+.glass .band-navy .stat{padding:18px 20px;border-radius:18px}
