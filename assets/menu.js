@@ -198,7 +198,7 @@ var ES=(document.documentElement.lang||'').indexOf('es')===0,RM=window.matchMedi
 function once(el,fn,th){if(!el)return;if(!HIO){fn();return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();fn()}},{threshold:th||.3});o.observe(el)}
 /* hero: random review each load */
 (function(){var gl=document.getElementById('gl');if(!gl||!window.__VR)return;
-var P=window.__VR.filter(function(r){return r.n.toLowerCase().indexOf('anonym')<0&&r.t&&r.t.length>40});if(!P.length)return;var r=P[Math.floor(Math.random()*P.length)],t=r.t.replace(/\s+/g,' ').trim();
+var P=window.__VR.filter(function(r){return r.k!=='in'&&r.n.toLowerCase().indexOf('anonym')<0&&r.t&&r.t.length>40});if(!P.length)return;var r=P[Math.floor(Math.random()*P.length)],t=r.t.replace(/\s+/g,' ').trim();
 if(t.length>170){t=t.slice(0,170);t=t.slice(0,t.lastIndexOf(' '))+'\u2026'}
 document.getElementById('gq').textContent='\u201c'+t+'\u201d';document.getElementById('gnm').textContent=r.n;document.getElementById('gav').textContent=r.n.charAt(0).toUpperCase();
 var f=document.getElementById('gfl');if(r.k){f.src='/assets/flags/'+r.k+'.svg';document.getElementById('gct').textContent=ES?r.ce:r.c}else f.remove();
