@@ -512,3 +512,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 @keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 @media(prefers-reduced-motion:reduce){#terminos .emo,#terminos .card:hover .emo{animation:none!important}}
 .eab{row-gap:22px}
+
+/* ===== round 3b: rich chapter backgrounds (student-voices standard) ===== */
+.ch-club,.ch-terminos,.ch-faq,.ch-camino{position:relative;overflow:clip;isolation:isolate}
+.ch-club>.wrap,.ch-terminos>.wrap,.ch-faq>.wrap,.ch-camino>.wrap{position:relative;z-index:1}
+.ch-club::before,.ch-terminos::before,.ch-faq::before,.ch-camino::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(var(--dot,rgba(20,33,61,.10)) 1px,transparent 1.2px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.ch-club::after,.ch-terminos::after,.ch-faq::after,.ch-camino::after{content:var(--g,"");position:absolute;right:3%;top:-50px;z-index:-1;font:400 340px/1 'DM Serif Display',Georgia,serif;color:var(--gc,rgba(20,33,61,.06));pointer-events:none;letter-spacing:-.04em}
+.ch-club{--g:"10";--gc:rgba(91,63,163,.09);background:radial-gradient(900px 420px at 100% 0%,rgba(123,92,196,.26),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(232,104,150,.14),transparent 60%),linear-gradient(180deg,#F4F0FB,#E5DDF4)}
+.ch-terminos{--g:"11";--gc:rgba(94,90,78,.09);background:radial-gradient(900px 420px at 0% 0%,rgba(242,169,75,.16),transparent 60%),radial-gradient(700px 400px at 100% 100%,rgba(138,133,118,.2),transparent 60%),linear-gradient(180deg,#F7F4EB,#EAE5D6)}
+.ch-faq{--g:"12";--gc:rgba(20,121,111,.09);background:radial-gradient(900px 420px at 100% 0%,rgba(20,121,111,.22),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(242,169,75,.14),transparent 60%),linear-gradient(180deg,#EBF6F4,#D6EAE6)}
+.ch-camino{--g:"13";--gc:rgba(168,111,10,.1);background:radial-gradient(900px 420px at 0% 0%,rgba(242,169,75,.26),transparent 60%),radial-gradient(700px 400px at 100% 100%,rgba(20,121,111,.16),transparent 60%),linear-gradient(180deg,#FBF7EC,#F6ECD3)}
+@media(max-width:700px){.ch-club::after,.ch-terminos::after,.ch-faq::after,.ch-camino::after{font-size:200px;top:-20px}}
