@@ -542,3 +542,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 
 /* mobile: no hero review, no floating review */
 @media(max-width:700px){.hero-v .gl,.ftr{display:none!important}}
+
+/* talk-time: no cropping on narrow screens */
+.gxp>*{min-width:0}.wave{overflow:hidden}.wave i{flex:1 1 0;max-width:6px;min-width:2px}
+@media(max-width:860px){.gxp{grid-template-columns:minmax(0,1fr)}}
