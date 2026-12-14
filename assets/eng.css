@@ -560,3 +560,4 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .cl{font-size:14.5px}.cg{gap:6px}.ctab{font-size:13.5px;padding:7px 13px}
 .cres{padding:15px;border-radius:15px;gap:10px 18px}.ctot{font-size:clamp(30px,8.5vw,38px)}.csub{font-size:13.5px}
 }
+.seo-foot{max-width:680px;margin:0 auto 14px;font-size:12.5px;line-height:1.55;opacity:.7;text-align:center}
