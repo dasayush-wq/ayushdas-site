@@ -546,3 +546,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 /* talk-time: no cropping on narrow screens */
 .gxp>*{min-width:0}.wave{overflow:hidden}.wave i{flex:1 1 0;max-width:6px;min-width:2px}
 @media(max-width:860px){.gxp{grid-template-columns:minmax(0,1fr)}}
+
+/* mobile: slightly smaller talk-time, plan finder and calculator */
+@media(max-width:700px){
+.gxp{padding:20px 18px;gap:26px;border-radius:24px}
+.gxp h3{font-size:25px;margin:6px 0 10px}.gx-sub{font-size:14.5px}
+.seg{gap:6px;margin:16px 0}.seg button{min-width:42px;height:42px;font-size:15px;border-radius:12px}
+.wave{height:52px}.bignum b{font-size:clamp(66px,19vw,84px)}.biglab{font-size:15.5px;margin-bottom:14px}
+.grid60{gap:4px}.gx-cmp{font-size:12px;gap:8px}.gx-cmp span{padding:4px 10px}.gx-ex{font-size:11.5px}
+.quiz{padding:20px 18px;gap:13px;border-radius:20px}.quiz h3{font-size:23px}
+.qo{gap:6px}.qo button{font-size:14px;padding:7px 13px}
+.calc{padding:18px 16px;gap:14px;border-radius:20px}
+.cl{font-size:14.5px}.cg{gap:6px}.ctab{font-size:13.5px;padding:7px 13px}
+.cres{padding:15px;border-radius:15px;gap:10px 18px}.ctot{font-size:clamp(30px,8.5vw,38px)}.csub{font-size:13.5px}
+}
