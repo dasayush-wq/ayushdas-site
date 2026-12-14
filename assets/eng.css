@@ -539,3 +539,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 @media(min-width:1280px){.ftr{right:48px;top:90px}}
 
 .hero-v .gbtn{font-size:12.5px;padding:8px 14px;gap:6px}
+
+/* mobile: no hero review, no floating review */
+@media(max-width:700px){.hero-v .gl,.ftr{display:none!important}}
