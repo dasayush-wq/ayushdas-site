@@ -70,3 +70,5 @@ body.lf{background:#e9e9e6;color:#111;min-height:100vh;min-height:100svh;display
 }
 @media(min-width:861px) and (max-width:1100px){.lf-ask{display:none}}
 @media(prefers-reduced-motion:reduce){.lf-half,.lf-btn{transition:none}}
+
+.lf-seo{max-width:640px;margin:0 auto 10px;font-size:12.5px;line-height:1.5;opacity:.7;text-align:center}
