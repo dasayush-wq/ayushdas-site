@@ -8,11 +8,13 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 gtag('js',new Date());
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+ID;document.head.appendChild(s);
 /* Cloudflare Web Analytics: cookieless, no personal data, counts every visit regardless of the choice below */
-if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var cf=document.createElement('script');cf.type='module';cf.src='https://static.cloudflareinsights.com/beacon.min.js';cf.setAttribute('data-cf-beacon','{"token": "723cb53e1b0b4de8ad8f70da1fe20e74"}');document.head.appendChild(cf)}
+if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var cf=document.createElement('script');cf.type='module';cf.src='https://static.cloudflareinsights.com/beacon.min.js';cf.setAttribute('data-cf-beacon','{"token": "723cb53e1b0b4de8ad8f70da1fe20e74"}');document.head.appendChild(cf);
+/* Umami: cookieless too; honours Do Not Track; production domain only */
+var um=document.createElement('script');um.defer=true;um.src='https://cloud.umami.is/script.js';um.setAttribute('data-website-id','5c88e8de-3872-463c-9d7f-eb4d6739f970');um.setAttribute('data-domains','ayushdas.com,www.ayushdas.com');um.setAttribute('data-do-not-track','true');document.head.appendChild(um)}
 
 var es=/^es/i.test(document.documentElement.lang||'');
-var T=es?{t:'Uso cookies de Google Analytics para ver qué páginas son útiles. Además, estadísticas anónimas sin cookies (Cloudflare). Sin publicidad ni venta de datos.',a:'Aceptar',d:'Rechazar',l:'Preferencias de cookies'}
-        :{t:'I use Google Analytics cookies to see which pages are useful, plus anonymous cookie-free stats (Cloudflare). No ads, no selling data.',a:'Accept',d:'Decline',l:'Cookie settings'};
+var T=es?{t:'Uso cookies de Google Analytics para ver qué páginas son útiles. Además, estadísticas anónimas sin cookies (Cloudflare y Umami). Sin publicidad ni venta de datos.',a:'Aceptar',d:'Rechazar',l:'Preferencias de cookies'}
+        :{t:'I use Google Analytics cookies to see which pages are useful, plus anonymous cookie-free stats (Cloudflare, Umami). No ads, no selling data.',a:'Accept',d:'Decline',l:'Cookie settings'};
 function choose(v){try{localStorage.setItem(KEY,v)}catch(e){}
 gtag('consent','update',{analytics_storage:st(v)});var b=document.getElementById('cc');if(b)b.remove()}
 function css(){if(document.getElementById('cc-css'))return;var c=document.createElement('style');c.id='cc-css';
@@ -25,7 +27,7 @@ if(f){var a=document.createElement('a');a.className='cc-l';a.textContent=T.l;a.h
 if(saved!=='granted'&&saved!=='denied')show()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 
-function ev(n,p){gtag('event',n,p||{})}
+function ev(n,p){gtag('event',n,p||{});try{if(window.umami&&window.umami.track)window.umami.track(n,p||{})}catch(e){}}
 function lang(){return es?'es':'en'}
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
 var a=t.closest('a');
