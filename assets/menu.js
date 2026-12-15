@@ -270,3 +270,8 @@ ch.forEach(function(c){io.observe(c)});
 /* hide again if the user returns to the hero */
 var hh=document.querySelector('.hero-v')||document.querySelector('.hero');if(hh){new IntersectionObserver(function(e){if(e[0].isIntersecting){last=null;hide()}},{threshold:.35}).observe(hh)}
 })();
+
+/* mobile bio read more */
+(function(){var b=document.getElementById('biorm'),c=document.getElementById('bioc');if(!b||!c)return;var t=c.parentNode;t.classList.add('bio-on');b.hidden=false;
+b.addEventListener('click',function(){var o=c.classList.toggle('open');c.style.maxHeight=o?c.scrollHeight+'px':'';b.setAttribute('aria-expanded',o);b.firstElementChild.textContent=o?b.dataset.less:b.dataset.more});
+window.addEventListener('resize',function(){if(c.classList.contains('open'))c.style.maxHeight=c.scrollHeight+'px'})})();
