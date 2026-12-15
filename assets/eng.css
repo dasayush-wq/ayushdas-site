@@ -593,3 +593,4 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .eab-t.bio-on .bio-rm i{font-style:normal;transition:transform .3s}.eab-t.bio-on .bio-rm[aria-expanded=true] i{transform:rotate(180deg)}
 .eab-t.bio-on .bio-rm:focus-visible{outline:3px solid var(--amber);outline-offset:3px}}
 @media(prefers-reduced-motion:reduce){.eab-t.bio-on .bio-c{transition:none}}
+@media(max-width:700px){.chapter .gxp .gx-eb{font-size:13.4px}.chapter .gxp h3{font-size:26.4px}.chapter .gxp .gx-sub{font-size:15.9px}}
