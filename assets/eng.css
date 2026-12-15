@@ -541,7 +541,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .hero-v .gbtn{font-size:12.5px;padding:8px 14px;gap:6px}
 
 /* mobile: no hero review, no floating review */
-@media(max-width:700px){.ftr{display:none!important}.hero-v .gl{zoom:.333;width:250px;right:-6px;top:-22px}}
+@media(max-width:700px){.ftr{display:none!important}.hero-v .gl{zoom:.667;width:225px;right:-6px;top:-22px}}
 
 /* talk-time: no cropping on narrow screens */
 .gxp>*{min-width:0}.wave{overflow:hidden}.wave i{flex:1 1 0;max-width:6px;min-width:2px}
