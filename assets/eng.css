@@ -572,3 +572,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 #voces .nm{font-size:13px}#voces .fl{font-size:11px;gap:4px}#voces .fl img{width:14px;height:10px}#voces .q{font-size:13px;line-height:1.45}#voces .st{font-size:10px;margin-top:8px}
 #voces .spot{margin-top:16px;padding:16px;gap:12px;min-height:130px;border-radius:16px}#voces .spot .av{width:46px;height:46px;font-size:18px}#voces .spot blockquote{font-size:15px}
 #voces .who{margin-top:10px;font-size:12px;gap:8px}#voces .cc{font-size:11px;padding:2px 9px 2px 6px}#voces .cc img{width:15px;height:10px}#voces .hint{font-size:11px;margin-top:8px}}
+@media(max-width:700px){
+#informe .chap{font-size:26px;margin-bottom:-12px}#informe .eyebrow{font-size:10px}#informe h2{font-size:24px}#informe .intro{font-size:14px;margin-bottom:14px}
+#informe .sec{padding-top:40px;padding-bottom:36px}
+#informe .rep{gap:20px}#informe .rep-l{gap:12px;flex:1 1 100%}#informe .rep-r{flex:1 1 100%}
+#informe .parts{gap:9px}#informe .parts li{gap:10px;padding:9px 11px;border-radius:12px}#informe .parts .pn{width:30px;height:30px;font-size:12px}
+#informe .parts b{font-size:14px}#informe .parts p{font-size:12px;margin:2px 0 0}#informe .note{font-size:12px}
+#informe .paper{padding:16px;gap:9px;border-radius:14px;border-top-width:6px;position:static}#informe .p-h{font-size:15px}#informe .p-h span{font-size:9px;margin-top:2px}
+#informe .pz{padding:6px;gap:6px}#informe .tiles{gap:6px}#informe .tile{padding:8px;border-radius:10px}#informe .tile span{font-size:9px}#informe .tile b{font-size:20px}#informe .tile small{font-size:10px}
+#informe .paper h4{font-size:10px;margin-top:2px}#informe .bars{gap:5px}#informe .bar{grid-template-columns:96px 1fr 30px;gap:6px;font-size:11px}#informe .bar .t{height:7px}
+#informe .map{gap:5px}#informe .map li{font-size:11px;padding:7px 9px;border-radius:9px}#informe .pzt{font-size:11px}#informe .paper figcaption{font-size:10px;padding-top:6px}}
