@@ -106,3 +106,10 @@ tr:last-child td{border-bottom:0}
 .foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding:0 0 40px;font-size:16px;color:var(--muted)}
 .foot a{font-weight:700;color:var(--ink)}
 @media(max-width:560px){.nav{padding:16px 0;gap:10px}.logo{font-size:24px;letter-spacing:5px}.nav-r{gap:10px 14px;font-size:15px}.lang{font-size:13px}.lang a{padding:5px 11px}.btn{width:100%}.hero .acts .btn{width:100%}}
+
+/* language switch: flags */
+.lang a{display:flex;align-items:center;justify-content:center}
+.lang img{display:block;width:26px;height:18px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.18);opacity:.7;transition:opacity .2s,transform .2s}
+.lang a[aria-current="true"] img{opacity:1}
+.lang a:hover img{opacity:1;transform:scale(1.08)}
+@media(max-width:560px){.lang img{width:23px;height:16px}}
