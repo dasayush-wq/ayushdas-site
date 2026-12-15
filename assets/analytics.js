@@ -7,10 +7,12 @@ function st(v){return v==='granted'?'granted':'denied'}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:st(saved),wait_for_update:500});
 gtag('js',new Date());
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+ID;document.head.appendChild(s);
+/* Cloudflare Web Analytics: cookieless, no personal data, counts every visit regardless of the choice below */
+if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var cf=document.createElement('script');cf.type='module';cf.src='https://static.cloudflareinsights.com/beacon.min.js';cf.setAttribute('data-cf-beacon','{"token": "723cb53e1b0b4de8ad8f70da1fe20e74"}');document.head.appendChild(cf)}
 
 var es=/^es/i.test(document.documentElement.lang||'');
-var T=es?{t:'Uso cookies de Google Analytics para ver qué páginas son útiles. Sin publicidad ni venta de datos.',a:'Aceptar',d:'Rechazar',l:'Preferencias de cookies'}
-        :{t:'I use Google Analytics cookies to see which pages are useful. No ads, no selling data.',a:'Accept',d:'Decline',l:'Cookie settings'};
+var T=es?{t:'Uso cookies de Google Analytics para ver qué páginas son útiles. Además, estadísticas anónimas sin cookies (Cloudflare). Sin publicidad ni venta de datos.',a:'Aceptar',d:'Rechazar',l:'Preferencias de cookies'}
+        :{t:'I use Google Analytics cookies to see which pages are useful, plus anonymous cookie-free stats (Cloudflare). No ads, no selling data.',a:'Accept',d:'Decline',l:'Cookie settings'};
 function choose(v){try{localStorage.setItem(KEY,v)}catch(e){}
 gtag('consent','update',{analytics_storage:st(v)});var b=document.getElementById('cc');if(b)b.remove()}
 function css(){if(document.getElementById('cc-css'))return;var c=document.createElement('style');c.id='cc-css';
