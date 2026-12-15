@@ -22,3 +22,18 @@
 .biz-final{background:#14796F;color:#fff;text-align:center;padding:60px 6vw}.biz-final h2{font:400 34px 'DM Serif Display',Georgia,serif;margin:0}.biz-final p{margin:8px 0 22px;opacity:.9}
 .biz-more{margin-top:22px}.biz-more a{color:#14796F;font-weight:700}
 @media(max-width:700px){.biz-s{padding:52px 0}.biz-hero{padding:56px 0 60px}.biz-hero::after{font-size:170px}}
+/* link to main English site */
+.biz-hero .wrap{position:relative}
+.biz-main{display:block;position:absolute;right:0;top:50%;transform:translateY(-50%);width:300px;padding:26px 26px 24px;border-radius:30px;text-decoration:none;color:#14213D;background:linear-gradient(150deg,#FFD98A,#F2A94B 60%,#E8922E);box-shadow:0 30px 60px -24px rgba(0,0,0,.7),0 0 0 4px rgba(255,255,255,.14);overflow:hidden;animation:bmfloat 4.5s ease-in-out infinite;transition:box-shadow .3s}
+.biz-main::before{content:"";position:absolute;top:-40%;left:-60%;width:40%;height:180%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(18deg);animation:bmshine 5s ease-in-out infinite}
+@keyframes bmfloat{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 9px))}}
+@keyframes bmshine{0%,55%{left:-60%}100%{left:130%}}
+.bm-k{display:block;font-size:11.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#7A3F00;margin-bottom:10px}
+.biz-main b{display:block;font:400 32px/1.08 'DM Serif Display',Georgia,serif;color:#14213D}
+.bm-s{display:block;font-size:14.5px;line-height:1.4;margin:12px 0 0;color:#3a2a10;max-width:190px}
+.bm-go{position:absolute;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#14213D;color:#F2A94B;display:grid;place-items:center;font-style:normal;font-size:28px;font-weight:700;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.biz-main:hover{box-shadow:0 36px 70px -22px rgba(0,0,0,.8),0 0 0 4px rgba(255,255,255,.3)}
+.biz-main:hover .bm-go{transform:translateX(6px) scale(1.1)}
+@media(min-width:1000px) and (max-width:1180px){.biz-main{right:24px}}
+@media(min-width:1000px){.biz-hero h1,.biz-hero p{max-width:min(640px,calc(100% - 340px))}}
+@media(max-width:999px){.biz-main{position:relative;right:auto;top:auto;transform:none;animation:none;width:100%;margin:0 0 26px;padding:20px 20px 20px}.biz-main b{font-size:26px}.bm-s{max-width:calc(100% - 80px)}.bm-go{width:50px;height:50px;right:16px;bottom:16px}}
