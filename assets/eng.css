@@ -561,3 +561,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .cres{padding:15px;border-radius:15px;gap:10px 18px}.ctot{font-size:clamp(30px,8.5vw,38px)}.csub{font-size:13.5px}
 }
 .seo-foot{max-width:680px;margin:0 auto 14px;font-size:12.5px;line-height:1.55;opacity:.7;text-align:center}
+@media(max-width:700px){
+#voces .sec{padding:40px 0 36px}#voces .chap{font-size:16px}#voces h2{font-size:24px}#voces .eb{font-size:10px;margin:4px 0 6px}
+#voces::after{font-size:270px;top:-46px}
+#voces .top{gap:14px}#voces .score{gap:14px}#voces .big{font-size:46px;min-width:72px;padding:12px 16px;border-radius:16px}#voces .stars{font-size:15px;gap:3px}#voces .cnt{font-size:12px;margin-top:3px}
+#voces .subs{margin:20px 0;gap:9px}#voces .sub{padding:9px 11px;border-radius:11px}#voces .sub b{font-size:20px}#voces .sub small{font-size:11px}#voces .vbar{margin-top:6px}
+#voces .ctl{gap:6px;margin-bottom:12px}#voces .chip{font-size:12px;padding:5px 10px}#voces .spd{font-size:11px;padding:5px 9px}#voces .ib{width:30px;height:30px;font-size:14px}
+#voces .track{gap:10px;padding:8px 20px}#voces .vrail{margin:0 -20px}
+#voces .cardb{width:190px;padding:12px 13px 13px;border-radius:13px}#voces .hd{gap:8px;margin-bottom:8px}#voces .av{width:30px;height:30px;font-size:13px}
+#voces .nm{font-size:13px}#voces .fl{font-size:11px;gap:4px}#voces .fl img{width:14px;height:10px}#voces .q{font-size:13px;line-height:1.45}#voces .st{font-size:10px;margin-top:8px}
+#voces .spot{margin-top:16px;padding:16px;gap:12px;min-height:130px;border-radius:16px}#voces .spot .av{width:46px;height:46px;font-size:18px}#voces .spot blockquote{font-size:15px}
+#voces .who{margin-top:10px;font-size:12px;gap:8px}#voces .cc{font-size:11px;padding:2px 9px 2px 6px}#voces .cc img{width:15px;height:10px}#voces .hint{font-size:11px;margin-top:8px}}
