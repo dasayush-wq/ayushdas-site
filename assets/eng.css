@@ -584,3 +584,4 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 #informe .map{gap:5px}#informe .map li{font-size:11px;padding:7px 9px;border-radius:9px}#informe .pzt{font-size:11px}#informe .paper figcaption{font-size:10px;padding-top:6px}}
 @media(max-width:700px){.chapter:not(#voces):not(#informe)>.wrap{zoom:.65}.chapter:not(#voces):not(#informe) .gxp,.chapter:not(#voces):not(#informe) .quiz,.chapter:not(#voces):not(#informe) .calc{zoom:1.12}}
 @media(max-width:700px){.hero .hero-t{zoom:.65}}
+@media(max-width:700px){.chapter#sobre-mi>.wrap{zoom:1}}
