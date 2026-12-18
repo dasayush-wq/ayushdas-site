@@ -37,3 +37,4 @@
 @media(min-width:1000px) and (max-width:1180px){.biz-main{right:24px}}
 @media(min-width:1000px){.biz-hero h1,.biz-hero p{max-width:min(640px,calc(100% - 340px))}}
 @media(max-width:999px){.biz-main{position:relative;right:auto;top:auto;transform:none;animation:none;width:100%;margin:0 0 26px;padding:20px 20px 20px}.biz-main b{font-size:26px}.bm-s{max-width:calc(100% - 80px)}.bm-go{width:50px;height:50px;right:16px;bottom:16px}}
+.biz-price{max-width:880px}.biz-price .tw{margin:14px 0;background:#fff;color:#14213D}.biz-price table{width:100%;border-collapse:collapse;font-size:15px}.biz-price th,.biz-price td{padding:9px 12px;text-align:left;border-bottom:1px solid rgba(20,33,61,.12)}.biz-price th{font-size:12px;text-transform:uppercase;letter-spacing:.06em}.biz-price td small{color:#667}.biz-price p b{font:700 1em system-ui,sans-serif;color:#F2A94B}
