@@ -595,3 +595,4 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 @media(prefers-reduced-motion:reduce){.eab-t.bio-on .bio-c{transition:none}}
 @media(max-width:700px){.chapter .gxp .gx-eb{font-size:14.8px}.chapter .gxp h3{font-size:27.8px}.chapter .gxp .gx-sub{font-size:17.3px}}
 .eyebrow .hl2{background:#F2A94B;color:#2b1a00;font-weight:800;padding:3px 10px;border-radius:99px;letter-spacing:.12em;box-shadow:0 4px 12px -4px rgba(242,169,75,.8)}
+.astats{background:rgba(16,19,31,.72)}.astat{background:rgba(255,255,255,.06)}
