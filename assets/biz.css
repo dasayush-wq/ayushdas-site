@@ -7,7 +7,7 @@
 .biz-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .biz-btn{display:inline-block;border-radius:99px;padding:13px 22px;font-weight:700;text-decoration:none;transition:transform .2s}.biz-btn:hover{transform:translateY(-3px)}
 .biz-b1{background:#F2A94B;color:#2b1a00}.biz-b2{border:1.5px solid rgba(255,255,255,.4);color:#fff}
-.biz-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.biz-chips span{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);border-radius:99px;padding:9px 18px;font-size:17px;font-weight:600}
+.biz-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.biz-chips span{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);border-radius:99px;padding:11px 22px;font-size:21px;font-weight:600}
 .biz-s{padding:70px 0;position:relative}.biz-s.alt{background:linear-gradient(180deg,#FFF6E6,#FAFAF7)}
 .biz-s h2{font:400 clamp(28px,4vw,42px)/1.1 'DM Serif Display',Georgia,serif;margin:0 0 8px}.biz-s .sub{color:#46506b;max-width:620px}
 .biz-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:34px}
