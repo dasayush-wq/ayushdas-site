@@ -184,8 +184,8 @@ L=cat==='all'?R.slice():R.filter(function(r){return (' '+r.g+' ').indexOf(' '+ca
 play=play;track.classList.add('fade');spot.classList.add('sw');setTimeout(function(){render();track.classList.remove('fade');cards.forEach(function(c){c.style.transitionDelay='0s'});show(0,true);spot.classList.remove('sw');
 cnt.textContent=cat==='all'?(ES?'Arrastra, desliza o usa las flechas \u00b7 pasa el cursor para pausar \u00b7 haz clic en una tarjeta para leerla':'Drag, swipe or use the arrows \u00b7 hover to pause \u00b7 click a card to read it'):(ES?L.length+(L.length>1?' reseñas':' reseña')+' en este grupo \u00b7 pasa el cursor para pausar \u00b7 haz clic en una tarjeta para leerla':L.length+' review'+(L.length>1?'s':'')+' in this group \u00b7 hover to pause \u00b7 click a card to read it')},280)}});
 render();show(0,true);
-var v=ROOT,big=document.getElementById('vxbig');
-function go(){v.classList.add('on');var t0=null;(function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1500,1),e=1-Math.pow(1-p,3);big.textContent=(5*e).toFixed(1);if(p<1)requestAnimationFrame(f)})(performance.now())}
+var v=ROOT,big=document.getElementById('vxbig');if(big)big.textContent='5.0';
+function go(){v.classList.add('on');var t0=null;(function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1500,1),e=1-Math.pow(1-p,3);if(p<1)requestAnimationFrame(f)})(performance.now())}
 if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.2}).observe(v)}else go();
 
 window.__VR=R;
@@ -213,13 +213,14 @@ if(gx){var seg=document.getElementById('gseg'),g60=document.getElementById('g60'
 for(var i=0;i<60;i++){var c=document.createElement('i');c.style.setProperty('--d',i);g60.appendChild(c)}
 for(var i=0;i<40;i++){var w=document.createElement('i');w.style.setProperty('--i',i);wave.appendChild(w)}
 for(var n=1;n<=8;n++)(function(n){var b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.textContent=n===1?'1:1':n;b.setAttribute('aria-label',n===1?'1:1':n+' '+D.ppl);b.onclick=function(){setN(n)};seg.appendChild(b)})(n);
-function cnt(el,to){var from=+el.textContent||0,t0=null;if(RM){el.textContent=to;return}(function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/700,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(performance.now())}
-function setN(n){var m=Math.round(40/n),m8=Math.round(40/8);[].forEach.call(seg.children,function(b,i){b.setAttribute('aria-checked',i+1===n?'true':'false')});
-[].forEach.call(g60.children,function(c,i){c.classList.toggle('on',i<m)});
-var a=Math.max(.3,m/40*1.9);[].forEach.call(wave.children,function(w){w.style.setProperty('--a',(a*(.45+Math.random()*.9)).toFixed(2))});
-cnt(gm,m);document.getElementById('gt').textContent=(n===1?D.one:D.many).replace('{m}',m);
-var x=(m/m8).toFixed(1).replace('.0','');document.getElementById('gcmp').innerHTML='<span>'+D.c8+': <b>'+m8+' min</b></span><span>'+D.cn.replace('{n}',n===1?'1 (1:1)':n)+': <b>'+m+' min</b></span><span>'+D.cx.replace('{x}',x)+'</span>'}
-setN(6);gm.textContent='0';once(gx,function(){setN(6)},.4);if(HIO)new IntersectionObserver(function(e){gx.classList.toggle('live',e[0].isIntersecting)},{threshold:.1}).observe(gx);else gx.classList.add('live')}
+function fm(v){return String(Math.round(v*10)/10)}
+function cnt(el,to){var from=+el.textContent||0,t0=null;if(RM){el.textContent=fm(to);return}(function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/700,1),e=1-Math.pow(1-p,3);el.textContent=fm(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(performance.now())}
+function setN(n){var m=42/n,m8=42/8,mr=Math.round(m);[].forEach.call(seg.children,function(b,i){b.setAttribute('aria-checked',i+1===n?'true':'false')});
+[].forEach.call(g60.children,function(c,i){c.classList.toggle('on',i<mr)});
+var a=Math.max(.3,m/42*1.9);[].forEach.call(wave.children,function(w){w.style.setProperty('--a',(a*(.45+Math.random()*.9)).toFixed(2))});
+cnt(gm,m);document.getElementById('gt').textContent=(n===1?D.one:D.many).replace('{m}',fm(m)).replace('{n}',n);
+var x=fm(m/m8);document.getElementById('gcmp').innerHTML='<span>'+D.c8+': <b>'+fm(m8)+' min</b></span><span>'+D.cn.replace('{n}',n===1?'1 (1:1)':n)+': <b>'+fm(m)+' min</b></span><span>'+D.cx.replace('{x}',x)+'</span>'}
+setN(1);gm.textContent='0';once(gx,function(){setN(1)},.4);if(HIO)new IntersectionObserver(function(e){gx.classList.toggle('live',e[0].isIntersecting)},{threshold:.1}).observe(gx);else gx.classList.add('live')}
 /* proof */
 var pf=document.getElementById('pflow');
 if(pf)once(pf,function(){pf.classList.add('go');var f=document.getElementById('ladf'),m=document.getElementById('ladm'),fr=document.querySelector('.lad-r .from'),to=document.querySelector('.lad-r .to');
