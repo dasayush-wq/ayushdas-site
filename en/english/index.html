@@ -26,7 +26,7 @@
 
 <script src="../../assets/analytics.js?v=747e5519"></script>
 <script src="../../assets/protect.js?v=3187a51c" defer></script>
-<link rel="stylesheet" href="../../assets/english-peach.css?v=fab437f0"></head>
+<link rel="stylesheet" href="../../assets/english-peach.css?v=dc43a880"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="nav-sticky"><div class="wrap"><header class="nav"><a class="logo logo-ef" href="../index.html" aria-label="English Frameworks by Ayush"><img src="../../assets/ef-logo.png" width="146" height="48" alt="English Frameworks by Ayush"></a><div class="nav-r"><a href="../photography/index.html">Photography</a><a href="#top" aria-current="page">English Teaching</a><nav class="lang" aria-label="Language"><a href="index.html" lang="en" hreflang="en" aria-label="English" aria-current="true"><img src="../../assets/flags/us.svg" alt="" width="26" height="18"></a><a href="../../ingles/index.html" lang="es" hreflang="es" aria-label="Español" ><img src="../../assets/flags/es.svg" alt="" width="26" height="18"></a></nav><div class="dd"><button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="ddm">Menu <span aria-hidden="true">▾</span></button><div class="dd-m" id="ddm" role="menu" aria-label="English Teaching sections" hidden><a role="menuitem" href="#sobre-mi">About me</a><a role="menuitem" href="#por-que-1a1">Why 1:1</a><a role="menuitem" href="#porque">Why this Mentorship?</a><a role="menuitem" href="#prueba">See your progress</a><a role="menuitem" href="#voces">Student reviews</a><a role="menuitem" href="#informe">Monthly report</a><a role="menuitem" href="#personas">One-on-one coaching plans</a><a role="menuitem" href="#calculadora">Plan calculator</a><a role="menuitem" href="#empresas">Corporate English programmes</a><a role="menuitem" href="#club">Table for Four (waitlist)</a><a role="menuitem" href="#terminos">Terms &amp; Conditions</a><a role="menuitem" href="#faq">FAQ</a><a class="go ext" role="menuitem" href="https://wa.me/56947438112?text=Hi!%20I%27d%20like%20to%20know%20more%20about%20English%20coaching" target="_blank" rel="noopener">Book on WhatsApp</a></div></div><a class="btn btn-teal btn-sm" href="https://wa.me/56947438112?text=Hi!%20I%27d%20like%20to%20know%20more%20about%20English%20coaching">WhatsApp</a></div></header></div><div class="rbar" aria-hidden="true"><i></i></div></div>
@@ -99,7 +99,20 @@ io.observe(sec)})})();</script><script>(function(){var sec=document.getElementBy
 function set(o,sc){sec.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");if(sc)sec.scrollIntoView({block:"start",behavior:"smooth"})}
 b.addEventListener("click",function(){set(!sec.classList.contains("open"),true)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sec.classList.contains("open")){set(false,true);b.focus()}})})();</script><script>(function(){var sec=document.getElementById("rpt"),b=document.getElementById("rv");if(!sec||!b)return;
-function set(o,sc){sec.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");if(sc)sec.scrollIntoView({block:"start",behavior:"smooth"})}
+var mq=window.matchMedia("(min-width:900px)"),rm=window.matchMedia("(prefers-reduced-motion:reduce)");
+function snap(){var r=sec.querySelector(".rep"),els=[].slice.call(sec.querySelectorAll(".parts li")).concat([sec.querySelector(".paper")]);return{r:r,els:els,rects:els.map(function(e){return e.getBoundingClientRect()}),h:r.getBoundingClientRect().height}}
+function set(o,sc){var flip=mq.matches&&!rm.matches&&!!sec.animate,a;
+if(flip){a=snap();sec.classList.add("nt")}
+sec.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");
+if(flip){var ez="cubic-bezier(.4,0,.2,1)";
+a.els.forEach(function(e,i){var f=a.rects[i],l=e.getBoundingClientRect(),dx=f.left-l.left,dy=f.top-l.top;
+if(Math.abs(dx)+Math.abs(dy)+Math.abs(f.width-l.width)+Math.abs(f.height-l.height)<1)return;
+e.style.overflow="hidden";
+var an=e.animate([{transform:"translate("+dx+"px,"+dy+"px)",width:f.width+"px",height:f.height+"px"},{transform:"none",width:l.width+"px",height:l.height+"px"}],{duration:720,easing:ez});
+an.onfinish=an.oncancel=function(){e.style.overflow=""}});
+var h1=a.r.getBoundingClientRect().height;if(Math.abs(h1-a.h)>1)a.r.animate([{height:a.h+"px"},{height:h1+"px"}],{duration:720,easing:ez});
+requestAnimationFrame(function(){requestAnimationFrame(function(){sec.classList.remove("nt")})})}
+if(sc){var t=(o&&mq.matches)?sec.querySelector(".rep"):sec;window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-(t===sec?0:100),behavior:"smooth"})}}
 b.addEventListener("click",function(){set(!sec.classList.contains("open"),true)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sec.classList.contains("open")){set(false,true);b.focus()}})})();</script><script>(function(){var sec=document.getElementById("clb"),b=document.getElementById("cv");if(!sec||!b)return;
 function set(o,sc){sec.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");if(sc)sec.scrollIntoView({block:"start",behavior:"smooth"})}
