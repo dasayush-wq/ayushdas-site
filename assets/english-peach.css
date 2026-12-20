@@ -139,3 +139,4 @@ h1 em,h2 em,h3 em,.hero h1 em{font-style:italic;color:#B8742F;font-weight:300}
 .biz-c h3,.biz h2,.biz h3{font-family:'Fraunces',Georgia,serif;font-weight:300}
 .biz-c p{color:#3a4256}
 .biz-price b,.biz-price strong{color:#8F5A1E}.biz-price b.big,.biz-price>b:first-child{color:#1B2740}
+.biz-price p b,.biz-price div b,.biz-price .foot b{color:#8F5A1E!important}
