@@ -567,3 +567,21 @@ li .mi{width:16px;height:16px;color:#B8742F;vertical-align:-3px;margin-right:8px
 #rpt.open .fold-in{padding-top:40px}
 
 #rpt,#rpt *{overflow-anchor:none}
+
+/* ===== FAQ: four key questions <-> search + all questions ===== */
+#fqs .more-row.top{margin:14px 0 8px}
+#fqs .qv{display:inline-flex;align-items:center;gap:10px;transition:background .25s,color .25s,transform .2s,box-shadow .25s}
+#fqs .qv::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .4s}
+#fqs.open .qv::after{transform:rotate(-135deg) translateY(-2px)}
+#fqs .qv:hover{background:#1B2740;color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(27,39,64,.6)}
+#fqs .qv:active{transform:scale(.97)}#fqs .qv:focus-visible{outline:3px solid #B8742F;outline-offset:3px}
+#fqs .qv .t2{display:none}#fqs.open .qv .t1{display:none}#fqs.open .qv .t2{display:inline}
+#fqs .fold{display:grid;grid-template-rows:0fr;opacity:0;pointer-events:none;transition:grid-template-rows .7s cubic-bezier(.4,0,.2,1),opacity .5s}
+#fqs .fold-in{overflow:hidden;min-height:0}
+#fqs.open .fold{grid-template-rows:1fr;opacity:1;pointer-events:auto;transition-delay:.1s}
+#fqs:not(.open) .faq details.x{display:none}
+#fqs:not(.open) #fnone{display:none!important}
+@media(prefers-reduced-motion:reduce){#fqs *{transition:none!important;animation:none!important}}
+
+/* FAQ list uses the full 640px column (it shrank to its text width, so long questions ran into the + icon) */
+.ch-faq .faq,.ch-faq .fsearch{width:100%;box-sizing:border-box}
