@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: '35 13 * * *'   # every day, about 10:35 Santiago time
   workflow_dispatch:         # lets you run it by hand from the Actions tab
+  push:                      # also runs once whenever this file is edited, so changes get tested right away
+    paths:
+      - '.github/workflows/update-rate.yml'
 
 permissions:
   contents: write
