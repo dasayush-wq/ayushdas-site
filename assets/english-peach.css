@@ -275,3 +275,18 @@ h1 em,h2 em,h3 em,.hero h1 em{font-style:italic;color:#B8742F;font-weight:300}
 /* terms cards: no floating emoji */
 .ch-terminos .card::after,.ch-terminos .card>i,.ch-terminos .card>.ci,.ch-terminos .card>.ico{display:none!important}
 #voces .score .big,#voces #vxbig{flex:0 0 auto!important}
+/* ===== line icons (Option B: copper on sand) ===== */
+.ico,.mi{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.astat .si{width:44px;height:44px;border:0!important;background:#F4ECDF!important;color:#B8742F;font-size:0;transition:background .3s,color .3s,transform .3s}
+.astat .si .ico{width:21px;height:21px}
+.astats.in .astat:hover .si{background:#B8742F!important;color:#fff;transform:translateY(-3px)}
+.astat:hover .si{transform:translateY(-3px)}
+.ps .ic{width:40px;height:40px;border-radius:11px;background:#F4ECDF!important;color:#B8742F;box-shadow:none!important;font-size:0}
+.ps .ic .ico{width:19px;height:19px}
+.ps:hover .ic{background:#B8742F!important;color:#fff}
+.qe{font-size:0;color:#B8742F;display:flex;justify-content:center}.qe .ico{width:26px;height:26px}
+h3 .mi{width:17px;height:17px;color:#B8742F;vertical-align:-3px;margin-right:8px}
+li .mi{width:16px;height:16px;color:#B8742F;vertical-align:-3px;margin-right:8px}
+#terminos .emo{display:none!important}
+#terminos .card h3{display:flex;align-items:center}
+#terminos .card.rv.in:hover{transform:translateY(-3px);rotate:0deg}
