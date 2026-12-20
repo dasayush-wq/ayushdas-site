@@ -446,3 +446,23 @@ li .mi{width:16px;height:16px;color:#B8742F;vertical-align:-3px;margin-right:8px
 
 /* silent fold-up when the reader has moved away */
 .no-anim,.no-anim *,.no-anim *::before,.no-anim *::after{transition:none!important;animation:none!important}
+
+/* ===== Proof it works: V3 simple cards <-> full view ===== */
+#proof .tc{display:inline}#proof .tf{display:none}#proof.open .tc{display:none}#proof.open .tf{display:inline}
+#proof .intro .tc,#proof .intro .tf{animation:tfade .5s both}
+#proof .more-row.top{margin:6px 0 24px}
+#proof .qv{display:inline-flex;align-items:center;gap:10px;transition:background .25s,color .25s,transform .2s,box-shadow .25s}
+#proof .qv::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .4s}
+#proof.open .qv::after{transform:rotate(-135deg) translateY(-2px)}
+#proof .qv:hover{background:#1B2740;color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(27,39,64,.6)}
+#proof .qv:active{transform:scale(.97)}#proof .qv:focus-visible{outline:3px solid #B8742F;outline-offset:3px}
+#proof .qv .t2{display:none}#proof.open .qv .t1{display:none}#proof.open .qv .t2{display:inline}
+#proof .fold{display:grid;grid-template-rows:0fr;opacity:0;pointer-events:none;transition:grid-template-rows .7s cubic-bezier(.4,0,.2,1),opacity .5s}
+#proof .fold-in{overflow:hidden;min-height:0}
+#proof.open .fold{grid-template-rows:1fr;opacity:1;pointer-events:auto;transition-delay:.1s}
+#proof .pflow>svg,#proof .ps .wm{transition:opacity .5s}
+#proof:not(.open) .pflow>svg,#proof:not(.open) .ps .wm{opacity:0}
+#proof .ps{transition:transform .35s,box-shadow .35s}
+#proof .ps:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(27,39,64,.45)}
+#proof .ps h3 .tc,#proof .ps h3 .tf,#proof .ps p .tc,#proof .ps p .tf{animation:tfade .5s both}
+@media(prefers-reduced-motion:reduce){#proof *{transition:none!important;animation:none!important}}
