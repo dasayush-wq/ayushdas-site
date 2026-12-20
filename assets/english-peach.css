@@ -531,3 +531,6 @@ li .mi{width:16px;height:16px;color:#B8742F;vertical-align:-3px;margin-right:8px
 #trm:not(.open) .card.x{position:absolute;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
 #trm.open .card.x{transition:none}
 @media(prefers-reduced-motion:reduce){#trm *{transition:none!important;animation:none!important}}
+
+/* order: ... terms (cream) > calculator (sand) > FAQ (cream) keeps the light/sand rhythm */
+.chapter.ch-faq{background:#FAF5EC!important}
