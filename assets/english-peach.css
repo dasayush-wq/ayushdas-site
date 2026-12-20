@@ -140,3 +140,14 @@ h1 em,h2 em,h3 em,.hero h1 em{font-style:italic;color:#B8742F;font-weight:300}
 .biz-c p{color:#3a4256}
 .biz-price b,.biz-price strong{color:#8F5A1E}.biz-price b.big,.biz-price>b:first-child{color:#1B2740}
 .biz-price p b,.biz-price div b,.biz-price .foot b{color:#8F5A1E!important}
+/* English Peach: match the approved mock-up (content unchanged) */
+.hero-v{flex-direction:column;gap:14px}
+.hero-v .hchip{display:flex!important;position:static;justify-content:space-between;align-items:center;padding:12px 16px;border:1px solid #E8DFD0;border-radius:12px;background:#fff;box-shadow:none;font-size:13px;color:#1B2740}
+.hero-v .hchip b{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:20px}
+.hero h1 em.rot{color:#B8742F}
+.rv-link{font-size:12.5px;color:#6B7280;margin:0}.rv-link span{color:#B8742F;letter-spacing:2px}.rv-link a{color:#6B7280;text-decoration:none}.rv-link a:hover{color:#1B2740}
+.hero .lead b{color:#1B2740;font-weight:500}
+.og-stats{display:none}
+.coach{background:#F4ECDF!important;color:#1B2740}.coach li,.coach p,.coach .small{color:#1B2740}.coach .h,.coach h2,.coach h3{color:#8F5A1E}
+.cta{background:transparent!important;color:#1B2740;border-radius:0}.cta h2{color:#1B2740!important}.cta p{color:#6B7280}
+.cta .btn-amber{background:#1B2740;color:#fff}.cta .btn-amber:hover{background:#B8742F;color:#fff}
