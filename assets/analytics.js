@@ -1,4 +1,7 @@
 (function(){
+/* Owner opt-out: open any page once with ?notrack=1 to switch ALL tracking off in this browser (GA, Cloudflare, Umami). ?notrack=0 turns it back on. */
+try{var q=location.search.match(/[?&]notrack=([01])/);if(q)localStorage.setItem('ad_notrack',q[1]);
+if(localStorage.getItem('ad_notrack')==='1'){if(q){var t=document.createElement('div');t.textContent='Tracking is OFF in this browser \u2713';t.setAttribute('style','position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99999;background:#1B2740;color:#fff;font:600 13px Inter,system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)');document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(t);setTimeout(function(){t.remove()},3500)})}return}}catch(e){}
 var ID='GTM-WLKKSBNS',KEY='ad_cookie_consent';
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments)}
