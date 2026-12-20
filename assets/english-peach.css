@@ -290,3 +290,54 @@ li .mi{width:16px;height:16px;color:#B8742F;vertical-align:-3px;margin-right:8px
 #terminos .emo{display:none!important}
 #terminos .card h3{display:flex;align-items:center}
 #terminos .card.rv.in:hover{transform:translateY(-3px);rotate:0deg}
+/* ===== screenshot-matched cards: icon above title ===== */
+.chapter .card>.mi,.chapter .card h3>.mi{display:block;width:24px;height:24px;margin:0 0 10px;color:#B8742F;vertical-align:baseline}
+.chapter .card h3{font:500 14px/1.3 'Inter',sans-serif!important;color:#1B2740!important;margin:0 0 4px}
+.chapter .card.light h3,.ch-personas .card h3{font:300 20px/1.2 'Fraunces',serif!important}
+.chapter .card>.mi+h3{margin-top:0}
+#terminos .card h3{display:block}
+/* comparison rows: row icons, x / tick */
+.vs-r .l{display:flex;align-items:center;gap:12px}
+.vs-r .l>.mi{width:18px;height:18px;color:#B8742F;flex:none}
+.vs-r .a{display:flex;gap:10px;align-items:flex-start}
+.vs-r .a::before{content:"\2715";color:#9A917F;font-size:11px;margin-top:3px;flex:none;display:block}
+.vs-r .b::before{content:"\2713"!important;font-size:12px;margin-top:2px}
+/* "falls short" and report details visible, not pop-ups */
+.info-p,.info-p[hidden]{display:block!important;position:static!important;transform:none!important;width:auto!important;max-height:none!important;overflow:visible!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:34px 0 0;z-index:auto!important;opacity:1!important;visibility:visible!important;text-align:center}
+.info-p h4{font:300 clamp(22px,2.6vw,28px)/1.2 'Fraunces',serif;letter-spacing:0;text-transform:none;color:#1B2740;margin:0 0 18px}
+.info-p h4 em{color:#B8742F;font-style:italic}
+.info-p ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+.info-p ol li{background:#fff;border:.5px solid #E8DFD0;border-radius:14px;padding:18px;font:400 12.5px/1.6 'Inter',sans-serif;color:#6B7280}
+.info-p ol li .mi{display:block;width:24px;height:24px;color:#B8742F;margin-bottom:10px}
+.info-p ol li b{font:500 13.5px/1.3 'Inter',sans-serif;color:#1B2740;margin-bottom:4px}
+.info-p2{max-width:620px;margin:26px auto 0!important}
+.info-p2 p{font-size:14px;color:#1B2740}.info-p2 p.q{font:400 14.5px/1.5 'Inter',sans-serif;font-weight:400}
+.info-p2 .ticks{align-items:center;margin:12px 0}
+.info-p2 .ticks li{background:none;padding:2px 0;font-size:14px;display:flex;gap:10px;text-align:left}
+.info-p2 .ticks .mi{width:18px;height:18px;color:#B8742F;flex:none}
+.info-p2 .btn{width:auto;background:transparent;color:#1B2740;border:.5px solid #1B2740}
+.info-p2 .btn:hover{background:#1B2740;color:#fff}
+.info-p2 .dm{display:none}
+/* report: six cards in a grid, sample below */
+.rep{display:block}
+.rep-l{display:block}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 0}
+.parts li{display:block;padding:18px;border-radius:14px;box-shadow:none}
+.parts li:hover{transform:translateY(-2px)}
+.parts li.on{transform:none}
+.parts .pn{display:inline;width:auto;height:auto;background:none;color:#1B2740;font:500 14px 'Inter',sans-serif;border-radius:0}
+.parts .pn::after{content:" \00b7 "}
+.parts li>div{display:inline}.parts b{font:500 14px 'Inter',sans-serif;display:inline;color:#1B2740}
+.parts li p{display:block;font:400 12.5px/1.6 'Inter',sans-serif;color:#6B7280;margin:4px 0 0}
+.parts li.on .pn,.parts li.on b{color:#fff}
+.rep-l .note{text-align:center;margin:18px 0 0;color:#1B2740}
+.rep-r{max-width:820px;margin:26px auto 0}
+/* club: four circle icons */
+.club{border:0;background:none;display:block;padding:0}
+.club-t{max-width:760px;margin:0 auto;text-align:center}
+.club-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:20px 0}
+.club-chips li{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:10px;font:300 17px/1.25 'Fraunces',serif;text-align:center}
+.club-chips .mi{box-sizing:content-box;width:20px;height:20px;padding:11px;border:1px solid #1B2740;border-radius:50%;color:#1B2740;margin:0}
+.club-o{max-width:640px;margin:8px auto 0;text-align:center;background:none}
+@media(max-width:720px){.info-p ol,.parts{grid-template-columns:1fr}.club-chips{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:761px){.vs-r .b{justify-content:flex-start}}
