@@ -585,3 +585,21 @@ li .mi{width:16px;height:16px;color:#B8742F;vertical-align:-3px;margin-right:8px
 
 /* FAQ list uses the full 640px column (it shrank to its text width, so long questions ran into the + icon) */
 .ch-faq .faq,.ch-faq .fsearch{width:100%;box-sizing:border-box}
+
+/* About: the two side photos are placeholders, shown only after "Read more" */
+.eab-ph-x{background:#F1E8D8;border:.5px solid #E8DFD0;border-radius:14px;display:grid;place-items:center;color:#B8742F;overflow:hidden;min-width:0}
+.eab-ph-x span{opacity:.6;display:grid}
+.eab.bio-js:not(.bio-open) .eab-ph-x{display:none}
+.eab.bio-js.bio-open .eab-ph-x{animation:phin .6s cubic-bezier(.16,1,.3,1) both}
+.eab.bio-js.bio-open .eab-ph3{animation-delay:.12s}
+@keyframes phin{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@media(min-width:721px){
+.eab-ph2,.eab-ph3{grid-row:3/5;align-self:start}
+.eab-ph3{margin-top:calc(193px + 14px)!important}
+.eab{--g:clamp(14px,2vw,22px);transition:grid-template-columns .6s cubic-bezier(.4,0,.2,1)}
+.eab-ph,.eab-t{min-width:0}
+.eab.bio-js:not(.bio-open){grid-template-columns:1fr 0fr 1.55fr!important}
+.eab.bio-js .eab-t{transition:margin-left .6s cubic-bezier(.4,0,.2,1)}
+.eab.bio-js:not(.bio-open) .eab-t{margin-left:calc(-1 * var(--g))}
+}
+@media(prefers-reduced-motion:reduce){.eab,.eab-t{transition:none!important}.eab-ph-x{animation:none!important}}
