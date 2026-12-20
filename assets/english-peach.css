@@ -466,3 +466,68 @@ li .mi{width:16px;height:16px;color:#B8742F;vertical-align:-3px;margin-right:8px
 #proof .ps:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(27,39,64,.45)}
 #proof .ps h3 .tc,#proof .ps h3 .tf,#proof .ps p .tc,#proof .ps p .tf{animation:tfade .5s both}
 @media(prefers-reduced-motion:reduce){#proof *{transition:none!important;animation:none!important}}
+
+/* ===== Monthly report: short version <-> full report ===== */
+#rpt .tc{display:inline}#rpt .tf{display:none}#rpt.open .tc{display:none}#rpt.open .tf{display:inline}
+#rpt .intro .tc,#rpt .intro .tf{animation:tfade .5s both}
+#rpt .more-row.top{margin:6px 0 26px}
+#rpt .qv{display:inline-flex;align-items:center;gap:10px;transition:background .25s,color .25s,transform .2s,box-shadow .25s}
+#rpt .qv::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .4s}
+#rpt.open .qv::after{transform:rotate(-135deg) translateY(-2px)}
+#rpt .qv:hover{background:#1B2740;color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(27,39,64,.6)}
+#rpt .qv:active{transform:scale(.97)}#rpt .qv:focus-visible{outline:3px solid #B8742F;outline-offset:3px}
+#rpt .qv .t2{display:none}#rpt.open .qv .t1{display:none}#rpt.open .qv .t2{display:inline}
+#rpt .fold{display:grid;grid-template-rows:0fr;opacity:0;pointer-events:none;transition:grid-template-rows .7s cubic-bezier(.4,0,.2,1),opacity .5s}
+#rpt .fold-in{overflow:hidden;min-height:0}
+#rpt.open .fold{grid-template-rows:1fr;opacity:1;pointer-events:auto;transition-delay:.1s}
+/* six parts: titles only when short, cards with detail when open */
+#rpt .parts li{transition:padding .6s cubic-bezier(.4,0,.2,1),transform .3s,background .3s,box-shadow .3s}
+#rpt .parts li p{max-height:90px;opacity:1;transition:max-height .6s cubic-bezier(.4,0,.2,1),opacity .5s .15s,margin .6s}
+#rpt:not(.open) .parts{gap:10px}
+#rpt:not(.open) .parts li{padding:14px 18px;pointer-events:none}
+#rpt:not(.open) .parts li p{max-height:0;opacity:0;margin:0;transition:max-height .5s,opacity .2s,margin .5s}
+/* sample report: a peek (header + scores) that grows into the full report */
+#rpt .paper .pz{max-height:520px;transition:max-height .8s cubic-bezier(.4,0,.2,1),opacity .5s .15s,padding .6s,margin .6s,background .35s,box-shadow .35s,transform .35s;overflow:hidden}
+#rpt:not(.open) .paper .pz:not([data-z="1"]){max-height:0;opacity:0;padding-top:0;padding-bottom:0;margin-top:-7px;margin-bottom:-7px;transition:max-height .5s,opacity .2s,padding .5s,margin .5s}
+#rpt:not(.open) .paper .pz{opacity:1;transform:none;background:none;box-shadow:none}
+#rpt:not(.open) .paper .pz:not([data-z="1"]){opacity:0}
+#rpt .paper figcaption{transition:opacity .3s}
+@media(max-width:720px){#rpt:not(.open) .parts{grid-template-columns:1fr 1fr}#rpt:not(.open) .parts li{padding:12px 12px;font-size:13px}#rpt:not(.open) .parts b{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){#rpt *{transition:none!important;animation:none!important}}
+
+/* ===== Table for Four: short version <-> full club ===== */
+#clb .tc{display:inline}#clb .tf{display:none}#clb.open .tc{display:none}#clb.open .tf{display:inline}
+#clb .eyebrow .tc,#clb .eyebrow .tf,#clb .club-p .tc,#clb .club-p .tf{animation:tfade .5s both}
+#clb .hl{font-style:italic;color:#B8742F;transition:color .6s}
+#clb.open .hl{font-style:normal;color:inherit}
+#clb .club-p{max-width:640px;margin-left:auto;margin-right:auto}
+#clb .more-row.top{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px}
+#clb .qv{display:inline-flex;align-items:center;gap:10px;transition:background .25s,color .25s,transform .2s,box-shadow .25s}
+#clb .qv::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .4s}
+#clb.open .qv::after{transform:rotate(-135deg) translateY(-2px)}
+#clb .qv:hover{background:#1B2740;color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(27,39,64,.6)}
+#clb .qv:active{transform:scale(.97)}#clb .qv:focus-visible{outline:3px solid #B8742F;outline-offset:3px}
+#clb .qv .t2{display:none}#clb.open .qv .t1{display:none}#clb.open .qv .t2{display:inline}
+#clb .cta-c{transition:opacity .4s,max-width .5s,padding .5s,margin .5s,transform .2s;max-width:340px;white-space:nowrap;overflow:hidden}
+#clb.open .cta-c{opacity:0;max-width:0;padding-left:0;padding-right:0;margin-left:-14px;border-width:0;pointer-events:none}
+#clb .fold{display:grid;grid-template-rows:0fr;opacity:0;pointer-events:none;transition:grid-template-rows .7s cubic-bezier(.4,0,.2,1),opacity .5s}
+#clb .fold-in{overflow:hidden;min-height:0}
+#clb.open .fold{grid-template-rows:1fr;opacity:1;pointer-events:auto;transition-delay:.1s}
+#clb .club-chips li{transition:transform .35s,opacity .5s}
+#clb:not(.open) .club-chips li{transform:translateY(10px);opacity:0}
+#clb.open .club-chips li:nth-child(2){transition-delay:.15s}#clb.open .club-chips li:nth-child(3){transition-delay:.25s}#clb.open .club-chips li:nth-child(4){transition-delay:.35s}
+@media(max-width:480px){#clb .more-row.top .btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){#clb *{transition:none!important;animation:none!important}}
+
+/* ===== Simple terms: three headline cards <-> all six ===== */
+#trm .more-row.top{margin:14px 0 26px;text-align:center}
+#trm .qv{display:inline-flex;align-items:center;gap:10px;transition:background .25s,color .25s,transform .2s,box-shadow .25s}
+#trm .qv::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .4s}
+#trm.open .qv::after{transform:rotate(-135deg) translateY(-2px)}
+#trm .qv:hover{background:#1B2740;color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(27,39,64,.6)}
+#trm .qv:active{transform:scale(.97)}#trm .qv:focus-visible{outline:3px solid #B8742F;outline-offset:3px}
+#trm .qv .t2{display:none}#trm.open .qv .t1{display:none}#trm.open .qv .t2{display:inline}
+#trm .cards{position:relative}
+#trm:not(.open) .card.x{position:absolute;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
+#trm.open .card.x{transition:none}
+@media(prefers-reduced-motion:reduce){#trm *{transition:none!important;animation:none!important}}
