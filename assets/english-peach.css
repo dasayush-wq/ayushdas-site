@@ -603,3 +603,13 @@ li .mi{width:16px;height:16px;color:#B8742F;vertical-align:-3px;margin-right:8px
 .eab.bio-js:not(.bio-open) .eab-t{margin-left:calc(-1 * var(--g))}
 }
 @media(prefers-reduced-motion:reduce){.eab,.eab-t{transition:none!important}.eab-ph-x{animation:none!important}}
+
+/* Focus strip under the hero */
+.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:8px 0 28px;border-top:1px solid var(--hair,#E8DFD0);border-bottom:1px solid var(--hair,#E8DFD0)}
+.focus .fc{padding:24px 28px 26px 0}
+.focus .fc+.fc{padding-left:28px;border-left:1px solid var(--hair,#E8DFD0)}
+.focus .fc span{font:500 11px Inter,sans-serif;letter-spacing:.14em;color:#B8742F}
+.focus .fc h3{font:400 21px/1.25 Fraunces,Georgia,serif;color:#1B2740;margin:8px 0 6px}
+.focus .fc p{font:400 15px/1.55 Inter,sans-serif;color:#6B7280;margin:0}
+.focus-sr{position:absolute;left:-9999px}
+@media(max-width:700px){.focus{grid-template-columns:1fr}.focus .fc,.focus .fc+.fc{padding:18px 0;border-left:0}.focus .fc+.fc{border-top:1px solid var(--hair,#E8DFD0)}}
