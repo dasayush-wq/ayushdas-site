@@ -632,3 +632,23 @@ li .mi{width:16px;height:16px;color:#B8742F;vertical-align:-3px;margin-right:8px
 /* Proof: "See the difference" centred */
 .cmpx{margin-left:auto;margin-right:auto;text-align:center}
 .cmpx h3{text-align:center}
+
+/* Plan calculator pop-up */
+.cm{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:rgba(27,39,64,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .22s}
+.cm[hidden]{display:none}
+.cm.on{opacity:1}
+.cm-b{position:relative;box-sizing:border-box;width:min(100%,720px);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;background:#FAF5EC;border-radius:22px;padding:34px 30px 26px;box-shadow:0 30px 80px -30px rgba(0,0,0,.55);transform:translateY(14px) scale(.98);transition:transform .28s cubic-bezier(.2,.7,.2,1);text-align:center}
+.cm.on .cm-b{transform:none}
+.cm-x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid #E8DFD0;background:#fff;font:400 24px/1 Inter,sans-serif;color:#1B2740;cursor:pointer;padding:0}
+.cm-x:hover{border-color:#B8742F;color:#B8742F}
+.cm-e{font:500 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6B7280}
+.cm-b h2{font:300 28px/1.2 Fraunces,Georgia,serif;color:#1B2740;margin:6px 0 8px}
+.cm-i{font:400 15px/1.55 Inter,sans-serif;color:#6B7280;margin:0 0 18px}
+.cm-b .calc{text-align:left;margin:0}
+.cm-b .note{font:400 13.5px/1.5 Inter,sans-serif;color:#6B7280;margin:14px 0 0;text-align:center}
+html.cm-lock{overflow:hidden}
+@media(max-width:560px){.cm{padding:10px}.cm-b{padding:30px 14px 18px;border-radius:18px}.cm-b h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.cm,.cm-b{transition:none}}
+
+/* About: group photo needs a wide slot on phones */
+@media(max-width:720px){.eab-ph2,.eab-ph3{grid-column:1/-1;height:215px}}
