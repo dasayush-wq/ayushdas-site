@@ -652,3 +652,6 @@ html.cm-lock{overflow:hidden}
 
 /* About: group photo needs a wide slot on phones */
 @media(max-width:720px){.eab-ph2,.eab-ph3{grid-column:1/-1;height:215px}}
+
+/* The calculator now lives in the pop-up; its old chapter stays in the page only as the pop-up's source */
+#calculadora[hidden]{display:none!important}
