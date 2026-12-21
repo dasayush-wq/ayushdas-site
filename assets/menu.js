@@ -276,3 +276,11 @@ var hh=document.querySelector('.hero-v')||document.querySelector('.hero');if(hh)
 (function(){var b=document.getElementById('biorm'),c=document.getElementById('bioc');if(!b||!c)return;var t=c.parentNode,sc=t.parentNode;t.classList.add('bio-on');sc.classList.add('bio-js');b.hidden=false;
 b.addEventListener('click',function(){var o=c.classList.toggle('open');sc.classList.toggle('bio-open',o);c.style.maxHeight=o?c.scrollHeight+'px':'';b.setAttribute('aria-expanded',o);b.firstElementChild.textContent=o?b.dataset.less:b.dataset.more});
 window.addEventListener('resize',function(){if(c.classList.contains('open'))c.style.maxHeight=c.scrollHeight+'px'})})();
+
+/* proof: replay the CEFR ladder every time the section is opened */
+(function(){var pr=document.getElementById('proof');if(!pr)return;var f=document.getElementById('ladf'),m=document.getElementById('ladm'),fr=document.querySelector('.lad-r .from'),to=document.querySelector('.lad-r .to');if(!f||!m||!fr||!to)return;
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,t1,t2,t3,was=pr.classList.contains('open');
+function reset(){clearTimeout(t1);clearTimeout(t2);clearTimeout(t3);f.style.transition='none';m.style.transition='none';f.style.width='0';m.style.left='0';fr.classList.remove('lit');to.classList.remove('lit');void f.offsetWidth;f.style.transition='';m.style.transition=''}
+function play(){if(RM){f.style.width='66%';m.style.left='66%';to.classList.add('lit');return}
+t1=setTimeout(function(){f.style.width='66%';m.style.left='66%';t2=setTimeout(function(){fr.classList.add('lit')},300);t3=setTimeout(function(){fr.classList.remove('lit');to.classList.add('lit')},1900)},450)}
+new MutationObserver(function(){var o=pr.classList.contains('open');if(o&&!was){reset();play()}else if(!o&&was){reset()}was=o}).observe(pr,{attributes:true,attributeFilter:['class']})})();
