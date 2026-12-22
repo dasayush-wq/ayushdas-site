@@ -608,3 +608,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .ftw{gap:6px;font-size:12px}.ftw small{font-size:10.5px}.ftw img{width:16px;height:auto}
 .fta{width:20px;height:20px;font-size:11px}
 .ftx{top:4px;right:6px;font-size:17px}
+
+/* floating testimonial: frosted glass */
+.ftc{background:linear-gradient(135deg,rgba(18,26,56,.52),rgba(18,26,56,.36));-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-color:rgba(255,255,255,.4);box-shadow:0 14px 30px -14px rgba(8,12,30,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.ftc q,.ftc .ftw,.ftt,.fts{text-shadow:0 1px 3px rgba(8,12,30,.7)}
+.ftt{color:#a6f0e4}
