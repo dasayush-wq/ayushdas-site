@@ -410,7 +410,7 @@ li .mi{width:16px;height:16px;color:#B8742F;vertical-align:-3px;margin-right:8px
 #plans .card .sl{display:none}
 #plans.simple .cards{align-items:stretch;row-gap:0}
 #plans.simple .cards>.card:nth-child(4),#plans.simple .cards>.card:nth-child(5){opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin:0;border-width:0;overflow:hidden;pointer-events:none}
-#plans.simple .cards>.card:nth-child(3){order:1}#plans.simple .cards>.card:nth-child(2){order:2;border:2px solid #B8742F}#plans.simple .cards>.card:nth-child(1){order:3}
+#plans.simple .cards>.card:nth-child(3){order:1}#plans.simple .cards>.card:nth-child(2){order:2}#plans.simple .cards>.card:nth-child(3){border:2px solid #B8742F}#plans.simple .cards>.card:nth-child(1){order:3}
 #plans.simple .cards>.card{background:#fff;color:#1B2740}
 #plans.simple .card>p,#plans.simple .card>ul:not(.sl),#plans.simple .card .more,#plans.simple .card .pick{display:none}
 #plans.simple .card .sl{display:block;animation:tfade .6s .25s both}
@@ -430,7 +430,7 @@ li .mi{width:16px;height:16px;color:#B8742F;vertical-align:-3px;margin-right:8px
 #plans.simple .cards>.card:nth-child(4){order:4}#plans.simple .cards>.card:nth-child(5){order:5}
 #plans.simple .card .price{white-space:nowrap}
 #plans.simple .card .price small{display:inline}
-#plans.simple .cards>.card:nth-child(2){border:2px solid #B8742F!important}
+#plans.simple .cards>.card:nth-child(3){border:2px solid #B8742F!important}
 #plans:not(.simple) .hl{font-style:normal;color:inherit}
 
 /* V5 open state: three equal columns, every detail visible, no stacking */
@@ -684,3 +684,7 @@ html.cm-lock{overflow:hidden}
 @keyframes bglow{0%,100%{box-shadow:0 0 0 0 rgba(255,190,90,0)}50%{box-shadow:0 0 18px 5px rgba(255,190,90,.8)}}
 @keyframes btwinkle{0%,100%{opacity:.2;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(45deg)}}
 @media(prefers-reduced-motion:reduce){#plans .card .badge,#plans .card .badge::before,#plans .card .badge::after{animation:none!important}#plans .card .badge::before,#plans .card .badge::after{opacity:.9;transform:none}}
+
+#plans .simple-cta .btn{display:inline-flex;align-items:center;gap:10px}
+#plans .simple-cta .ccal{width:22px;height:22px;flex:none;transition:transform .35s}
+#plans .simple-cta .btn:hover .ccal{transform:rotate(-8deg) scale(1.12)}
