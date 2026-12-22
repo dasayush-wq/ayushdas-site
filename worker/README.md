@@ -17,7 +17,7 @@ npx wrangler secret put GMAIL_REFRESH_TOKEN
 
 ## One-time setup
 1. `npm install` then `npx wrangler login`
-2. Private bucket for the PDFs: `npx wrangler r2 bucket create ef-pdfs`, then upload each file under the name in `src/products.js` (`email.pdf`, `meetings.pdf`, `interview.pdf`): `npx wrangler r2 object put ef-pdfs/email.pdf --file ./Email-Toolkit.pdf`
+2. Private storage for the PDFs (free, no card): `npx wrangler kv namespace create PDFS`, paste its `id` into `wrangler.toml`, then upload each file under the name in `src/products.js`: `npx wrangler kv key put --binding=PDFS --remote email.pdf --path ./Email-Toolkit.pdf`
 3. Memory of delivered payments: `npx wrangler kv namespace create ORDERS` and paste the `id` into `wrangler.toml`
 4. Edit the public settings in `wrangler.toml` (`FROM_EMAIL` is `English Frameworks by Ayush <das.ayush@gmail.com>`; `REPLY_TO` and `NOTIFY_EMAIL` are your Gmail)
 5. Gmail sending: follow the section below

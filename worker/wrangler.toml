@@ -16,9 +16,9 @@ REPLY_TO = "das.ayush@gmail.com"
 NOTIFY_EMAIL = "das.ayush@gmail.com"
 
 # Private bucket that holds the PDF files (never public).
-[[r2_buckets]]
+[[kv_namespaces]]
 binding = "PDFS"
-bucket_name = "ef-pdfs"
+id = "REPLACE_WITH_PDFS_KV_NAMESPACE_ID"
 
 # Remembers which payments were already delivered (prevents double emails).
 [[kv_namespaces]]

@@ -1,7 +1,7 @@
 // What can be sold, and for how much. The SERVER price always wins: the browser
 // only sends a product id, so nobody can change the price from the page.
 //
-// To sell a product: upload its PDF to the private R2 bucket under `r2Key`,
+// To sell a product: upload its PDF to the private KV namespace (binding PDFS) under `r2Key`,
 // fill in the real title/price, and set `live: true`.
 // Keep titles/prices in sync with assets/pdfs.js (that file is display only).
 // Product ids must not contain a dot.

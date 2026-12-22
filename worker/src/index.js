@@ -122,10 +122,10 @@ async function handleWebhook(req, env) {
     return json({ ok: true, ignored: 'no_buyer_email' });
   }
 
-  const file = await env.PDFS.get(product.r2Key);
+  const file = await env.PDFS.get(product.r2Key, 'arrayBuffer'); // PDFs live in a private KV namespace
   if (!file) {
     console.error('pdf_missing', product.r2Key);
-    await notifyOwner(env, `Pago ${pay.id} aprobado pero falta el archivo "${product.r2Key}" en R2. Súbelo y reenvía el PDF a mano.`);
+    await notifyOwner(env, `Pago ${pay.id} aprobado pero falta el archivo "${product.r2Key}" en el almacén (KV). Súbelo y reenvía el PDF a mano.`);
     return json({ error: 'pdf_missing' }, 500); // MP retries; fixes itself once the file is uploaded
   }
 
@@ -136,7 +136,7 @@ async function handleWebhook(req, env) {
     subject: mail.subject,
     html: mail.html,
     text: mail.text,
-    attachments: [{ filename: product.filename, content: toBase64(await file.arrayBuffer()) }],
+    attachments: [{ filename: product.filename, content: toBase64(file) }],
     idempotencyKey: `payment-${pay.id}`,
   }); // throws on failure -> 500 -> MP retries later
 

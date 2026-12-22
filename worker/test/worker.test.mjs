@@ -24,7 +24,7 @@ function makeEnv() {
     NOTIFY_EMAIL: 'owner@example.com',
     MP_ACCESS_TOKEN: 'APP_USR-fake', MP_WEBHOOK_SECRET: SECRET, GMAIL_CLIENT_ID: 'cid', GMAIL_CLIENT_SECRET: 'csec', GMAIL_REFRESH_TOKEN: 'rtok',
     ORDERS: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } },
-    PDFS: { get: async (k) => (files[k] ? { arrayBuffer: async () => files[k] } : null) },
+    PDFS: { get: async (k, type) => (files[k] ? files[k] : null) },
     _kv: kv,
   };
 }
