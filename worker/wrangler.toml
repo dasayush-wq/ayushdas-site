@@ -18,9 +18,9 @@ NOTIFY_EMAIL = "das.ayush@gmail.com"
 # Private bucket that holds the PDF files (never public).
 [[kv_namespaces]]
 binding = "PDFS"
-id = "REPLACE_WITH_PDFS_KV_NAMESPACE_ID"
+id = "00392db0f80247aab0658fdf77572ab3"
 
 # Remembers which payments were already delivered (prevents double emails).
 [[kv_namespaces]]
 binding = "ORDERS"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "2c5331acab0d4382a64448f778d03ca5"
