@@ -412,7 +412,7 @@ li .mi{width:16px;height:16px;color:#B8742F;vertical-align:-3px;margin-right:8px
 #plans.simple .cards>.card:nth-child(4),#plans.simple .cards>.card:nth-child(5){opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin:0;border-width:0;overflow:hidden;pointer-events:none}
 #plans.simple .cards>.card:nth-child(3){order:1}#plans.simple .cards>.card:nth-child(2){order:2;border:2px solid #B8742F}#plans.simple .cards>.card:nth-child(1){order:3}
 #plans.simple .cards>.card{background:#fff;color:#1B2740}
-#plans.simple .card .badge,#plans.simple .card>p,#plans.simple .card>ul:not(.sl),#plans.simple .card .more,#plans.simple .card .pick{display:none}
+#plans.simple .card>p,#plans.simple .card>ul:not(.sl),#plans.simple .card .more,#plans.simple .card .pick{display:none}
 #plans.simple .card .sl{display:block;animation:tfade .6s .25s both}
 #plans.simple .card h3{font:300 clamp(24px,2.4vw,30px)/1.2 'Fraunces',serif!important;color:#1B2740!important}
 #plans.simple .card .price{font:300 clamp(40px,4.4vw,56px)/1.1 'Fraunces',serif;color:#1B2740}
@@ -675,12 +675,12 @@ html.cm-lock{overflow:hidden}
 }
 
 /* Plan badges: white text, shimmer sweep and twinkling sparkles */
-#plans .card .badge{color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25);background-color:transparent;background-image:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%),linear-gradient(135deg,#9C5E1F,#C98A3E);background-size:260% 100%,100% 100%;background-repeat:no-repeat;background-position:-160% 0,0 0;animation:bshine 3s ease-in-out infinite,bglow 2.4s ease-in-out infinite;overflow:visible}
+#plans .card .badge{color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25);background-color:transparent;background-image:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%),linear-gradient(135deg,#9C5E1F,#C98A3E);background-size:260% 100%,100% 100%;background-repeat:no-repeat;background-position:-160% 0,0 0;animation:bshine 1.5s ease-in-out infinite,bglow 1.1s ease-in-out infinite;overflow:visible}
 #plans .card .badge.top{background-image:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.45) 50%,transparent 62%),linear-gradient(135deg,#1B2740,#34507F)}
-#plans .card .badge::before,#plans .card .badge::after{content:"\2726";position:absolute;color:#FFE7B0;line-height:1;pointer-events:none;text-shadow:0 0 6px rgba(255,214,140,.9);animation:btwinkle 1.9s ease-in-out infinite}
-#plans .card .badge::before{left:-7px;top:-9px;font-size:13px}
-#plans .card .badge::after{right:-6px;bottom:-8px;font-size:10px;animation-delay:.95s}
-@keyframes bshine{0%,25%{background-position:-160% 0,0 0}75%,100%{background-position:160% 0,0 0}}
-@keyframes bglow{0%,100%{box-shadow:0 0 0 0 rgba(201,138,62,.0)}50%{box-shadow:0 0 14px 3px rgba(201,138,62,.55)}}
-@keyframes btwinkle{0%,100%{opacity:.15;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(25deg)}}
+#plans .card .badge::before,#plans .card .badge::after{content:"\2726";position:absolute;color:#FFB300;line-height:1;pointer-events:none;text-shadow:0 0 6px #fff,0 0 12px #FFC53D,0 0 20px rgba(255,170,0,.8);animation:btwinkle .8s ease-in-out infinite}
+#plans .card .badge::before{left:-11px;top:-15px;font-size:22px}
+#plans .card .badge::after{right:-9px;bottom:-12px;font-size:17px;animation-delay:.4s}
+@keyframes bshine{0%,15%{background-position:-160% 0,0 0}70%,100%{background-position:160% 0,0 0}}
+@keyframes bglow{0%,100%{box-shadow:0 0 0 0 rgba(255,190,90,0)}50%{box-shadow:0 0 18px 5px rgba(255,190,90,.8)}}
+@keyframes btwinkle{0%,100%{opacity:.2;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(45deg)}}
 @media(prefers-reduced-motion:reduce){#plans .card .badge,#plans .card .badge::before,#plans .card .badge::after{animation:none!important}#plans .card .badge::before,#plans .card .badge::after{opacity:.9;transform:none}}
