@@ -688,3 +688,5 @@ html.cm-lock{overflow:hidden}
 #plans .simple-cta .btn{display:inline-flex;align-items:center;gap:10px}
 #plans .simple-cta .ccal{width:22px;height:22px;flex:none;transition:transform .35s}
 #plans .simple-cta .btn:hover .ccal{transform:rotate(-8deg) scale(1.12)}
+
+#w11 .note{text-align:center!important;max-width:760px;margin-left:auto!important;margin-right:auto!important}
