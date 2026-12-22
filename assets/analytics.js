@@ -2,12 +2,12 @@
 /* Owner opt-out: open any page once with ?notrack=1 to switch ALL tracking off in this browser (GA, Cloudflare, Umami). ?notrack=0 turns it back on. */
 try{var q=location.search.match(/[?&]notrack=([01])/);if(q)localStorage.setItem('ad_notrack',q[1]);
 if(localStorage.getItem('ad_notrack')==='1'){if(q){var t=document.createElement('div');t.textContent='Tracking is OFF in this browser \u2713';t.setAttribute('style','position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99999;background:#1B2740;color:#fff;font:600 13px Inter,system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)');document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(t);setTimeout(function(){t.remove()},3500)})}return}}catch(e){}
-var ID='GTM-WLKKSBNS',KEY='ad_cookie_consent';
+var ID='GTM-WLKKSBNS',KEY='ad_cookie_consent_v2';
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments)}
 var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
 function st(v){return v==='granted'?'granted':'denied'}
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:st(saved),wait_for_update:500});
+gtag('consent','default',{ad_storage:st(saved),ad_user_data:st(saved),ad_personalization:st(saved),analytics_storage:st(saved),wait_for_update:500});
 gtag('js',new Date());
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+ID;document.head.appendChild(s);
 /* Cloudflare Web Analytics: cookieless, no personal data, counts every visit regardless of the choice below */
@@ -16,10 +16,10 @@ if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var cf=document.create
 var um=document.createElement('script');um.defer=true;um.src='https://cloud.umami.is/script.js';um.setAttribute('data-website-id','5c88e8de-3872-463c-9d7f-eb4d6739f970');um.setAttribute('data-domains','ayushdas.com,www.ayushdas.com');um.setAttribute('data-do-not-track','true');document.head.appendChild(um)}
 
 var es=/^es/i.test(document.documentElement.lang||'');
-var T=es?{t:'Uso cookies de Google Analytics para ver qué páginas son útiles. Además, estadísticas anónimas sin cookies (Cloudflare y Umami). Sin publicidad ni venta de datos.',a:'Aceptar',d:'Rechazar',l:'Preferencias de cookies'}
-        :{t:'I use Google Analytics cookies to see which pages are useful, plus anonymous cookie-free stats (Cloudflare, Umami). No ads, no selling data.',a:'Accept',d:'Decline',l:'Cookie settings'};
+var T=es?{t:'Uso cookies de Google Analytics para ver qué páginas son útiles. Si aceptas, también las uso para medir mis anuncios de Google. Además, estadísticas anónimas sin cookies (Cloudflare y Umami). No vendo tus datos.',a:'Aceptar',d:'Rechazar',l:'Preferencias de cookies'}
+        :{t:'I use Google Analytics cookies to see which pages are useful. If you accept, I also use them to measure my Google ads. I also keep anonymous cookie-free stats (Cloudflare, Umami). I never sell your data.',a:'Accept',d:'Decline',l:'Cookie settings'};
 function choose(v){try{localStorage.setItem(KEY,v)}catch(e){}
-gtag('consent','update',{analytics_storage:st(v)});var b=document.getElementById('cc');if(b)b.remove()}
+gtag('consent','update',{analytics_storage:st(v),ad_storage:st(v),ad_user_data:st(v),ad_personalization:st(v)});var b=document.getElementById('cc');if(b)b.remove()}
 function css(){if(document.getElementById('cc-css'))return;var c=document.createElement('style');c.id='cc-css';
 c.textContent='#cc{position:fixed;left:16px;right:16px;bottom:16px;max-width:430px;margin:0;z-index:99999;background:#fff;color:#14213D;border:1px solid #D9DEE8;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(16,19,31,.22);font:13px/1.45 "DM Sans",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between}#cc p{margin:0;flex:1 1 260px}#cc div{display:flex;gap:8px}#cc button{font:inherit;font-weight:600;padding:7px 14px;border-radius:999px;border:1.5px solid #14796F;background:#fff;color:#14796F;cursor:pointer}#cc button.y{background:#14796F;color:#fff}#cc button:focus-visible{outline:3px solid #F2A94B;outline-offset:2px}.cc-l{cursor:pointer;text-decoration:underline;margin-left:14px}';document.head.appendChild(c)}
 function show(){if(document.getElementById('cc'))return;css();var b=document.createElement('div');b.id='cc';b.setAttribute('role','dialog');b.setAttribute('aria-label',T.l);
@@ -36,6 +36,7 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
 var a=t.closest('a');
 if(a){var h=a.getAttribute('href')||'';
 if(a.classList.contains('biz-main')){ev('main_site_click',{from_page:location.pathname,page_lang:lang()});return}
+if(/#diagnostico/.test(h)){var ds=a.closest('[id]');ev('diagnostic_click',{link_text:(a.textContent||'').trim().slice(0,60),section:ds?ds.id:'',page_lang:lang(),page_path:location.pathname});return}
 if(/wa\.me|whatsapp/i.test(h)){var sec=a.closest('[id]');var bs=a.closest('.biz-hero')?'biz-hero':a.closest('.biz-final')?'biz-final':a.closest('.biz-s')?'biz-body':'';
 ev(a.closest('#club')?'waitlist_click':'whatsapp_click',{link_text:(a.textContent||'').trim().slice(0,60),section:bs||(sec?sec.id:''),page_lang:lang(),page_path:location.pathname});return}
 if(a.closest('.dd-m')&&h.charAt(0)==='#'){ev('menu_click',{menu_item:h.slice(1),page_lang:lang()});return}
