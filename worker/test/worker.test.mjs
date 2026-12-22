@@ -20,9 +20,9 @@ function makeEnv() {
   return {
     SITE_URL: 'https://ayushdas.com',
     ALLOWED_ORIGINS: 'https://ayushdas.com,https://www.ayushdas.com',
-    FROM_EMAIL: 'Test <pdf@ayushdas.com>',
+    FROM_EMAIL: 'Test <das.ayush@gmail.com>',
     NOTIFY_EMAIL: 'owner@example.com',
-    MP_ACCESS_TOKEN: 'APP_USR-fake', MP_WEBHOOK_SECRET: SECRET, RESEND_API_KEY: 're_fake',
+    MP_ACCESS_TOKEN: 'APP_USR-fake', MP_WEBHOOK_SECRET: SECRET, GMAIL_CLIENT_ID: 'cid', GMAIL_CLIENT_SECRET: 'csec', GMAIL_REFRESH_TOKEN: 'rtok',
     ORDERS: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } },
     PDFS: { get: async (k) => (files[k] ? { arrayBuffer: async () => files[k] } : null) },
     _kv: kv,
@@ -39,12 +39,29 @@ function mockFetch({ payment, prefStatus = 200 } = {}) {
       return prefStatus === 200 ? new Response(JSON.stringify({ init_point: 'https://www.mercadopago.cl/checkout/v1/redirect?pref_id=1' }), { status: 200 }) : new Response('{}', { status: prefStatus });
     }
     if (u.includes('/v1/payments/')) return payment ? new Response(JSON.stringify(payment), { status: 200 }) : new Response('{}', { status: 404 });
-    if (u.startsWith('https://api.resend.com/emails')) return new Response(JSON.stringify({ id: 'em_1' }), { status: 200 });
+    if (u === 'https://oauth2.googleapis.com/token') return new Response(JSON.stringify({ access_token: 'ya29.fake', expires_in: 3600 }), { status: 200 });
+    if (u === 'https://gmail.googleapis.com/gmail/v1/users/me/messages/send') {
+      const m = parseRaw(JSON.parse(init.body).raw);
+      calls[calls.length - 1].mail = m;
+      return new Response(JSON.stringify({ id: 'g_1' }), { status: 200 });
+    }
     throw new Error('unexpected fetch ' + u);
   };
   return calls;
 }
-const emailsTo = (calls, to) => calls.filter((c) => c.url.includes('resend') && JSON.parse(c.init.body).to[0] === to);
+function parseRaw(raw) {
+  const mime = Buffer.from(raw.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('latin1');
+  const [head, ...rest] = mime.split('\r\n\r\n');
+  const hdr = (n) => (head.match(new RegExp('^' + n + ': (.*)$', 'mi')) || [])[1];
+  const dec = (v) => (v || '').replace(/=\?UTF-8\?B\?(.*?)\?=/g, (_, b) => Buffer.from(b, 'base64').toString('utf8'));
+  const body = rest.join('\r\n\r\n');
+  const att = body.match(/filename="([^"]+)"\r\n\r\n([\s\S]*?)\r\n--mix_/);
+  return {
+    from: hdr('From'), to: [hdr('To')], replyTo: hdr('Reply-To'), subject: dec(hdr('Subject')),
+    attachments: att ? [{ filename: dec(att[1]), content: att[2].replace(/\r\n/g, '') }] : [],
+  };
+}
+const emailsTo = (calls, to) => calls.filter((c) => c.mail && c.mail.to[0] === to).map((c) => ({ ...c, init: { ...c.init, body: JSON.stringify(c.mail) } }));
 
 const approved = (over = {}) => ({ id: 9001, status: 'approved', currency_id: 'CLP', transaction_amount: 4999, external_reference: 'email.es.abc', payer: { email: 'buyer@example.com' }, ...over });
 
@@ -114,7 +131,7 @@ test('webhook: approved payment -> PDF emailed once, duplicate ignored', async (
   const mail = JSON.parse(buyerMails[0].init.body);
   assert.equal(mail.attachments[0].filename, 'English-Frameworks-Email-Toolkit.pdf');
   assert.equal(Buffer.from(mail.attachments[0].content, 'base64').toString(), '%PDF-fake');
-  assert.equal(buyerMails[0].init.headers['Idempotency-Key'], 'payment-9001');
+  assert.match(buyerMails[0].mail.from, /das\.ayush@gmail\.com/);
   assert.match(mail.subject, /Tu PDF/);
   assert.equal(emailsTo(calls, 'owner@example.com').length, 1);
   const r2 = await webhook(env, '9001', h); // MP sends the same notification again

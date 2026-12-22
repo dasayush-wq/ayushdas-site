@@ -3,7 +3,7 @@
 //   POST /webhook   -> Mercado Pago tells us about payments; when one is approved, email the PDF
 //   GET  /health
 // Secrets (set with `wrangler secret put`, never in the repo):
-//   MP_ACCESS_TOKEN, MP_WEBHOOK_SECRET, RESEND_API_KEY
+//   MP_ACCESS_TOKEN, MP_WEBHOOK_SECRET, GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN
 import { PRODUCTS } from './products.js';
 import { verifySignature } from './signature.js';
 import { sendEmail, toBase64, buyerEmail } from './email.js';

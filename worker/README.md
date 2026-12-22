@@ -10,17 +10,28 @@ What it does, in plain words:
 cd worker
 npx wrangler secret put MP_ACCESS_TOKEN     # Mercado Pago "Access Token" (production, or test while testing)
 npx wrangler secret put MP_WEBHOOK_SECRET   # the "secret key" shown when you configure the webhook
-npx wrangler secret put RESEND_API_KEY      # Resend API key
+npx wrangler secret put GMAIL_CLIENT_ID      # from Google Cloud (see "Gmail sending")
+npx wrangler secret put GMAIL_CLIENT_SECRET
+npx wrangler secret put GMAIL_REFRESH_TOKEN
 ```
 
 ## One-time setup
 1. `npm install` then `npx wrangler login`
 2. Private bucket for the PDFs: `npx wrangler r2 bucket create ef-pdfs`, then upload each file under the name in `src/products.js` (`email.pdf`, `meetings.pdf`, `interview.pdf`): `npx wrangler r2 object put ef-pdfs/email.pdf --file ./Email-Toolkit.pdf`
 3. Memory of delivered payments: `npx wrangler kv namespace create ORDERS` and paste the `id` into `wrangler.toml`
-4. Edit the public settings in `wrangler.toml` (`FROM_EMAIL`, `REPLY_TO`, `NOTIFY_EMAIL`)
-5. In Resend: add and verify the domain you send from (a few DNS records)
+4. Edit the public settings in `wrangler.toml` (`FROM_EMAIL` is `English Frameworks by Ayush <das.ayush@gmail.com>`; `REPLY_TO` and `NOTIFY_EMAIL` are your Gmail)
+5. Gmail sending: follow the section below
 6. `npx wrangler deploy` — it prints the worker address
 7. In Mercado Pago (Tus integraciones → your application → Webhooks): URL = `<worker address>/webhook`, event = **Pagos**; copy the secret into `MP_WEBHOOK_SECRET`
+
+## Gmail sending (one time, ~15 min, no coding)
+Emails go out **from das.ayush@gmail.com** through Google's own Gmail API.
+1. console.cloud.google.com → new project "ef-pdf-shop" → enable **Gmail API**
+2. Google Auth platform → set up (External) → add yourself as a test user, then **Publish app → In production** (if you leave it in "Testing", Google cancels the key after 7 days and the PDFs stop going out)
+3. Clients → Create **OAuth client ID**, type "Web application", redirect URI `https://developers.google.com/oauthplayground` → copy the Client ID and Client secret
+4. developers.google.com/oauthplayground → gear icon → tick "Use your own OAuth credentials" → paste both → on the left choose scope `https://www.googleapis.com/auth/gmail.send` → Authorize (pick das.ayush@gmail.com, click "Advanced → continue" on the unverified-app warning) → Exchange authorization code → copy the **Refresh token**
+5. Put the three values in with `wrangler secret put` (above). Never paste them in chat or in the repo.
+Limit: Gmail allows about 500 emails a day, plenty for a PDF shop. Sent PDFs appear in your Gmail "Sent" folder.
 
 ## Go live
 - Real titles and prices: `src/products.js` **and** `assets/pdfs.js` (the server price wins)
