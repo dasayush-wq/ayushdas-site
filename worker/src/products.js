@@ -1,0 +1,30 @@
+// What can be sold, and for how much. The SERVER price always wins: the browser
+// only sends a product id, so nobody can change the price from the page.
+//
+// To sell a product: upload its PDF to the private R2 bucket under `r2Key`,
+// fill in the real title/price, and set `live: true`.
+// Keep titles/prices in sync with assets/pdfs.js (that file is display only).
+// Product ids must not contain a dot.
+export const PRODUCTS = {
+  email: {
+    title: { es: 'El kit de inglés para emails', en: 'The Email English Toolkit' },
+    price: 4999, // CLP, whole pesos
+    r2Key: 'email.pdf',
+    filename: 'English-Frameworks-Email-Toolkit.pdf',
+    live: false,
+  },
+  meetings: {
+    title: { es: 'Pack de frases para reuniones', en: 'Meeting Phrases Pack' },
+    price: 4999,
+    r2Key: 'meetings.pdf',
+    filename: 'English-Frameworks-Meeting-Phrases.pdf',
+    live: false,
+  },
+  interview: {
+    title: { es: 'Guía de respuestas para entrevistas', en: 'Interview Answers Guide' },
+    price: 4999,
+    r2Key: 'interview.pdf',
+    filename: 'English-Frameworks-Interview-Answers.pdf',
+    live: false,
+  },
+};

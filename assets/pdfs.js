@@ -1,23 +1,47 @@
-/* PDF shop config. To sell a PDF: paste its Mercado Pago payment link in `pay`
-   (and set `soon:false`). Empty `pay` => the button falls back to WhatsApp. */
+/* PDF shelf (display + Buy button). Money logic lives in the server (worker/), not here.
+   To go live: deploy the worker, paste its address in API, set live:true on a product
+   (and live:true in worker/src/products.js too). While API is empty or live is false,
+   the button falls back to "ask on WhatsApp", so nothing breaks. */
 (function(){
+var API='';            // e.g. 'https://pay.ayushdas.com' (the deployed worker). Empty = shop not active yet.
 var WA='56947438112';
 var P=[
-{id:'email',cover:'c1',pages:24,level:'B1–C1',price:4999,pay:'',
+{id:'email',cover:'c1',pages:24,level:'B1–C1',price:4999,live:false,
  t:{en:['The Email English Toolkit','Ready-to-use phrases and templates for clear, polite work emails.','Email English'],es:['El kit de inglés para emails','Frases y plantillas listas para usar en emails de trabajo claros y cordiales.','Emails']}},
-{id:'meetings',cover:'c2',pages:18,level:'B1–C1',price:4999,pay:'',
+{id:'meetings',cover:'c2',pages:18,level:'B1–C1',price:4999,live:false,
  t:{en:['Meeting Phrases Pack','What to say when you need to interrupt, disagree or buy time.','Meetings'],es:['Pack de frases para reuniones','Qué decir cuando necesitas interrumpir, discrepar o ganar tiempo.','Reuniones']}},
-{id:'interview',cover:'c3',pages:30,level:'B2+',price:4999,pay:'',
+{id:'interview',cover:'c3',pages:30,level:'B2+',price:4999,live:false,
  t:{en:['Interview Answers Guide','Frameworks for the 12 questions every interview asks.','Interviews'],es:['Guía de respuestas para entrevistas','Estructuras para las 12 preguntas que aparecen en toda entrevista.','Entrevistas']}}
 ];
 var es=document.documentElement.lang==='es',L=es?'es':'en',root=document.getElementById('shelf');if(!root)return;
 function clp(n){return '$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function track(o){try{window.dataLayer=window.dataLayer||[];window.dataLayer.push(o)}catch(e){}}
 P.forEach(function(p,i){var t=p.t[L],a=document.createElement('article');a.className='pc rv';a.style.setProperty('--d',(i*90)+'ms');
-var live=!!p.pay,href=live?p.pay:'https://wa.me/'+WA+'?text='+encodeURIComponent((es?'Hola! Quiero el PDF: ':"Hi! I'd like the PDF: ")+t[0]);
-a.innerHTML='<div class="pcv '+p.cover+'"><span class="pbadge">PDF</span><span class="pcn"></span></div><h3></h3><p class="pd"></p><div class="pm"><span>📄 '+p.pages+(es?' páginas':' pages')+'</span><span>⚡ '+(es?'Descarga inmediata':'Instant download')+'</span><span>'+p.level+'</span></div><div class="prow"><div class="pp">'+clp(p.price)+'<small> CLP</small></div><a class="pbtn'+(live?'':' wa')+'" target="_blank" rel="noopener"></a></div>';
+var buy=!!(API&&p.live);
+a.innerHTML='<div class="pcv '+p.cover+'"><span class="pbadge">PDF</span><span class="pcn"></span></div><h3></h3><p class="pd"></p><div class="pm"><span>📄 '+p.pages+(es?' páginas':' pages')+'</span><span>📩 '+(es?'Llega a tu correo':'Sent to your email')+'</span><span>'+p.level+'</span></div><div class="prow"><div class="pp">'+clp(p.price)+'<small>CLP</small></div></div>';
 a.querySelector('.pcn').textContent=t[2];a.querySelector('h3').textContent=t[0];a.querySelector('.pd').textContent=t[1];
-var b=a.querySelector('.pbtn');b.href=href;b.textContent=live?(es?'Pagar con Mercado Pago →':'Pay with Mercado Pago →'):(es?'Pedir por WhatsApp →':'Ask on WhatsApp →');
-b.addEventListener('click',function(){try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'pdf_click',pdf:p.id,live:live})}catch(e){}});
+var row=a.querySelector('.prow'),b;
+if(buy){
+ b=document.createElement('button');b.type='button';b.className='pbtn';var label=es?'Comprar':'Buy';b.textContent=label;
+ var err=document.createElement('p');err.className='perr';err.setAttribute('role','alert');err.hidden=true;
+ err.textContent=es?'No pudimos abrir el pago. Inténtalo de nuevo o escríbeme por WhatsApp.':"We couldn't open the payment. Try again or message me on WhatsApp.";
+ b.addEventListener('click',function(){
+  if(b.getAttribute('aria-busy')==='true')return;
+  err.hidden=true;b.setAttribute('aria-busy','true');b.textContent=es?'Abriendo pago seguro…':'Opening secure payment…';
+  track({event:'pdf_click',pdf:p.id,live:true});
+  fetch(API+'/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({productId:p.id,lang:L})})
+   .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+   .then(function(x){if(x.ok&&x.j&&x.j.url){location.href=x.j.url}else{throw new Error('checkout')}})
+   .catch(function(){b.removeAttribute('aria-busy');b.textContent=label;err.hidden=false});
+ });
+ row.appendChild(b);row.appendChild(err);
+}else{
+ b=document.createElement('a');b.className='pbtn wa';b.target='_blank';b.rel='noopener';
+ b.href='https://wa.me/'+WA+'?text='+encodeURIComponent((es?'Hola! Quiero el PDF: ':"Hi! I'd like the PDF: ")+t[0]);
+ b.textContent=es?'Pedir por WhatsApp →':'Ask on WhatsApp →';
+ b.addEventListener('click',function(){track({event:'pdf_click',pdf:p.id,live:false})});
+ row.appendChild(b);
+}
 root.appendChild(a)});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});[].forEach.call(root.querySelectorAll('.rv'),function(n){io.observe(n)})}else{[].forEach.call(root.querySelectorAll('.rv'),function(n){n.classList.add('on')})}
 })();
