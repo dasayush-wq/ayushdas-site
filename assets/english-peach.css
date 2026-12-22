@@ -655,3 +655,32 @@ html.cm-lock{overflow:hidden}
 
 /* The calculator now lives in the pop-up; its old chapter stays in the page only as the pop-up's source */
 #calculadora[hidden]{display:none!important}
+
+
+/* Why 1:1 slide: breathing room, slimmer Talk time widget */
+#w11 .info-p2{margin:26px auto 48px!important}
+#w11 .note{margin-top:36px!important}
+@media(min-width:701px){
+ #w11 .gxp{max-width:900px;margin-inline:auto;padding:clamp(18px,2.6vw,28px) clamp(22px,3vw,34px);gap:30px}
+ #w11 .gxp h3{font-size:clamp(22px,2.4vw,29px);margin:6px 0 8px}
+ #w11 .gxp .gx-sub{font-size:14.5px;line-height:1.5}
+ #w11 .gxp .bignum b{font-size:clamp(60px,8vw,92px)}
+ #w11 .gxp .bignum span{font-size:24px}
+ #w11 .gxp .biglab{font-size:14.5px;margin-bottom:10px}
+ #w11 .gxp .wave{height:46px}
+ #w11 .gxp .grid60{gap:4px}
+ #w11 .gxp{max-width:940px;gap:26px}
+ #w11 .gxp .seg{gap:5px;margin:14px 0;flex-wrap:nowrap}
+ #w11 .gxp .seg button{min-width:0;flex:1 1 0;max-width:44px;height:40px;font-size:15px;border-radius:11px}
+}
+
+/* Plan badges: white text, shimmer sweep and twinkling sparkles */
+#plans .card .badge{color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.25);background-color:transparent;background-image:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%),linear-gradient(135deg,#9C5E1F,#C98A3E);background-size:260% 100%,100% 100%;background-repeat:no-repeat;background-position:-160% 0,0 0;animation:bshine 3s ease-in-out infinite,bglow 2.4s ease-in-out infinite;overflow:visible}
+#plans .card .badge.top{background-image:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.45) 50%,transparent 62%),linear-gradient(135deg,#1B2740,#34507F)}
+#plans .card .badge::before,#plans .card .badge::after{content:"\2726";position:absolute;color:#FFE7B0;line-height:1;pointer-events:none;text-shadow:0 0 6px rgba(255,214,140,.9);animation:btwinkle 1.9s ease-in-out infinite}
+#plans .card .badge::before{left:-7px;top:-9px;font-size:13px}
+#plans .card .badge::after{right:-6px;bottom:-8px;font-size:10px;animation-delay:.95s}
+@keyframes bshine{0%,25%{background-position:-160% 0,0 0}75%,100%{background-position:160% 0,0 0}}
+@keyframes bglow{0%,100%{box-shadow:0 0 0 0 rgba(201,138,62,.0)}50%{box-shadow:0 0 14px 3px rgba(201,138,62,.55)}}
+@keyframes btwinkle{0%,100%{opacity:.15;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){#plans .card .badge,#plans .card .badge::before,#plans .card .badge::after{animation:none!important}#plans .card .badge::before,#plans .card .badge::after{opacity:.9;transform:none}}
