@@ -12,8 +12,8 @@ ALLOWED_ORIGINS = "https://ayushdas.com,https://www.ayushdas.com"
 # Must be an address on a domain you verified in Resend.
 FROM_EMAIL = "English Frameworks by Ayush <pdf@ayushdas.com>"
 # Where buyer replies go, and where "new sale" alerts go (optional, leave "" to skip).
-REPLY_TO = ""
-NOTIFY_EMAIL = ""
+REPLY_TO = "das.ayush@gmail.com"
+NOTIFY_EMAIL = "das.ayush@gmail.com"
 
 # Private bucket that holds the PDF files (never public).
 [[r2_buckets]]
