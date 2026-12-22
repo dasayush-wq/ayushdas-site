@@ -598,3 +598,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .astats{background:#0F5E57}.astat{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);color:#E3F1EE}
 
 .badge.top{background:var(--teal);color:#fff}
+
+/* floating testimonial: compact */
+.ftr{width:min(236px,calc(100vw - 36px))}
+.ftc{border-radius:16px;padding:10px 13px 10px}
+.ftt{font-size:9px;margin-bottom:3px;padding-right:18px}
+.fts{font-size:11px;letter-spacing:2px}
+.ftc q{-webkit-line-clamp:3;font-size:12.5px;line-height:1.4;margin:4px 0 7px}
+.ftw{gap:6px;font-size:12px}.ftw small{font-size:10.5px}.ftw img{width:16px;height:auto}
+.fta{width:20px;height:20px;font-size:11px}
+.ftx{top:4px;right:6px;font-size:17px}
