@@ -1,0 +1,26 @@
+name = "ef-pdf-shop"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Optional: serve the worker from your own subdomain (needs ayushdas.com DNS on Cloudflare).
+# routes = [{ pattern = "pay.ayushdas.com", custom_domain = true }]
+
+[vars]
+# Public settings only. NEVER put keys or tokens here (see README for the 3 secrets).
+SITE_URL = "https://ayushdas.com"
+ALLOWED_ORIGINS = "https://ayushdas.com,https://www.ayushdas.com"
+# Must be an address on a domain you verified in Resend.
+FROM_EMAIL = "English Frameworks by Ayush <das.ayush@gmail.com>"
+# Where buyer replies go, and where "new sale" alerts go (optional, leave "" to skip).
+REPLY_TO = "das.ayush@gmail.com"
+NOTIFY_EMAIL = "das.ayush@gmail.com"
+
+# Private bucket that holds the PDF files (never public).
+[[kv_namespaces]]
+binding = "PDFS"
+id = "00392db0f80247aab0658fdf77572ab3"
+
+# Remembers which payments were already delivered (prevents double emails).
+[[kv_namespaces]]
+binding = "ORDERS"
+id = "2c5331acab0d4382a64448f778d03ca5"
