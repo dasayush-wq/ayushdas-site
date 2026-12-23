@@ -138,7 +138,7 @@ async function handleWebhook(req, env) {
     return json({ ok: true, ignored: 'no_buyer_email' });
   }
 
-  const file = await env.PDFS.get(product.r2Key, 'arrayBuffer'); // PDFs live in a private KV namespace
+  const file = await loadPdf(env, product.r2Key); // PDFs live in a private KV namespace
   if (!file) {
     console.error('pdf_missing', product.r2Key);
     await notifyOwner(env, `Orden ${order.id} pagada pero falta el archivo "${product.r2Key}" en el almacén (KV). Súbelo y reenvía el PDF a mano.`);
@@ -159,6 +159,21 @@ async function handleWebhook(req, env) {
   await env.ORDERS.put(key, JSON.stringify({ productId, at: Date.now() }), { expirationTtl: 60 * 60 * 24 * 400 });
   await notifyOwner(env, `Venta: ${title} (CLP ${product.price}). Orden ${order.id}. PDF enviado al comprador.`);
   return json({ ok: true, delivered: true });
+}
+
+// The Cloudflare dashboard can only store text values, so a PDF may be saved as base64 text.
+// Raw PDF bytes (uploaded with wrangler) work too.
+async function loadPdf(env, key) {
+  const raw = await env.PDFS.get(key, 'arrayBuffer');
+  if (!raw) return null;
+  const bytes = new Uint8Array(raw);
+  if (String.fromCharCode(...bytes.slice(0, 4)) === '%PDF') return raw;
+  try {
+    const bin = atob(new TextDecoder().decode(bytes).replace(/\s+/g, ''));
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return String.fromCharCode(...out.slice(0, 4)) === '%PDF' ? out.buffer : null;
+  } catch { return null; }
 }
 
 async function notifyOwner(env, text) {

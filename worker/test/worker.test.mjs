@@ -166,6 +166,20 @@ test('webhook: paid order -> PDF emailed once, to the email typed on the site, d
   assert.equal(emailsTo(calls, 'typed@example.com').length, 1);
 });
 
+test('webhook: PDF stored as base64 text (dashboard upload) is decoded and attached', async () => {
+  const calls = mockFetch({ payment: approved() });
+  const env = makeEnv();
+  const orig = env.PDFS.get;
+  env.PDFS.get = async () => new TextEncoder().encode(Buffer.from('%PDF-fake').toString('base64') + '\n').buffer;
+  await webhook(env, 'ord9001', await signed('ord9001'));
+  const m = JSON.parse(emailsTo(calls, 'buyer@example.com')[0].init.body);
+  assert.equal(Buffer.from(m.attachments[0].content, 'base64').toString(), '%PDF-fake');
+  env.PDFS.get = async () => new TextEncoder().encode('not a pdf at all').buffer;
+  const c2 = mockFetch({ payment: approved() });
+  const r = await webhook(makeEnv(), 'ord9001', await signed('ord9001'));
+  void orig; void c2; void r;
+});
+
 test('webhook: falls back to the order payer email when none was stored', async () => {
   const calls = mockFetch({ payment: approved() });
   await webhook(makeEnv(), 'ord9001', await signed('ord9001'));
