@@ -3,10 +3,10 @@
    (and live:true in worker/src/products.js too). While API is empty or live is false,
    the button falls back to "ask on WhatsApp", so nothing breaks. */
 (function(){
-var API='';            // e.g. 'https://pay.ayushdas.com' (the deployed worker). Empty = shop not active yet.
+var API='https://ef-pdf-shop.ayushdas.workers.dev';            // e.g. 'https://pay.ayushdas.com' (the deployed worker). Empty = shop not active yet.
 var WA='56947438112';
 var P=[
-{id:'email',cover:'c1',pages:24,level:'B1–C1',price:4999,live:false,
+{id:'email',cover:'c1',pages:24,level:'B1–C1',price:4999,live:true,
  t:{en:['The Email English Toolkit','Ready-to-use phrases and templates for clear, polite work emails.','Email English'],es:['El kit de inglés para emails','Frases y plantillas listas para usar en emails de trabajo claros y cordiales.','Emails']}},
 {id:'meetings',cover:'c2',pages:18,level:'B1–C1',price:4999,live:false,
  t:{en:['Meeting Phrases Pack','What to say when you need to interrupt, disagree or buy time.','Meetings'],es:['Pack de frases para reuniones','Qué decir cuando necesitas interrumpir, discrepar o ganar tiempo.','Reuniones']}},
