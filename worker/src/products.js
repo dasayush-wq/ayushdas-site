@@ -4,14 +4,14 @@
 // To sell a product: upload its PDF to the private KV namespace (binding PDFS) under `r2Key`,
 // fill in the real title/price, and set `live: true`.
 // Keep titles/prices in sync with assets/pdfs.js (that file is display only).
-// Product ids must not contain a dot.
+// Product ids must not contain an underscore or hyphen (the order reference is product_lang_random).
 export const PRODUCTS = {
   email: {
     title: { es: 'El kit de inglés para emails', en: 'The Email English Toolkit' },
     price: 4999, // CLP, whole pesos
     r2Key: 'email.pdf',
     filename: 'English-Frameworks-Email-Toolkit.pdf',
-    live: false,
+    live: true, // TEST PERIOD: only reachable from ayushdas.com while the site's API is empty; sandbox token only
   },
   meetings: {
     title: { es: 'Pack de frases para reuniones', en: 'Meeting Phrases Pack' },
