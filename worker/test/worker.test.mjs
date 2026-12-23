@@ -81,7 +81,10 @@ const checkoutReq = (body, origin = 'https://ayushdas.com') => new Request('http
 
 test('checkout: product not live is refused (nothing sold until live:true)', async () => {
   mockFetch();
+  const was = PRODUCTS.email.live;
+  PRODUCTS.email.live = false;
   const r = await worker.fetch(checkoutReq({ productId: 'email', email: 'a@b.cl' }), makeEnv());
+  PRODUCTS.email.live = was;
   assert.equal(r.status, 404);
 });
 
@@ -108,7 +111,7 @@ test('checkout: live product uses SERVER price, returns MP url, correct back_url
   assert.equal(calls[0].init.headers.Authorization, 'Bearer APP_USR-fake');
   assert.ok(calls[0].init.headers['X-Idempotency-Key']);
   assert.equal(env._kv.get('ref:' + sent.external_reference), 'Buyer@Example.com');
-  PRODUCTS.email.live = false;
+  PRODUCTS.email.live = true;
 });
 
 test('checkout: English back_urls, bad/missing email, unknown product, bad origin', async () => {
@@ -123,7 +126,7 @@ test('checkout: English back_urls, bad/missing email, unknown product, bad origi
   assert.equal(calls.length, 1); // bad emails never reach Mercado Pago
   assert.equal((await worker.fetch(checkoutReq({ productId: 'constructor', email: 'a@b.cl' }), makeEnv())).status, 404);
   assert.equal((await worker.fetch(checkoutReq({ productId: 'email', email: 'a@b.cl' }, 'https://evil.example'), makeEnv())).status, 403);
-  PRODUCTS.email.live = false;
+  PRODUCTS.email.live = true;
 });
 
 test('checkout: Mercado Pago refusing the order gives a clean 502', async () => {
@@ -131,7 +134,7 @@ test('checkout: Mercado Pago refusing the order gives a clean 502', async () => 
   mockFetch({ prefStatus: 400 });
   const r = await worker.fetch(checkoutReq({ productId: 'email', email: 'a@b.cl' }), makeEnv());
   assert.equal(r.status, 502);
-  PRODUCTS.email.live = false;
+  PRODUCTS.email.live = true;
 });
 
 test('webhook: bad signature -> 401, nothing sent', async () => {
