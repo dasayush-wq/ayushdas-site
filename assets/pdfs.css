@@ -15,6 +15,10 @@
 .pbtn{display:inline-flex;align-items:center;gap:8px;background:#B8742F;color:#fff;text-decoration:none;border:0;cursor:pointer;border-radius:999px;padding:11px 22px;font:600 15px 'Inter','DM Sans',sans-serif;transition:transform .2s,background .2s}
 .pbtn:hover{background:#9C5E1F;transform:translateY(-2px)}.pbtn:active{transform:scale(.97)}.pbtn:focus-visible{outline:3px solid #1B2740;outline-offset:3px}
 .pbtn[aria-busy=true]{opacity:.7;cursor:progress}.pbtn.wa{background:#1B2740}.pbtn.wa:hover{background:#2c3b5e}
+.pmail{max-width:460px;margin:30px auto 0;text-align:center}.pmail label{display:block;font:600 15px 'Inter','DM Sans',sans-serif;color:#1B2740;margin-bottom:8px}
+.pmail input{width:100%;box-sizing:border-box;padding:13px 18px;border:1px solid #E8DFD0;border-radius:999px;background:#fff;font:500 16px 'Inter','DM Sans',sans-serif;color:#1B2740}
+.pmail input:focus-visible{outline:3px solid #1B2740;outline-offset:2px}.pmail input[aria-invalid=true]{border-color:#B23A2E}
+.pmail-err{margin:8px 0 0;font-size:13px;color:#B23A2E}.pmail+.shelf{margin-top:24px}
 .perr{flex-basis:100%;margin:8px 0 0;font-size:13px;color:#B23A2E}
 .psteps{display:flex;gap:16px;flex-wrap:wrap;margin-top:40px}.psteps div{flex:1 1 200px;background:#F4ECDF;border-radius:14px;padding:14px 18px;font-size:14px;color:#4b5563}.psteps b{display:block;color:#1B2740;margin-bottom:2px}
 .pnote{margin-top:22px;font-size:13.5px;color:#6B7280}

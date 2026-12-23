@@ -1,6 +1,6 @@
 // Minimal backend for the PDF shop. Runs on Cloudflare Workers.
-//   POST /checkout  -> creates a Mercado Pago checkout for one product, returns { url }
-//   POST /webhook   -> Mercado Pago tells us about payments; when one is approved, email the PDF
+//   POST /checkout  -> creates a Mercado Pago order (Orders API) for one product, returns { url }
+//   POST /webhook   -> Mercado Pago tells us about orders; when one is paid (processed), email the PDF
 //   GET  /health
 // Secrets (set with `wrangler secret put`, never in the repo):
 //   MP_ACCESS_TOKEN, MP_WEBHOOK_SECRET, GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN
@@ -42,6 +42,8 @@ export default {
   },
 };
 
+const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
+
 async function handleCheckout(req, env, cors) {
   if (!cors['access-control-allow-origin']) return json({ error: 'origin_not_allowed' }, 403, cors);
   let body;
@@ -52,28 +54,39 @@ async function handleCheckout(req, env, cors) {
   const product = Object.hasOwn(PRODUCTS, productId) ? PRODUCTS[productId] : null;
   if (!product || !product.live) return json({ error: 'product_unavailable' }, 404, cors);
 
+  // Orders API needs the buyer's email up front. It is also where the PDF will be sent.
+  const email = String(body.email || '').trim();
+  if (email.length > 128 || !EMAIL_RE.test(email)) return json({ error: 'bad_email' }, 400, cors);
+
   const site = env.SITE_URL.replace(/\/$/, '');
   const p = PATHS[lang];
-  const preference = {
-    items: [{ id: productId, title: product.title[lang], quantity: 1, unit_price: product.price, currency_id: 'CLP' }],
-    back_urls: { success: site + p.success, pending: site + p.pending, failure: site + p.failure },
-    auto_return: 'approved',
-    // product.lang.random — lets the webhook know what to deliver, in which language
-    external_reference: `${productId}.${lang}.${crypto.randomUUID()}`,
+  // external_reference allows only letters, numbers, - and _ (max 64): product_lang_random
+  const ref = `${productId}_${lang}_${crypto.randomUUID()}`;
+  const price = String(product.price); // always the server's price, never the browser's
+  const order = {
+    type: 'online',
+    processing_mode: 'manual',
+    total_amount: price,
+    external_reference: ref,
+    payer: { email },
+    items: [{ title: product.title[lang].slice(0, 256), quantity: 1, unit_price: price }],
+    config: { online: { success_url: site + p.success, pending_url: site + p.pending, failure_url: site + p.failure, auto_return: 'approved' } },
   };
 
-  const r = await fetch(`${MP}/checkout/preferences`, {
+  const r = await fetch(`${MP}/v1/orders`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${env.MP_ACCESS_TOKEN}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(preference),
+    headers: { Authorization: `Bearer ${env.MP_ACCESS_TOKEN}`, 'Content-Type': 'application/json', 'X-Idempotency-Key': crypto.randomUUID() },
+    body: JSON.stringify(order),
   });
   if (!r.ok) {
-    console.error('mp_preference_failed', r.status);
+    console.error('mp_order_failed', r.status);
     return json({ error: 'checkout_failed' }, 502, cors);
   }
   const data = await r.json();
-  if (!data.init_point) return json({ error: 'checkout_failed' }, 502, cors);
-  return json({ url: data.init_point }, 200, cors);
+  if (!data.checkout_url) return json({ error: 'checkout_failed' }, 502, cors);
+  // Remember where to send the PDF (the buyer typed it on our site). Expires on its own.
+  await env.ORDERS.put(`ref:${ref}`, email, { expirationTtl: 60 * 60 * 24 * 3 });
+  return json({ url: data.checkout_url }, 200, cors);
 }
 
 async function handleWebhook(req, env) {
@@ -90,42 +103,45 @@ async function handleWebhook(req, env) {
     secret: env.MP_WEBHOOK_SECRET,
   });
   if (!valid) return json({ error: 'bad_signature' }, 401);
-  if (type !== 'payment' || !dataId) return json({ ok: true, ignored: 'not_a_payment' });
+  if (type !== 'order' || !dataId) return json({ ok: true, ignored: 'not_an_order' });
 
-  // Never trust the notification itself: ask Mercado Pago for the real payment.
-  const r = await fetch(`${MP}/v1/payments/${encodeURIComponent(dataId)}`, {
+  // Never trust the notification itself: ask Mercado Pago for the real order.
+  const r = await fetch(`${MP}/v1/orders/${encodeURIComponent(dataId)}`, {
     headers: { Authorization: `Bearer ${env.MP_ACCESS_TOKEN}` },
   });
-  if (r.status === 404) return json({ ok: true, ignored: 'payment_not_found' }); // e.g. panel "test" events
-  if (!r.ok) return json({ error: 'payment_lookup_failed' }, 502); // MP will retry
-  const pay = await r.json();
+  if (r.status === 404) return json({ ok: true, ignored: 'order_not_found' }); // e.g. panel "test" events
+  if (!r.ok) return json({ error: 'order_lookup_failed' }, 502); // MP will retry
+  const order = await r.json();
 
-  if (pay.status !== 'approved') return json({ ok: true, status: pay.status }); // pending/rejected: nothing to send yet
+  // "processed" + "accredited" = the money is in. Anything else: nothing to send yet.
+  if (order.status !== 'processed') return json({ ok: true, status: order.status });
 
-  const [productId, langRaw] = String(pay.external_reference || '').split('.');
+  const [productId, langRaw] = String(order.external_reference || '').split('_');
   const product = Object.hasOwn(PRODUCTS, productId) ? PRODUCTS[productId] : null;
   if (!product) return json({ ok: true, ignored: 'unknown_product' });
   const lang = langRaw === 'en' ? 'en' : 'es';
 
-  if (pay.currency_id !== 'CLP' || Number(pay.transaction_amount) !== product.price) {
-    console.error('amount_mismatch', pay.id);
-    await notifyOwner(env, `Pago ${pay.id}: el monto no coincide con el precio de "${productId}". No se envió el PDF. Revisa en Mercado Pago.`);
+  const currency = order.currency || order.currency_id;
+  const paid = Number(order.total_paid_amount ?? order.total_amount);
+  if (currency !== 'CLP' || Number(order.total_amount) !== product.price || paid !== product.price) {
+    console.error('amount_mismatch', order.id);
+    await notifyOwner(env, `Orden ${order.id}: el monto no coincide con el precio de "${productId}". No se envió el PDF. Revisa en Mercado Pago.`);
     return json({ ok: true, ignored: 'amount_mismatch' });
   }
 
-  const key = `payment:${pay.id}`;
+  const key = `order:${order.id}`;
   if (await env.ORDERS.get(key)) return json({ ok: true, duplicate: true });
 
-  const to = pay.payer?.email;
+  const to = (await env.ORDERS.get(`ref:${order.external_reference}`)) || order.payer?.email;
   if (!to) {
-    await notifyOwner(env, `Pago ${pay.id} aprobado (${productId}) pero sin correo del comprador. Envía el PDF manualmente.`);
+    await notifyOwner(env, `Orden ${order.id} pagada (${productId}) pero sin correo del comprador. Envía el PDF manualmente.`);
     return json({ ok: true, ignored: 'no_buyer_email' });
   }
 
   const file = await env.PDFS.get(product.r2Key, 'arrayBuffer'); // PDFs live in a private KV namespace
   if (!file) {
     console.error('pdf_missing', product.r2Key);
-    await notifyOwner(env, `Pago ${pay.id} aprobado pero falta el archivo "${product.r2Key}" en el almacén (KV). Súbelo y reenvía el PDF a mano.`);
+    await notifyOwner(env, `Orden ${order.id} pagada pero falta el archivo "${product.r2Key}" en el almacén (KV). Súbelo y reenvía el PDF a mano.`);
     return json({ error: 'pdf_missing' }, 500); // MP retries; fixes itself once the file is uploaded
   }
 
@@ -137,11 +153,11 @@ async function handleWebhook(req, env) {
     html: mail.html,
     text: mail.text,
     attachments: [{ filename: product.filename, content: toBase64(file) }],
-    idempotencyKey: `payment-${pay.id}`,
+    idempotencyKey: `order-${order.id}`,
   }); // throws on failure -> 500 -> MP retries later
 
   await env.ORDERS.put(key, JSON.stringify({ productId, at: Date.now() }), { expirationTtl: 60 * 60 * 24 * 400 });
-  await notifyOwner(env, `Venta: ${title} (CLP ${product.price}). Pago ${pay.id}. PDF enviado al comprador.`);
+  await notifyOwner(env, `Venta: ${title} (CLP ${product.price}). Orden ${order.id}. PDF enviado al comprador.`);
   return json({ ok: true, delivered: true });
 }
 

@@ -2,7 +2,7 @@
 
 What it does, in plain words:
 1. A visitor taps **Comprar** on `/guias-pdf/` → the page asks this worker for a Mercado Pago checkout (price is decided here, not in the browser) → the visitor pays on Mercado Pago's own page.
-2. Mercado Pago tells the worker "a payment changed" (webhook). The worker checks the signature, asks Mercado Pago for the real payment, and **only if it is approved and the amount matches** emails the PDF (attached) to the buyer.
+2. The shop uses the Mercado Pago **Orders API** (Checkout Pro). The buyer types their email on the page; the worker creates an order and sends them to Mercado Pago. Mercado Pago then tells the worker "an order changed" (webhook). The worker checks the signature, asks Mercado Pago for the real order, and **only if it is paid (`processed`) and the amount matches** emails the PDF (attached) to the buyer.
 3. Pending / failed payments send nothing; the buyer lands on the matching result page.
 
 ## Secrets — set these yourself, never commit them
@@ -22,7 +22,7 @@ npx wrangler secret put GMAIL_REFRESH_TOKEN
 4. Edit the public settings in `wrangler.toml` (`FROM_EMAIL` is `English Frameworks by Ayush <das.ayush@gmail.com>`; `REPLY_TO` and `NOTIFY_EMAIL` are your Gmail)
 5. Gmail sending: follow the section below
 6. `npx wrangler deploy` — it prints the worker address
-7. In Mercado Pago (Tus integraciones → your application → Webhooks): URL = `<worker address>/webhook`, event = **Pagos**; copy the secret into `MP_WEBHOOK_SECRET`
+7. In Mercado Pago (Tus integraciones → your application → Webhooks): URL = `<worker address>/webhook`, event = **Order (Mercado Pago)**; copy the secret into `MP_WEBHOOK_SECRET`
 
 ## Gmail sending (one time, ~15 min, no coding)
 Emails go out **from das.ayush@gmail.com** through Google's own Gmail API.
@@ -39,4 +39,4 @@ Limit: Gmail allows about 500 emails a day, plenty for a PDF shop. Sent PDFs app
 - Test with Mercado Pago test credentials and test cards first, then switch the token to production
 
 ## Tests
-`npm test` — 10 tests with fake payments (signature, price tampering, pending/rejected, duplicates, missing file, amount mismatch).
+`npm test` — 12 tests with fake orders (signature, price tampering, bad emails, unpaid orders, duplicates, missing file, amount mismatch).

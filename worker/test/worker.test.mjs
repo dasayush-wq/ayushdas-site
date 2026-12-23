@@ -30,15 +30,15 @@ function makeEnv() {
 }
 
 // Mock the network: Mercado Pago + Resend.
-function mockFetch({ payment, prefStatus = 200 } = {}) {
+function mockFetch({ payment, prefStatus = 200 } = {}) { // 'payment' = the order MP returns on lookup
   const calls = [];
   globalThis.fetch = async (url, init = {}) => {
     calls.push({ url: String(url), init });
     const u = String(url);
-    if (u.endsWith('/checkout/preferences')) {
-      return prefStatus === 200 ? new Response(JSON.stringify({ init_point: 'https://www.mercadopago.cl/checkout/v1/redirect?pref_id=1' }), { status: 200 }) : new Response('{}', { status: prefStatus });
+    if (u.endsWith('/v1/orders') && init.method === 'POST') {
+      return prefStatus === 200 ? new Response(JSON.stringify({ id: 'ORD1', checkout_url: 'https://www.mercadopago.cl/checkout/v1/redirect?order_id=ORD1' }), { status: 200 }) : new Response('{}', { status: prefStatus });
     }
-    if (u.includes('/v1/payments/')) return payment ? new Response(JSON.stringify(payment), { status: 200 }) : new Response('{}', { status: 404 });
+    if (u.includes('/v1/orders/')) return payment ? new Response(JSON.stringify(payment), { status: 200 }) : new Response('{}', { status: 404 });
     if (u === 'https://oauth2.googleapis.com/token') return new Response(JSON.stringify({ access_token: 'ya29.fake', expires_in: 3600 }), { status: 200 });
     if (u === 'https://gmail.googleapis.com/gmail/v1/users/me/messages/send') {
       const m = parseRaw(JSON.parse(init.body).raw);
@@ -63,70 +63,94 @@ function parseRaw(raw) {
 }
 const emailsTo = (calls, to) => calls.filter((c) => c.mail && c.mail.to[0] === to).map((c) => ({ ...c, init: { ...c.init, body: JSON.stringify(c.mail) } }));
 
-const approved = (over = {}) => ({ id: 9001, status: 'approved', currency_id: 'CLP', transaction_amount: 4999, external_reference: 'email.es.abc', payer: { email: 'buyer@example.com' }, ...over });
+const approved = (over = {}) => ({ id: 'ORD9001', status: 'processed', status_detail: 'accredited', currency: 'CLP', total_amount: '4999', total_paid_amount: '4999', external_reference: 'email_es_abc', payer: { email: 'buyer@example.com' }, ...over });
 
 async function webhook(env, dataId, headers) {
-  return worker.fetch(new Request(`https://pay.test/webhook?data.id=${dataId}&type=payment`, { method: 'POST', headers, body: JSON.stringify({ type: 'payment', data: { id: dataId } }) }), env);
+  return worker.fetch(new Request(`https://pay.test/webhook?data.id=${dataId}&type=order`, { method: 'POST', headers, body: JSON.stringify({ type: 'order', data: { id: dataId } }) }), env);
 }
 
 test('signature: valid, tampered, wrong secret, missing', async () => {
-  const h = await signed('9001');
-  assert.equal(await verifySignature({ xSignature: h['x-signature'], xRequestId: 'req-1', dataId: '9001', secret: SECRET }), true);
-  assert.equal(await verifySignature({ xSignature: h['x-signature'], xRequestId: 'req-1', dataId: '9002', secret: SECRET }), false);
-  assert.equal(await verifySignature({ xSignature: h['x-signature'], xRequestId: 'req-1', dataId: '9001', secret: 'other' }), false);
-  assert.equal(await verifySignature({ xSignature: null, xRequestId: 'req-1', dataId: '9001', secret: SECRET }), false);
+  const h = await signed('ord9001');
+  assert.equal(await verifySignature({ xSignature: h['x-signature'], xRequestId: 'req-1', dataId: 'ord9001', secret: SECRET }), true);
+  assert.equal(await verifySignature({ xSignature: h['x-signature'], xRequestId: 'req-1', dataId: 'ord9002', secret: SECRET }), false);
+  assert.equal(await verifySignature({ xSignature: h['x-signature'], xRequestId: 'req-1', dataId: 'ord9001', secret: 'other' }), false);
+  assert.equal(await verifySignature({ xSignature: null, xRequestId: 'req-1', dataId: 'ord9001', secret: SECRET }), false);
 });
+
+const checkoutReq = (body, origin = 'https://ayushdas.com') => new Request('https://pay.test/checkout', { method: 'POST', headers: { Origin: origin }, body: JSON.stringify(body) });
 
 test('checkout: product not live is refused (nothing sold until live:true)', async () => {
   mockFetch();
-  const r = await worker.fetch(new Request('https://pay.test/checkout', { method: 'POST', headers: { Origin: 'https://ayushdas.com' }, body: JSON.stringify({ productId: 'email' }) }), makeEnv());
+  const r = await worker.fetch(checkoutReq({ productId: 'email', email: 'a@b.cl' }), makeEnv());
   assert.equal(r.status, 404);
 });
 
-test('checkout: live product uses SERVER price, returns MP url, correct back_urls', async () => {
+test('checkout: live product uses SERVER price, returns MP url, correct back_urls, stores buyer email', async () => {
   PRODUCTS.email.live = true;
   const calls = mockFetch();
-  const r = await worker.fetch(new Request('https://pay.test/checkout', { method: 'POST', headers: { Origin: 'https://ayushdas.com' }, body: JSON.stringify({ productId: 'email', lang: 'es', price: 1, unit_price: 1 }) }), makeEnv());
+  const env = makeEnv();
+  const r = await worker.fetch(checkoutReq({ productId: 'email', lang: 'es', email: ' Buyer@Example.com ', price: 1, unit_price: 1, total_amount: '1' }), env);
   assert.equal(r.status, 200);
   assert.match((await r.json()).url, /mercadopago/);
   const sent = JSON.parse(calls[0].init.body);
-  assert.equal(sent.items[0].unit_price, 4999); // browser-sent price ignored
-  assert.equal(sent.items[0].currency_id, 'CLP');
-  assert.equal(sent.back_urls.success, 'https://ayushdas.com/guias-pdf/gracias/');
-  assert.equal(sent.back_urls.pending, 'https://ayushdas.com/guias-pdf/pendiente/');
-  assert.equal(sent.back_urls.failure, 'https://ayushdas.com/guias-pdf/error/');
-  assert.match(sent.external_reference, /^email\.es\./);
+  assert.match(calls[0].url, /\/v1\/orders$/);
+  assert.equal(sent.type, 'online');
+  assert.equal(sent.processing_mode, 'manual');
+  assert.equal(sent.total_amount, '4999'); // browser-sent price ignored
+  assert.equal(sent.items[0].unit_price, '4999');
+  assert.equal(sent.payer.email, 'Buyer@Example.com');
+  assert.equal(sent.config.online.success_url, 'https://ayushdas.com/guias-pdf/gracias/');
+  assert.equal(sent.config.online.pending_url, 'https://ayushdas.com/guias-pdf/pendiente/');
+  assert.equal(sent.config.online.failure_url, 'https://ayushdas.com/guias-pdf/error/');
+  assert.equal(sent.config.online.auto_return, 'approved');
+  assert.match(sent.external_reference, /^email_es_[0-9a-f-]{36}$/);
+  assert.ok(sent.external_reference.length <= 64 && /^[A-Za-z0-9_-]+$/.test(sent.external_reference)); // MP's allowed characters
   assert.equal(calls[0].init.headers.Authorization, 'Bearer APP_USR-fake');
+  assert.ok(calls[0].init.headers['X-Idempotency-Key']);
+  assert.equal(env._kv.get('ref:' + sent.external_reference), 'Buyer@Example.com');
   PRODUCTS.email.live = false;
 });
 
-test('checkout: English back_urls, unknown product, bad origin', async () => {
+test('checkout: English back_urls, bad/missing email, unknown product, bad origin', async () => {
   PRODUCTS.email.live = true;
   const calls = mockFetch();
-  await worker.fetch(new Request('https://pay.test/checkout', { method: 'POST', headers: { Origin: 'https://ayushdas.com' }, body: JSON.stringify({ productId: 'email', lang: 'en' }) }), makeEnv());
-  assert.equal(JSON.parse(calls[0].init.body).back_urls.success, 'https://ayushdas.com/en/pdf-guides/thanks/');
-  const unknown = await worker.fetch(new Request('https://pay.test/checkout', { method: 'POST', headers: { Origin: 'https://ayushdas.com' }, body: JSON.stringify({ productId: 'constructor' }) }), makeEnv());
-  assert.equal(unknown.status, 404);
-  const evil = await worker.fetch(new Request('https://pay.test/checkout', { method: 'POST', headers: { Origin: 'https://evil.example' }, body: JSON.stringify({ productId: 'email' }) }), makeEnv());
-  assert.equal(evil.status, 403);
+  await worker.fetch(checkoutReq({ productId: 'email', lang: 'en', email: 'a@b.cl' }), makeEnv());
+  assert.equal(JSON.parse(calls[0].init.body).config.online.success_url, 'https://ayushdas.com/en/pdf-guides/thanks/');
+  for (const email of [undefined, '', 'nope', 'a@b', 'a b@c.cl', 'x'.repeat(130) + '@b.cl']) {
+    const bad = await worker.fetch(checkoutReq({ productId: 'email', email }), makeEnv());
+    assert.equal(bad.status, 400);
+  }
+  assert.equal(calls.length, 1); // bad emails never reach Mercado Pago
+  assert.equal((await worker.fetch(checkoutReq({ productId: 'constructor', email: 'a@b.cl' }), makeEnv())).status, 404);
+  assert.equal((await worker.fetch(checkoutReq({ productId: 'email', email: 'a@b.cl' }, 'https://evil.example'), makeEnv())).status, 403);
+  PRODUCTS.email.live = false;
+});
+
+test('checkout: Mercado Pago refusing the order gives a clean 502', async () => {
+  PRODUCTS.email.live = true;
+  mockFetch({ prefStatus: 400 });
+  const r = await worker.fetch(checkoutReq({ productId: 'email', email: 'a@b.cl' }), makeEnv());
+  assert.equal(r.status, 502);
   PRODUCTS.email.live = false;
 });
 
 test('webhook: bad signature -> 401, nothing sent', async () => {
   const calls = mockFetch({ payment: approved() });
-  const r = await webhook(makeEnv(), '9001', await signed('9001', { secret: 'wrong' }));
+  const r = await webhook(makeEnv(), 'ord9001', await signed('ord9001', { secret: 'wrong' }));
   assert.equal(r.status, 401);
   assert.equal(calls.length, 0);
 });
 
-test('webhook: approved payment -> PDF emailed once, duplicate ignored', async () => {
+test('webhook: paid order -> PDF emailed once, to the email typed on the site, duplicate ignored', async () => {
   const calls = mockFetch({ payment: approved() });
   const env = makeEnv();
-  const h = await signed('9001');
-  const r1 = await webhook(env, '9001', h);
+  env._kv.set('ref:email_es_abc', 'typed@example.com');
+  const h = await signed('ord9001');
+  const r1 = await webhook(env, 'ord9001', h);
   assert.equal(r1.status, 200);
   assert.equal((await r1.json()).delivered, true);
-  const buyerMails = emailsTo(calls, 'buyer@example.com');
+  assert.equal(emailsTo(calls, 'buyer@example.com').length, 0);
+  const buyerMails = emailsTo(calls, 'typed@example.com');
   assert.equal(buyerMails.length, 1);
   const mail = JSON.parse(buyerMails[0].init.body);
   assert.equal(mail.attachments[0].filename, 'English-Frameworks-Email-Toolkit.pdf');
@@ -134,43 +158,50 @@ test('webhook: approved payment -> PDF emailed once, duplicate ignored', async (
   assert.match(buyerMails[0].mail.from, /das\.ayush@gmail\.com/);
   assert.match(mail.subject, /Tu PDF/);
   assert.equal(emailsTo(calls, 'owner@example.com').length, 1);
-  const r2 = await webhook(env, '9001', h); // MP sends the same notification again
+  const r2 = await webhook(env, 'ord9001', h); // MP sends the same notification again
   assert.equal((await r2.json()).duplicate, true);
+  assert.equal(emailsTo(calls, 'typed@example.com').length, 1);
+});
+
+test('webhook: falls back to the order payer email when none was stored', async () => {
+  const calls = mockFetch({ payment: approved() });
+  await webhook(makeEnv(), 'ord9001', await signed('ord9001'));
   assert.equal(emailsTo(calls, 'buyer@example.com').length, 1);
 });
 
-test('webhook: pending / rejected payments send nothing', async () => {
-  for (const status of ['pending', 'in_process', 'rejected']) {
+test('webhook: unpaid orders send nothing', async () => {
+  for (const status of ['created', 'action_required', 'processing', 'failed', 'expired', 'canceled', 'refunded']) {
     const calls = mockFetch({ payment: approved({ status }) });
-    const r = await webhook(makeEnv(), '9001', await signed('9001'));
+    const r = await webhook(makeEnv(), 'ord9001', await signed('ord9001'));
     assert.equal(r.status, 200);
     assert.equal(emailsTo(calls, 'buyer@example.com').length, 0);
   }
 });
 
 test('webhook: amount mismatch or wrong currency -> no PDF, owner alerted', async () => {
-  for (const over of [{ transaction_amount: 1 }, { currency_id: 'ARS' }]) {
+  for (const over of [{ total_amount: '1' }, { total_paid_amount: '1' }, { currency: 'ARS' }]) {
     const calls = mockFetch({ payment: approved(over) });
-    await webhook(makeEnv(), '9001', await signed('9001'));
+    await webhook(makeEnv(), 'ord9001', await signed('ord9001'));
     assert.equal(emailsTo(calls, 'buyer@example.com').length, 0);
     assert.equal(emailsTo(calls, 'owner@example.com').length, 1);
   }
 });
 
 test('webhook: English purchase gets English email; missing PDF file -> 500 so MP retries', async () => {
-  let calls = mockFetch({ payment: approved({ external_reference: 'email.en.xyz' }) });
-  await webhook(makeEnv(), '9001', await signed('9001'));
+  let calls = mockFetch({ payment: approved({ external_reference: 'email_en_xyz' }) });
+  await webhook(makeEnv(), 'ord9001', await signed('ord9001'));
   assert.match(JSON.parse(emailsTo(calls, 'buyer@example.com')[0].init.body).subject, /Your PDF/);
-  calls = mockFetch({ payment: approved({ external_reference: 'meetings.es.q' }) });
-  const r = await webhook(makeEnv(), '9001', await signed('9001'));
+  calls = mockFetch({ payment: approved({ external_reference: 'meetings_es_q' }) });
+  const r = await webhook(makeEnv(), 'ord9001', await signed('ord9001'));
   assert.equal(r.status, 500);
   assert.equal(emailsTo(calls, 'buyer@example.com').length, 0);
 });
 
-test('webhook: unknown payment id (panel test event) and non-payment topics are acknowledged, not retried', async () => {
+test('webhook: unknown order id (panel test event) and non-order topics are acknowledged, not retried', async () => {
   mockFetch({ payment: null });
-  const r = await webhook(makeEnv(), '123456', await signed('123456'));
+  const r = await webhook(makeEnv(), 'ord123456', await signed('ord123456'));
   assert.equal(r.status, 200);
-  const other = await worker.fetch(new Request('https://pay.test/webhook?data.id=5&type=merchant_order', { method: 'POST', headers: await signed('5'), body: '{}' }), makeEnv());
+  const other = await worker.fetch(new Request('https://pay.test/webhook?data.id=5&type=payment', { method: 'POST', headers: await signed('5'), body: '{}' }), makeEnv());
   assert.equal(other.status, 200);
+  assert.equal((await other.json()).ignored, 'not_an_order');
 });

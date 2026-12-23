@@ -14,6 +14,17 @@ var P=[
  t:{en:['Interview Answers Guide','Frameworks for the 12 questions every interview asks.','Interviews'],es:['Guía de respuestas para entrevistas','Estructuras para las 12 preguntas que aparecen en toda entrevista.','Entrevistas']}}
 ];
 var es=document.documentElement.lang==='es',L=es?'es':'en',root=document.getElementById('shelf');if(!root)return;
+var mailBox=null,mailIn=null,mailErr=null;
+if(API&&P.some(function(p){return p.live})){
+ mailBox=document.createElement('div');mailBox.className='pmail';
+ mailBox.innerHTML='<label for="pmail-in"></label><input id="pmail-in" type="email" inputmode="email" autocomplete="email" maxlength="128"><p class="pmail-err" role="alert" hidden></p>';
+ mailBox.querySelector('label').textContent=es?'📩 ¿A qué correo te enviamos el PDF?':'📩 Which email should we send the PDF to?';
+ mailIn=mailBox.querySelector('input');mailIn.placeholder=es?'tucorreo@ejemplo.com':'you@example.com';
+ mailErr=mailBox.querySelector('.pmail-err');mailErr.textContent=es?'Escribe un correo válido para poder enviarte el PDF.':'Please enter a valid email so we can send you the PDF.';
+ mailIn.addEventListener('input',function(){mailErr.hidden=true;mailIn.removeAttribute('aria-invalid')});
+ root.parentNode.insertBefore(mailBox,root);
+}
+function validMail(v){return v.length<=128&&/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/.test(v)}
 function clp(n){return '$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function track(o){try{window.dataLayer=window.dataLayer||[];window.dataLayer.push(o)}catch(e){}}
 P.forEach(function(p,i){var t=p.t[L],a=document.createElement('article');a.className='pc rv';a.style.setProperty('--d',(i*90)+'ms');
@@ -27,9 +38,11 @@ if(buy){
  err.textContent=es?'No pudimos abrir el pago. Inténtalo de nuevo o escríbeme por WhatsApp.':"We couldn't open the payment. Try again or message me on WhatsApp.";
  b.addEventListener('click',function(){
   if(b.getAttribute('aria-busy')==='true')return;
+  var em=(mailIn&&mailIn.value||'').trim();
+  if(!validMail(em)){mailErr.hidden=false;mailIn.setAttribute('aria-invalid','true');mailIn.focus();mailBox.scrollIntoView({block:'center',behavior:'smooth'});return}
   err.hidden=true;b.setAttribute('aria-busy','true');b.textContent=es?'Abriendo pago seguro…':'Opening secure payment…';
   track({event:'pdf_click',pdf:p.id,live:true});
-  fetch(API+'/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({productId:p.id,lang:L})})
+  fetch(API+'/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({productId:p.id,lang:L,email:em})})
    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
    .then(function(x){if(x.ok&&x.j&&x.j.url){location.href=x.j.url}else{throw new Error('checkout')}})
    .catch(function(){b.removeAttribute('aria-busy');b.textContent=label;err.hidden=false});
