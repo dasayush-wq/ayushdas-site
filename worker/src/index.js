@@ -70,7 +70,7 @@ async function handleCheckout(req, env, cors) {
     external_reference: ref,
     payer: { email },
     items: [{ title: product.title[lang].slice(0, 256), quantity: 1, unit_price: price }],
-    config: { online: { success_url: site + p.success, pending_url: site + p.pending, failure_url: site + p.failure, auto_return: 'approved' } },
+    config: { statement_descriptor: 'AYUSHENGLISH', online: { success_url: site + p.success, pending_url: site + p.pending, failure_url: site + p.failure, auto_return: 'approved' } },
   };
 
   const r = await fetch(`${MP}/v1/orders`, {
@@ -102,6 +102,7 @@ async function handleWebhook(req, env) {
     dataId: url.searchParams.get('data.id') || body?.data?.id,
     secret: env.MP_WEBHOOK_SECRET,
   });
+  console.log('webhook', JSON.stringify({ type, hasId: !!dataId, hasSig: !!req.headers.get('x-signature'), hasReqId: !!req.headers.get('x-request-id'), valid }));
   if (!valid) return json({ error: 'bad_signature' }, 401);
   if (type !== 'order' || !dataId) return json({ ok: true, ignored: 'not_an_order' });
 
@@ -112,6 +113,7 @@ async function handleWebhook(req, env) {
   if (r.status === 404) return json({ ok: true, ignored: 'order_not_found' }); // e.g. panel "test" events
   if (!r.ok) return json({ error: 'order_lookup_failed' }, 502); // MP will retry
   const order = await r.json();
+  console.log('order', JSON.stringify({ status: order.status, detail: order.status_detail, cur: order.currency, total: order.total_amount }));
 
   // "processed" + "accredited" = the money is in. Anything else: nothing to send yet.
   if (order.status !== 'processed') return json({ ok: true, status: order.status });
@@ -145,6 +147,7 @@ async function handleWebhook(req, env) {
     return json({ error: 'pdf_missing' }, 500); // MP retries; fixes itself once the file is uploaded
   }
 
+  console.log('sending_pdf', productId, lang);
   const title = product.title[lang];
   const mail = buyerEmail(lang, title);
   await sendEmail(env, {

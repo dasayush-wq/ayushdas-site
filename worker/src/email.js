@@ -15,7 +15,11 @@ async function accessToken(env) {
       grant_type: 'refresh_token',
     }),
   });
-  if (!r.ok) throw new Error(`gmail_token_${r.status}`);
+  if (!r.ok) {
+    let why = '';
+    try { const j = await r.clone().json(); why = String(j.error || '').slice(0, 40); } catch { /* ignore */ }
+    throw new Error(`gmail_token_${r.status}_${why}`);
+  }
   const j = await r.json();
   tokenCache = { value: j.access_token, exp: Date.now() + Math.max(60, (j.expires_in || 3600) - 120) * 1000 };
   return tokenCache.value;
@@ -78,7 +82,11 @@ export async function sendEmail(env, msg) {
     body: JSON.stringify({ raw }),
   });
   if (r.status === 401) tokenCache = { value: null, exp: 0 };
-  if (!r.ok) throw new Error(`gmail_${r.status}`);
+  if (!r.ok) {
+    let why = '';
+    try { const j = await r.clone().json(); why = String(j.error?.status || j.error?.message || '').slice(0, 80); } catch { /* ignore */ }
+    throw new Error(`gmail_${r.status}_${why}`);
+  }
   return r.json();
 }
 // MIME is pure ASCII (all non-ASCII is base64/encoded-word), so btoa is safe.

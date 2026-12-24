@@ -5,6 +5,9 @@ compatibility_date = "2026-12-01"
 # Optional: serve the worker from your own subdomain (needs ayushdas.com DNS on Cloudflare).
 # routes = [{ pattern = "pay.ayushdas.com", custom_domain = true }]
 
+[observability]
+enabled = true
+
 [vars]
 # Public settings only. NEVER put keys or tokens here (see README for the 3 secrets).
 SITE_URL = "https://ayushdas.com"
