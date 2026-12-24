@@ -8,7 +8,7 @@
 export const PRODUCTS = {
   email: {
     title: { es: 'El kit de inglés para emails', en: 'The Email English Toolkit' },
-    price: 4999, // CLP, whole pesos
+    price: 990, // CLP, whole pesos — TEMPORARY test price; restore to 4999 after the live payment test
     r2Key: 'email.pdf',
     filename: 'English-Frameworks-Email-Toolkit.pdf',
     live: true, // TEST PERIOD: only reachable from ayushdas.com while the site's API is empty; sandbox token only

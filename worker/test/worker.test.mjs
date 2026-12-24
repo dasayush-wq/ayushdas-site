@@ -63,7 +63,7 @@ function parseRaw(raw) {
 }
 const emailsTo = (calls, to) => calls.filter((c) => c.mail && c.mail.to[0] === to).map((c) => ({ ...c, init: { ...c.init, body: JSON.stringify(c.mail) } }));
 
-const approved = (over = {}) => ({ id: 'ORD9001', status: 'processed', status_detail: 'accredited', currency: 'CLP', total_amount: '4999', total_paid_amount: '4999', external_reference: 'email_es_abc', payer: { email: 'buyer@example.com' }, ...over });
+const approved = (over = {}) => ({ id: 'ORD9001', status: 'processed', status_detail: 'accredited', currency: 'CLP', total_amount: String(PRODUCTS.email.price), total_paid_amount: String(PRODUCTS.email.price), external_reference: 'email_es_abc', payer: { email: 'buyer@example.com' }, ...over });
 
 async function webhook(env, dataId, headers) {
   return worker.fetch(new Request(`https://pay.test/webhook?data.id=${dataId}&type=order`, { method: 'POST', headers, body: JSON.stringify({ type: 'order', data: { id: dataId } }) }), env);
@@ -99,8 +99,8 @@ test('checkout: live product uses SERVER price, returns MP url, correct back_url
   assert.match(calls[0].url, /\/v1\/orders$/);
   assert.equal(sent.type, 'online');
   assert.equal(sent.processing_mode, 'manual');
-  assert.equal(sent.total_amount, '4999'); // browser-sent price ignored
-  assert.equal(sent.items[0].unit_price, '4999');
+  assert.equal(sent.total_amount, String(PRODUCTS.email.price)); // browser-sent price ignored
+  assert.equal(sent.items[0].unit_price, String(PRODUCTS.email.price));
   assert.equal(sent.payer.email, 'Buyer@Example.com');
   assert.equal(sent.config.online.success_url, 'https://ayushdas.com/guias-pdf/gracias/');
   assert.equal(sent.config.online.pending_url, 'https://ayushdas.com/guias-pdf/pendiente/');
@@ -208,7 +208,7 @@ test('webhook: English purchase gets English email; missing PDF file -> 500 so M
   let calls = mockFetch({ payment: approved({ external_reference: 'email_en_xyz' }) });
   await webhook(makeEnv(), 'ord9001', await signed('ord9001'));
   assert.match(JSON.parse(emailsTo(calls, 'buyer@example.com')[0].init.body).subject, /Your PDF/);
-  calls = mockFetch({ payment: approved({ external_reference: 'meetings_es_q' }) });
+  calls = mockFetch({ payment: approved({ external_reference: 'meetings_es_q', total_amount: String(PRODUCTS.meetings.price), total_paid_amount: String(PRODUCTS.meetings.price) }) });
   const r = await webhook(makeEnv(), 'ord9001', await signed('ord9001'));
   assert.equal(r.status, 500);
   assert.equal(emailsTo(calls, 'buyer@example.com').length, 0);
