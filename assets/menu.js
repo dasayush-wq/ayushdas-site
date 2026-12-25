@@ -121,7 +121,7 @@ fq.addEventListener('input',f);
 document.querySelector('.fcats').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');cat=b.dataset.c;f()})}
 /* booking pill */
 var hero=document.querySelector('.hero');
-if(hero){var bk=document.createElement('a');bk.className='bk';bk.href='https://wa.me/56947438112?text='+encodeURIComponent(es?'Hola! Quiero saber más sobre el coaching de inglés':"Hi! I'd like to know more about English coaching");bk.target='_blank';bk.rel='noopener';bk.textContent=es?'Reserva tu diagnóstico GRATIS de 20 min':'Book your FREE 20-min diagnostic';document.body.appendChild(bk);
+if(hero){var bk=document.createElement('a');bk.className='bk';bk.href='https://wa.me/56947438112?text='+encodeURIComponent(es?'Hola! Quiero saber más sobre el coaching de inglés':"Hi! I'd like to know more about English coaching");bk.target='_blank';bk.rel='noopener';bk.textContent=es?'Reservar llamada de diagnóstico':'Book Diagnostic Call';document.body.appendChild(bk);
 var cta=document.getElementById('diagnostico');
 function bkv(){var y=window.scrollY,hh=hero.getBoundingClientRect().bottom+y;var inCta=cta&&cta.getBoundingClientRect().top<innerHeight&&cta.getBoundingClientRect().bottom>0;bk.classList.toggle('on',y>hh&&!inCta)}
 addEventListener('scroll',bkv,{passive:true});addEventListener('resize',bkv);bkv()}
