@@ -4,6 +4,7 @@ var calc=document.querySelector('#calculadora .calc');if(!calc)return;
 var es=/^es/i.test(document.documentElement.lang||'');
 var sec=calc.closest('.sec');if(!sec)return;
 var note=calc.nextElementSibling;if(!(note&&note.classList&&note.classList.contains('note')))note=null;
+function vt(h){if(h.getAttribute('data-short'))return h.getAttribute('data-short');var c=h.cloneNode(true);[].forEach.call(c.querySelectorAll('.focus-sr'),function(x){x.parentNode.removeChild(x)});return c.textContent}
 var eb=sec.querySelector('.eyebrow'),h2=sec.querySelector('h2'),intro=sec.querySelector('.intro');
 var hold=document.createComment('calc-home');calc.parentNode.insertBefore(hold,calc);
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -12,7 +13,7 @@ function build(){
 m=document.createElement('div');m.className='cm';m.hidden=true;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','cm-t');
 m.innerHTML='<div class="cm-b"><button type="button" class="cm-x" aria-label="'+(es?'Cerrar':'Close')+'">&times;</button><div class="cm-e"></div><h2 id="cm-t"></h2><p class="cm-i"></p><div class="cm-c"></div></div>';
 document.body.appendChild(m);
-m.querySelector('.cm-e').textContent=eb?eb.textContent:'';m.querySelector('#cm-t').textContent=h2?h2.textContent:'';m.querySelector('.cm-i').textContent=intro?intro.textContent:'';
+m.querySelector('.cm-e').textContent=eb?eb.textContent:'';m.querySelector('#cm-t').textContent=h2?vt(h2):'';m.querySelector('.cm-i').textContent=intro?intro.textContent:'';
 bd=m.querySelector('.cm-c');x=m.querySelector('.cm-x');
 x.addEventListener('click',close);
 m.addEventListener('mousedown',function(e){if(e.target===m)close()});
