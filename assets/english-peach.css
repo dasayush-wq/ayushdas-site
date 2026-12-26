@@ -690,3 +690,6 @@ html.cm-lock{overflow:hidden}
 #plans .simple-cta .btn:hover .ccal{transform:rotate(-8deg) scale(1.12)}
 
 #w11 .note{text-align:center!important;max-width:760px;margin-left:auto!important;margin-right:auto!important}
+
+/* plan labels (Flagship / Top choice) always paint above the card before them, also on iPhone */
+#plans .card.hasb,#plans .card.hasb:hover{position:relative;z-index:3}
