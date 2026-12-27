@@ -18,7 +18,7 @@ export const PRODUCTS = {
     price: 15000, // CLP, whole pesos
     r2Key: 'email.pdf',
     filename: 'English-Frameworks-Email-Toolkit.pdf',
-    live: true, // TEST PERIOD: only reachable from ayushdas.com while the site's API is empty; sandbox token only
+    live: false, // TEST PERIOD: only reachable from ayushdas.com while the site's API is empty; sandbox token only
   },
   meetings: {
     title: { es: 'Pack de frases para reuniones', en: 'Meeting Phrases Pack' },
