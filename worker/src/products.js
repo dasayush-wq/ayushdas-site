@@ -7,7 +7,7 @@
 // Product ids must not contain an underscore or hyphen (the order reference is product_lang_random).
 export const PRODUCTS = {
   email: {
-    title: { es: 'El kit de inglés para emails', en: 'The Email English Toolkit' },
+    title: { es: 'El kit de inglés para negocios', en: 'The Business English Toolkit' },
     price: 15000, // CLP, whole pesos
     r2Key: 'email.pdf',
     filename: 'English-Frameworks-Email-Toolkit.pdf',
