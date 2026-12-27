@@ -11,7 +11,7 @@ export const PRODUCTS = {
     price: 990, // CLP, whole pesos
     r2Key: 'cheatsheet.pdf',
     filename: 'English-Frameworks-Cheat-Sheet.pdf',
-    live: false, // set true only after cheatsheet.pdf is uploaded to the PDFS KV namespace
+    live: true, // cheatsheet.pdf uploaded to the PDFS KV namespace on 2026-12-27
   },
   email: {
     title: { es: 'El kit de inglés para negocios', en: 'The Business English Toolkit' },
