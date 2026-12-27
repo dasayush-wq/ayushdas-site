@@ -6,7 +6,7 @@
 var API='https://ef-pdf-shop.ayushdas.workers.dev';            // e.g. 'https://pay.ayushdas.com' (the deployed worker). Empty = shop not active yet.
 var WA='56947438112';
 var P=[
-{id:'cheatsheet',cover:'c4',pages:8,level:'B1–B2',price:990,live:true,
+{id:'cheatsheet',img:'/assets/pdf-covers/36-habits.jpg',cover:'c4',pages:8,level:'B1–B2',price:990,live:true,
  t:{en:['36 Habits to Stop Translating from Spanish','The Cheat-Sheet: false friends, grammar habits, preposition traps and a 60-second self-check.','Cheat-Sheet'],es:['36 hábitos para dejar de traducir del español','La hoja de trucos: falsos amigos, gramática, preposiciones y un autochequeo de 60 segundos.','Hoja de trucos']}},
 {id:'email',cover:'c1',pages:24,level:'B1–C1',price:15000,live:false,soon:true,
  t:{en:['The Business English Toolkit','Ready-to-use phrases and templates for clear, polite work emails.','Business English'],es:['El kit de inglés para negocios','Frases y plantillas listas para usar en emails de trabajo claros y cordiales.','Negocios']}},
@@ -32,8 +32,8 @@ function track(o){try{window.dataLayer=window.dataLayer||[];window.dataLayer.pus
 P.forEach(function(p,i){var t=p.t[L],a=document.createElement('article');a.className='pc rv';a.style.setProperty('--d',(i*90)+'ms');
 var soon=!!p.soon,buy=!soon&&!!(API&&p.live);
 if(soon)a.className+=' soon';
-a.innerHTML='<div class="pcv '+p.cover+'"><span class="pbadge">PDF</span><span class="pcn"></span></div><h3></h3><p class="pd"></p><div class="pm">'+(soon?'':'<span>📄 '+p.pages+(es?' páginas':' pages')+'</span>')+'<span>📩 '+(es?'Llega a tu correo':'Sent to your email')+'</span><span>'+p.level+'</span></div><div class="prow">'+(soon?'<span class="psoon">'+(es?'Próximamente':'Coming soon')+'</span>':'<div class="pp">'+clp(p.price)+'<small>CLP</small></div>')+'</div>';
-a.querySelector('.pcn').textContent=t[2];a.querySelector('h3').textContent=t[0];a.querySelector('.pd').textContent=t[1];
+a.innerHTML=(p.img?'<div class="pcv has-img"><img width="800" height="600" loading="lazy" decoding="async" src="'+p.img+'" alt=""></div>':'<div class="pcv '+p.cover+'"><span class="pbadge">PDF</span><span class="pcn"></span></div>')+'<h3></h3><p class="pd"></p><div class="pm">'+(soon?'':'<span>📄 '+p.pages+(es?' páginas':' pages')+'</span>')+'<span>📩 '+(es?'Llega a tu correo':'Sent to your email')+'</span><span>'+p.level+'</span></div><div class="prow">'+(soon?'<span class="psoon">'+(es?'Próximamente':'Coming soon')+'</span>':'<div class="pp">'+clp(p.price)+'<small>CLP</small></div>')+'</div>';
+if(p.img)a.querySelector('.pcv img').alt=t[0]+(es?' (PDF): portada y páginas interiores':' (PDF): cover and inside pages');else a.querySelector('.pcn').textContent=t[2];a.querySelector('h3').textContent=t[0];a.querySelector('.pd').textContent=t[1];
 var row=a.querySelector('.prow'),b;
 if(soon){}else if(buy){
  b=document.createElement('button');b.type='button';b.className='pbtn';var label=es?'Comprar':'Buy';b.textContent=label;
