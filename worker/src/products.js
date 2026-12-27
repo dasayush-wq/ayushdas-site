@@ -6,6 +6,13 @@
 // Keep titles/prices in sync with assets/pdfs.js (that file is display only).
 // Product ids must not contain an underscore or hyphen (the order reference is product_lang_random).
 export const PRODUCTS = {
+  cheatsheet: {
+    title: { es: '36 hábitos para dejar de traducir del español', en: '36 Habits to Stop Translating from Spanish' },
+    price: 990, // CLP, whole pesos
+    r2Key: 'cheatsheet.pdf',
+    filename: 'English-Frameworks-Cheat-Sheet.pdf',
+    live: false, // set true only after cheatsheet.pdf is uploaded to the PDFS KV namespace
+  },
   email: {
     title: { es: 'El kit de inglés para negocios', en: 'The Business English Toolkit' },
     price: 15000, // CLP, whole pesos

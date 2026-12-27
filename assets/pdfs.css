@@ -3,12 +3,12 @@
 .pdfp .eb{font-size:12px;letter-spacing:.16em;font-weight:700;color:#B8742F;text-transform:uppercase}
 .pdfp h1{font:500 clamp(34px,5vw,54px)/1.1 'Fraunces',Georgia,serif;color:#1B2740;margin:8px 0 12px}.pdfp h1 em{color:#B8742F;font-style:italic}
 .pdfp .sub{max-width:580px;color:#6B7280;font-size:17px}
-.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:38px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:22px;margin-top:38px}
 .pc{background:#fff;border-radius:20px;padding:18px;border:1px solid #E8DFD0;display:flex;flex-direction:column;opacity:0;transform:translateY(22px);transition:opacity .6s var(--d,0ms),transform .6s var(--d,0ms),box-shadow .3s}
 .pc.on{opacity:1;transform:none}.pc.on:hover{transform:translateY(-4px);box-shadow:0 18px 30px -18px rgba(27,39,64,.35);transition-delay:0ms}
 .pcv{aspect-ratio:4/3;border-radius:14px;margin-bottom:16px;display:flex;align-items:flex-end;padding:16px;color:#fff;font:500 22px/1.15 'Fraunces',Georgia,serif;position:relative}
 .pbadge{position:absolute;top:12px;right:12px;font:600 11px 'Inter','DM Sans',sans-serif;letter-spacing:.14em;border:1px solid rgba(255,255,255,.55);padding:2px 8px;border-radius:6px}
-.c1{background:linear-gradient(135deg,#1B2740,#34507F)}.c2{background:linear-gradient(135deg,#8C5420,#C98A3E)}.c3{background:linear-gradient(135deg,#2F6B62,#58A394)}
+.c1{background:linear-gradient(135deg,#1B2740,#34507F)}.c2{background:linear-gradient(135deg,#8C5420,#C98A3E)}.c3{background:linear-gradient(135deg,#2F6B62,#58A394)}.c4{background:linear-gradient(135deg,#A0501F 0%,#A0501F 42%,#1F4E79 58%,#1F4E79 100%)}
 .pc h3{font:500 20px/1.2 'Fraunces',Georgia,serif;color:#1B2740;margin:0 0 6px}.pd{font-size:14.5px;color:#6B7280;margin:0 0 14px;flex:1}
 .pm{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;margin-bottom:14px}.pm span{background:#F4ECDF;border-radius:99px;padding:3px 10px;color:#4b5563}
 .prow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.pp{font:500 26px 'Fraunces',Georgia,serif;color:#1B2740}.pp small{font:500 12px 'Inter','DM Sans',sans-serif;color:#6B7280;margin-left:4px}

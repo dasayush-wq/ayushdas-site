@@ -6,6 +6,8 @@
 var API='https://ef-pdf-shop.ayushdas.workers.dev';            // e.g. 'https://pay.ayushdas.com' (the deployed worker). Empty = shop not active yet.
 var WA='56947438112';
 var P=[
+{id:'cheatsheet',cover:'c4',pages:8,level:'B1–B2',price:990,live:false,
+ t:{en:['36 Habits to Stop Translating from Spanish','The Cheat-Sheet: false friends, grammar habits, preposition traps and a 60-second self-check.','Cheat-Sheet'],es:['36 hábitos para dejar de traducir del español','La hoja de trucos: falsos amigos, gramática, preposiciones y un autochequeo de 60 segundos.','Hoja de trucos']}},
 {id:'email',cover:'c1',pages:24,level:'B1–C1',price:15000,live:true,
  t:{en:['The Business English Toolkit','Ready-to-use phrases and templates for clear, polite work emails.','Business English'],es:['El kit de inglés para negocios','Frases y plantillas listas para usar en emails de trabajo claros y cordiales.','Negocios']}},
 {id:'meetings',cover:'c2',pages:18,level:'B1–C1',price:4999,live:false,soon:true,
