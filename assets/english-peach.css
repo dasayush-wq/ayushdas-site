@@ -693,3 +693,26 @@ html.cm-lock{overflow:hidden}
 
 /* plan labels (Flagship / Top choice) always paint above the card before them, also on iPhone */
 #plans .card.hasb,#plans .card.hasb:hover{position:relative;z-index:3}
+
+/* 36 Habits PDF: section + hero chip */
+.ch-hab .hab{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:34px;align-items:center;background:#F4ECDF;border:1px solid #E8DFD0;border-radius:24px;padding:22px;margin:30px 0}
+.ch-hab .hab-img{display:block;border-radius:16px;overflow:hidden;box-shadow:0 18px 34px -18px rgba(27,39,64,.55);transition:transform .25s}
+.ch-hab .hab-img:hover{transform:translateY(-3px) rotate(-.6deg)}
+.ch-hab .hab-img img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.ch-hab .eyebrow{display:block;text-align:left;font-size:11px;letter-spacing:.16em;color:#8F5A1E;font-weight:600;text-transform:uppercase}
+.ch-hab h3{font:300 clamp(24px,2.7vw,30px)/1.15 'Fraunces',serif;color:#1B2740;margin:8px 0 10px}
+.ch-hab p{margin:0 0 14px;color:#3a4256;max-width:560px}
+.ch-hab .hab-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.ch-hab .hab-chips li{background:#fff;border:1px solid #E8DFD0;border-radius:99px;padding:4px 12px;font-size:13px;color:#4b5563}
+.ch-hab .hab-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ch-hab .hab-price{font:500 30px 'Fraunces',serif;color:#1B2740}.ch-hab .hab-price small{font:500 12px 'Inter','DM Sans',sans-serif;color:#6B7280;margin-left:4px}
+.ch-hab .hab-all{font-size:14px;color:#1B2740;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){.ch-hab .hab{grid-template-columns:1fr;gap:20px;padding:16px}}
+#top{position:relative}
+.pdf-fab{position:absolute;top:10px;right:12px;z-index:4;display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 10px;border-radius:99px;background:#fff;border:1px solid #E8DFD0;box-shadow:0 10px 24px -10px rgba(27,39,64,.45);font:600 13px 'Inter','DM Sans',sans-serif;color:#1B2740;text-decoration:none;animation:fabbob 3.6s ease-in-out infinite}
+.pdf-fab b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#B8742F;color:#fff;font-size:11px;font-weight:700}
+.pdf-fab:hover{background:#1B2740;color:#fff;animation-play-state:paused}
+.pdf-fab:focus-visible{outline:3px solid #B8742F;outline-offset:3px}
+@keyframes fabbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.pdf-fab{animation:none}}
+@media(max-width:560px){.pdf-fab{top:4px;right:8px;font-size:12px;padding:5px 11px 5px 8px}}
