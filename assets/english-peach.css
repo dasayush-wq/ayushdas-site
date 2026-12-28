@@ -716,3 +716,7 @@ html.cm-lock{overflow:hidden}
 @keyframes fabbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.pdf-fab{animation:none}}
 @media(max-width:560px){.pdf-fab{top:4px;right:8px;font-size:12px;padding:5px 11px 5px 8px}}
+
+.pdf-fab{padding:6px 16px 6px 6px;gap:10px}
+.pdf-fab img{display:block;width:56px;height:42px;border-radius:9px;object-fit:cover;box-shadow:0 4px 10px -4px rgba(27,39,64,.6)}
+@media(max-width:560px){.pdf-fab{padding:4px 12px 4px 4px;gap:8px}.pdf-fab img{width:46px;height:35px;border-radius:7px}}
