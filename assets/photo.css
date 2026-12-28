@@ -258,3 +258,53 @@ html{scroll-padding-top:80px}
 .hero2 .tag{margin:10px 0 6px;max-width:640px;font-size:clamp(20px,2.6vw,30px)}
 
 .ig-more{text-align:center;margin-top:36px}
+
+/* ===== Hero: camera burst (aperture iris) ===== */
+.hero2{align-items:center;justify-content:center;text-align:center;background:#000;color:#fff}
+.hstack{position:absolute;inset:0;z-index:-2;background:#000}
+.hstack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:clip-path}
+.hero2::after{background:linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.46) 42%,rgba(0,0,0,.68) 100%)}
+.hero2 .in{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:130px 0 120px}
+.photo .hero2 h1{color:#fff;font-size:clamp(46px,7.2vw,104px);text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero2 h1 em{color:rgba(255,255,255,.72)}
+.hero2 .eyebrow{color:#fff;font-weight:700}
+.hero2 .tag{color:#fff;margin:10px auto 18px;max-width:700px}
+.hero2 .shoot{color:#fff;justify-content:center}
+.hero2 .rot{color:var(--amber)}
+.hero2 .acts{justify-content:center}
+.photo .hero2 .btn-teal{background:#fff;color:#111}
+.photo .hero2 .btn-line{color:#fff;border-color:rgba(255,255,255,.9);background:rgba(255,255,255,.08)}
+.photo .hero2 .btn-line:hover{background:#fff;color:#111}
+.soc{display:flex;gap:12px;justify-content:center;margin-top:26px}
+.soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);font:700 15px 'DM Serif Display',Georgia,serif;transition:background .2s,color .2s}
+.soc a:hover{background:#fff;color:#111}.soc svg{width:21px;height:21px}
+.scroll{font-size:0;color:#fff;bottom:30px}
+.scroll::after{width:16px;height:16px;border-right:2px solid #fff;border-bottom:2px solid #fff;background:none;transform:rotate(45deg);animation:bob 2s infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(8px) rotate(45deg)}}
+/* viewfinder */
+.vf{position:absolute;inset:112px 28px 84px;z-index:1;pointer-events:none}
+.vf i{position:absolute;width:34px;height:34px;border:2px solid rgba(255,255,255,.85)}
+.vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.vf .af{position:absolute;left:50%;top:50%;width:130px;height:130px;margin:-65px 0 0 -65px;border:1.5px solid rgba(255,255,255,.22)}
+.vf .af.lock{animation:aflock .3s ease-out}
+@keyframes aflock{0%{transform:scale(1.35);border-color:#7dffb0}100%{transform:scale(1);border-color:rgba(255,255,255,.22)}}
+.vf .rec,.vf .cnt{position:absolute;bottom:44px;font:700 13px 'DM Sans',system-ui,sans-serif;letter-spacing:.2em;color:#fff}
+.vf .rec{left:0;display:flex;align-items:center;gap:8px}.vf .cnt{right:0}
+.vf .rec b{width:10px;height:10px;border-radius:50%;background:#ff4b4b;animation:recbl 1.4s steps(2) infinite}
+@keyframes recbl{50%{opacity:.15}}
+.hpz{position:absolute;right:28px;bottom:24px;z-index:5;font:700 12px 'DM Sans',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.65);border-radius:99px;padding:8px 16px;cursor:pointer}
+.hpz:hover{background:#fff;color:#111}
+@media(max-width:560px){
+.hero2 .in{padding:138px 0 112px}.photo .hero2 h1{font-size:clamp(38px,10.2vw,56px)}
+.hero2 .tag{font-size:clamp(18px,5.2vw,22px)}.soc a{width:48px;height:48px}
+.vf{inset:124px 14px 92px}.vf i{width:26px;height:26px}.vf .af{width:90px;height:90px;margin:-45px 0 0 -45px}
+.vf .rec,.vf .cnt{font-size:11px;bottom:40px}.hpz{right:14px;bottom:18px}}
+/* header sits clear over the photo, goes solid once you scroll */
+.photo .nav-wrap:not(.solid){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent}
+.photo .nav-wrap:not(.solid) .logo,.photo .nav-wrap:not(.solid) .nav-r>a:not(.btn),.photo .nav-wrap:not(.solid) .dd-b{color:#fff}
+.photo .nav-wrap:not(.solid) .nav-r a[aria-current="page"]{border-bottom-color:#fff}
+.photo .nav-wrap:not(.solid) .lang{border-color:#fff}
+.photo .nav-wrap:not(.solid) .lang a[aria-current="true"]{background:#fff;color:#111}
+.photo .nav-wrap:not(.solid) .btn-teal{background:#fff;color:#111}
+@media(prefers-reduced-motion:reduce){.hpz,.vf .rec b{display:none}.vf .af.lock,.scroll::after{animation:none}}
