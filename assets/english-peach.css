@@ -720,3 +720,11 @@ html.cm-lock{overflow:hidden}
 .pdf-fab{padding:6px 16px 6px 6px;gap:10px}
 .pdf-fab img{display:block;width:56px;height:42px;border-radius:9px;object-fit:cover;box-shadow:0 4px 10px -4px rgba(27,39,64,.6)}
 @media(max-width:560px){.pdf-fab{padding:4px 12px 4px 4px;gap:8px}.pdf-fab img{width:46px;height:35px;border-radius:7px}}
+
+.pdf-fab{max-width:min(310px,calc(100% - 24px));padding:6px 16px 6px 6px;gap:12px;line-height:1.25;text-align:left}
+.pdf-fab img{width:84px;height:63px;flex:none;border-radius:11px}
+.pdf-fab span{display:block;font:600 13.5px/1.25 'Inter','DM Sans',sans-serif}
+.pdf-fab small{display:block;font:700 10px/1.2 'Inter','DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8F5A1E;margin-bottom:2px}
+.pdf-fab:hover small{color:#F0C48A}
+@media(max-width:560px){.pdf-fab{max-width:calc(100% - 16px);padding:4px 12px 4px 4px;gap:9px}.pdf-fab img{width:64px;height:48px;border-radius:9px}.pdf-fab span{font-size:12px}.pdf-fab small{font-size:9px}}
+@media(max-width:560px){#top>.hero{padding-top:72px}}
