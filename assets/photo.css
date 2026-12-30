@@ -302,3 +302,7 @@ html{scroll-padding-top:80px}
 
 /* hero: headline hidden visually, kept for screen readers and search engines */
 .photo .hero2 h1{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* hero tagline: smaller, softer */
+.photo .hero2 .tag{font-size:clamp(17px,2.1vw,24px);color:rgba(255,255,255,.76);text-shadow:0 1px 14px rgba(0,0,0,.45)}
+@media(max-width:560px){.photo .hero2 .tag{font-size:clamp(15px,4.3vw,18px)}}
