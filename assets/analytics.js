@@ -6,6 +6,7 @@ var ID='GTM-WLKKSBNS',KEY='ad_cookie_consent_v2';
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments)}
 var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+if(saved!=='denied')saved='granted'; /* no banner: tracking on by default; an earlier explicit Decline is still respected */
 function st(v){return v==='granted'?'granted':'denied'}
 gtag('consent','default',{ad_storage:st(saved),ad_user_data:st(saved),ad_personalization:st(saved),analytics_storage:st(saved),wait_for_update:500});
 gtag('js',new Date());
@@ -28,9 +29,7 @@ c.textContent='#cc{position:fixed;left:16px;right:16px;bottom:16px;max-width:430
 function show(){if(document.getElementById('cc'))return;css();var b=document.createElement('div');b.id='cc';b.setAttribute('role','dialog');b.setAttribute('aria-label',T.l);
 b.innerHTML='<p>'+T.t+'</p><div><button type="button" data-v="denied">'+T.d+'</button><button type="button" class="y" data-v="granted">'+T.a+'</button></div>';
 b.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-v');if(v)choose(v)});document.body.appendChild(b)}
-function init(){var f=document.querySelector('.foot,.lf-foot');
-if(f){var a=document.createElement('a');a.className='cc-l';a.textContent=T.l;a.href='#';a.addEventListener('click',function(e){e.preventDefault();show()});f.appendChild(a)}
-if(saved!=='granted'&&saved!=='denied')show()}
+function init(){}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 
 function ev(n,p){gtag('event',n,p||{});try{if(window.umami&&window.umami.track)window.umami.track(n,p||{})}catch(e){}}
