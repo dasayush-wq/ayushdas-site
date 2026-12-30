@@ -29,7 +29,7 @@ c.textContent='#cc{position:fixed;left:16px;right:16px;bottom:16px;max-width:430
 function show(){if(document.getElementById('cc'))return;css();var b=document.createElement('div');b.id='cc';b.setAttribute('role','dialog');b.setAttribute('aria-label',T.l);
 b.innerHTML='<p>'+T.t+'</p><div><button type="button" data-v="denied">'+T.d+'</button><button type="button" class="y" data-v="granted">'+T.a+'</button></div>';
 b.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-v');if(v)choose(v)});document.body.appendChild(b)}
-function init(){var f=document.querySelector('.foot,.lf-foot');if(f&&!document.getElementById('an-note')){var n=document.createElement('span');n.id='an-note';n.className='cc-l';n.style.cssText='text-decoration:none;cursor:default;opacity:.75;white-space:nowrap';n.textContent=es?'Uso analítica para mejorar este sitio.':'I use analytics to improve this site.';f.appendChild(n)}}
+function init(){var f=document.querySelector('.foot,.lf-foot');if(f&&!document.getElementById('an-note')){var n=document.createElement('span');n.id='an-note';n.className='cc-l';n.style.cssText='text-decoration:none;cursor:default;opacity:.85;margin-left:.6em';n.textContent='· '+(es?'Uso analítica para mejorar este sitio.':'I use analytics to improve this site.');f.appendChild(n)}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 
 function ev(n,p){gtag('event',n,p||{});try{if(window.umami&&window.umami.track)window.umami.track(n,p||{})}catch(e){}}
