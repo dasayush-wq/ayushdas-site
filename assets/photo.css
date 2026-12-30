@@ -306,3 +306,11 @@ html{scroll-padding-top:80px}
 /* hero tagline: smaller, softer */
 .photo .hero2 .tag{font-size:clamp(17px,2.1vw,24px);color:rgba(255,255,255,.76);text-shadow:0 1px 14px rgba(0,0,0,.45)}
 @media(max-width:560px){.photo .hero2 .tag{font-size:clamp(15px,4.3vw,18px)}}
+
+/* hero: lower group (I shoot, buttons, socials) sits lower; tagline unchanged; transparent buttons */
+.photo .hero2 .shoot,.photo .hero2 .acts,.photo .hero2 .soc{position:relative;top:clamp(30px,6.5vh,64px)}
+.photo .hero2 .btn-teal,.photo .hero2 .btn-line{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.9);padding:10px 24px;backdrop-filter:none}
+.photo .hero2 .btn-teal:hover,.photo .hero2 .btn-line:hover{background:#fff;color:#111}
+@media(max-width:560px){.photo .hero2 .btn-teal,.photo .hero2 .btn-line{padding:10px 20px}}
+.photo .hero2 .acts .btn{display:inline-flex;align-items:center;justify-content:center;line-height:1.2;min-height:48px;box-sizing:border-box}
+@media(max-width:560px){.photo .hero2 .acts{gap:10px}.photo .hero2 .btn-teal,.photo .hero2 .btn-line{padding:10px 15px;font-size:14px}}
