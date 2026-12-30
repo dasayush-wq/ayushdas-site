@@ -326,3 +326,9 @@ html{scroll-padding-top:80px}
 
 /* hero: 'I shoot ...' line smaller */
 .photo .hero2 .shoot{font-size:clamp(23px,3.2vw,38px);margin-bottom:18px}
+
+/* header: calm at 50% over the hero, full strength once the visitor scrolls (or hovers / focuses it) */
+.photo .nav-wrap{transition:background .3s,backdrop-filter .3s,opacity .6s ease}
+.photo .nav-wrap:not(.solid){opacity:.5}
+.photo .nav-wrap:not(.solid):hover,.photo .nav-wrap:not(.solid):focus-within{opacity:1}
+@media(prefers-reduced-motion:reduce){.photo .nav-wrap{transition:none}}
