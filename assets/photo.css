@@ -315,3 +315,8 @@ html{scroll-padding-top:80px}
 .photo .hero2 .acts .btn{display:inline-flex;align-items:center;justify-content:center;line-height:1.2;min-height:48px;box-sizing:border-box}
 @media(max-width:560px){.photo .hero2 .acts{gap:10px}.photo .hero2 .btn-teal,.photo .hero2 .btn-line{padding:10px 15px;font-size:14px}}
 @media(max-width:560px){.photo .hero2 .acts .btn,.photo .hero2 .acts .btn-line{padding:10px 14px;font-size:14px}}
+
+/* hero buttons: soft glass look (low-opacity fill, hairline border, small caps text) */
+.photo .hero2 .acts .btn,.photo .hero2 .acts .btn-teal,.photo .hero2 .acts .btn-line{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:6px;text-transform:uppercase;letter-spacing:.6px;font-size:13.5px;font-weight:700;padding:10px 24px;min-height:44px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.photo .hero2 .acts .btn:hover,.photo .hero2 .acts .btn-teal:hover,.photo .hero2 .acts .btn-line:hover{background:rgba(255,255,255,.24);color:#fff;border-color:rgba(255,255,255,.85);box-shadow:none}
+@media(max-width:560px){.photo .hero2 .acts .btn,.photo .hero2 .acts .btn-line{padding:10px 14px;font-size:12.5px;letter-spacing:.4px}}
