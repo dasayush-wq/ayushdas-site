@@ -314,3 +314,4 @@ html{scroll-padding-top:80px}
 @media(max-width:560px){.photo .hero2 .btn-teal,.photo .hero2 .btn-line{padding:10px 20px}}
 .photo .hero2 .acts .btn{display:inline-flex;align-items:center;justify-content:center;line-height:1.2;min-height:48px;box-sizing:border-box}
 @media(max-width:560px){.photo .hero2 .acts{gap:10px}.photo .hero2 .btn-teal,.photo .hero2 .btn-line{padding:10px 15px;font-size:14px}}
+@media(max-width:560px){.photo .hero2 .acts .btn,.photo .hero2 .acts .btn-line{padding:10px 14px;font-size:14px}}
