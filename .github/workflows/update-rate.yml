@@ -22,17 +22,42 @@ jobs:
       - name: Fetch dólar observado
         run: |
           python3 - <<'PY'
-          import json, urllib.request
-          req = urllib.request.Request('https://mindicador.cl/api/dolar', headers={'User-Agent': 'ayushdas-site-rate-job'})
-          data = json.load(urllib.request.urlopen(req, timeout=30))
-          last = data['serie'][0]
-          value = round(float(last['valor']), 2)
-          date = last['fecha'][:10]
+          import json, time, urllib.request
+
+          def get(url, tries=3):
+              # retry with a pause, so one slow answer does not fail the whole run
+              for n in range(1, tries + 1):
+                  try:
+                      req = urllib.request.Request(url, headers={'User-Agent': 'ayushdas-site-rate-job'})
+                      return json.load(urllib.request.urlopen(req, timeout=20))
+                  except Exception as e:
+                      print(f'{url} try {n}/{tries} failed: {e}')
+                      if n < tries:
+                          time.sleep(10 * n)
+              return None
+
+          value = date = source = None
+          data = get('https://mindicador.cl/api/dolar')
+          if data:
+              last = data['serie'][0]
+              value = round(float(last['valor']), 2)
+              date = last['fecha'][:10]
+              source = 'Banco Central de Chile, dólar observado'
+          else:
+              # backup: market rate from a second provider, used only if the first is down
+              data = get('https://open.er-api.com/v6/latest/USD')
+              if data and data.get('result') == 'success':
+                  value = round(float(data['rates']['CLP']), 2)
+                  date = data['time_last_update_utc'][5:16]
+                  date = time.strftime('%Y-%m-%d', time.strptime(date, '%d %b %Y'))
+                  source = 'open.er-api.com, market rate (backup)'
+          if value is None:
+              raise SystemExit('Both rate sources failed; keeping the last good rate.')
           assert 400 < value < 3000, value
           with open('assets/rate.json', 'w') as f:
-              json.dump({'clp_per_usd': value, 'date': date, 'source': 'Banco Central de Chile, dólar observado'}, f, ensure_ascii=False)
+              json.dump({'clp_per_usd': value, 'date': date, 'source': source}, f, ensure_ascii=False)
               f.write('\n')
-          print(date, value)
+          print(date, value, source)
           PY
       - name: Commit if changed
         run: |
