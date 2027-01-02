@@ -20,3 +20,11 @@
 #students-globe .sg-chip.on{border-color:#B8742F}
 #students-globe .sg-chip:focus-visible{outline:2px solid #B8742F;outline-offset:2px}
 @media(max-width:700px){#students-globe .sg-txt{padding:0 22px 24px}#students-globe .sg-chip{font-size:13px;padding:6px 11px 6px 8px}#students-globe .sg-pill{font-size:12.5px;padding:5px 11px 5px 6px}#students-globe .sgfl{width:22px;height:22px;font-size:17px}}
+/* hero variant: small globe inside the navy hero frame */
+#students-globe[data-mode=hero]{padding:0}
+#students-globe[data-mode=hero] .sg-card{background:transparent;border:0;border-radius:0;overflow:visible;max-width:none}
+#students-globe[data-mode=hero] .sg-stage{overflow:visible;height:400px}
+#students-globe[data-mode=hero] .sg-hint,#students-globe[data-mode=hero] .sg-fade,#students-globe[data-mode=hero] .sg-txt p,#students-globe[data-mode=hero] .sg-chips{display:none}
+#students-globe[data-mode=hero] .sg-txt{margin:0;padding:4px 8px 2px;text-align:center}
+#students-globe[data-mode=hero] .sg-txt h2{margin:0;font-size:15px;font-weight:500;letter-spacing:.02em;color:#D8CBB4;text-align:center}
+@media(max-width:560px){#students-globe[data-mode=hero] .sg-pill{font-size:12px}}
