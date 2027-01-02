@@ -37,7 +37,7 @@ function lift(p,t){const o=proj.translate(),k=1+.12*Math.sin(Math.PI*t);return[o
 function select(i,fly){active=[i];cycleAt=performance.now()+6000;lastInteract=performance.now();if(fly){target=[-D[i].c[0],Math.max(-45,Math.min(10,-D[i].c[1]*.6))]}}
 function frame(t){
  if(!dragging&&!reduce){if(target){rot[0]+=(target[0]-rot[0]+540)%360-180>0?Math.min(4,((target[0]-rot[0]+540)%360)-180):Math.max(-4,((target[0]-rot[0]+540)%360)-180);rot[1]+=(target[1]-rot[1])*.08;if(Math.abs(((target[0]-rot[0]+540)%360)-180)<.6)target=null}
- else if(t-lastInteract>2500)rot[0]+=.09}
+ else if(t-lastInteract>2500){rot[0]+=Math.min(50,t-(window._sgT||t))*.036}}window._sgT=t;
  if(reduce&&target){rot=target.slice();target=null}
  proj.rotate([rot[0],rot[1]]);
  ctx.clearRect(0,0,W,H);
@@ -65,6 +65,6 @@ stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x
  else{let hit=-1;D.forEach((d,i)=>{if(d.show&&Math.hypot(d.sx-x,d.sy-y)<16)hit=i});stage.style.cursor=hit>-1?'pointer':'';if(hit>-1&&!active.includes(hit))select(hit,false)}});
 const up=e=>{dragging=false;stage.classList.remove('drag');lastInteract=performance.now();if(stage._m<6){const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;D.forEach((d,i)=>{if(d.show&&Math.hypot(d.sx-x,d.sy-y)<20)select(i,true)})}};
 stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',()=>{dragging=false;stage.classList.remove('drag')});
-select(0,false);
+select(0,false);lastInteract=-1e9;
 frameFn=frame;var io=new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!running){running=true;requestAnimationFrame(frame)}else if(!v)running=false},{rootMargin:'100px'});io.observe(root);root.classList.add('sg-ready')}
 if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){start();o.disconnect()}},{rootMargin:'600px'});o.observe(root)}else start();})();
